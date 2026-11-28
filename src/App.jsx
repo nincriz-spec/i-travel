@@ -838,7 +838,7 @@ function App() {
     }
 
     // Hotels, activities and package tours: Klook search results.
-    openPartnerTab(() => buildKlookLink(destination));
+    openPartnerTab(() => buildKlookLink(destination, activeTab));
     setSearchMessage(
       "Opening " + activeTab.toLowerCase() + " in " + destination.trim() +
       " on Klook in a new tab…"

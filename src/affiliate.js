@@ -87,14 +87,27 @@ export async function buildFlightLink({
   }
 }
 
-// Klook search results for a destination (hotels, activities and tours).
-export function buildKlookLink(destination) {
-  const url =
-    "https://www.klook.com/search/result/?query=" +
-    encodeURIComponent(destination.trim()) +
-    "&search_scope=main_search";
+// Klook search results for a destination.
+// Hotels open Klook's hotel tab; activities and tours open "All" results.
+const KLOOK_TABS = {
+  Hotels: "54",
+};
 
-  return affiliateLink("klook", url);
+export function buildKlookLink(destination, searchType) {
+  const params = new URLSearchParams({
+    query: destination.trim(),
+    search_scope: "main_search",
+  });
+
+  if (KLOOK_TABS[searchType]) {
+    params.set("sort", "most_relevant");
+    params.set("tab_key", KLOOK_TABS[searchType]);
+  }
+
+  return affiliateLink(
+    "klook",
+    `https://www.klook.com/search/result/?${params.toString()}`
+  );
 }
 
 // Open a partner page in a new tab. The tab is opened straight away
