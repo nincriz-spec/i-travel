@@ -9,6 +9,9 @@ import MyTripsPromo from "./Components/MyTripsPromo.jsx";
 import Footer from "./Components/Footer.jsx";
 import AccountModal from "./Components/AccountModal.jsx";
 import CountryCurrencyPage from "./Pages/CountryCurrencyPage.jsx";
+import PaymentMethodsPage from "./Pages/PaymentMethodsPage.jsx";
+import AccountSettingsPage from "./Pages/AccountSettingsPage.jsx";
+import RewardsPointsPage from "./Pages/RewardsPointsPage.jsx";
 
 
 const bookingTypes = ["Hotels", "Flights", "Activities", "Package Tours"];
@@ -102,6 +105,10 @@ function App() {
   const [profileCurrency, setProfileCurrency] = useState("SGD");
   const [profilePaymentMethod, setProfilePaymentMethod] = useState("");
   const [profileLoading, setProfileLoading] = useState(false);
+
+  // Rewards points (read-only: users can view but never change their points)
+  const [rewardsPoints, setRewardsPoints] = useState(0);
+  const [rewardsLoading, setRewardsLoading] = useState(false);
 
   // Saved trips
   const [trips, setTrips] = useState([]);
@@ -240,6 +247,77 @@ function App() {
     fillProfile(data.user);
     setCurrentView("countryCurrency");
   }
+  async function openPaymentMethods() {
+    setMessage("");
+    setTripMessage("");
+    setProfileMenuOpen(false);
+
+    if (!loggedInUser) {
+      openAccount("Log in", "paymentMethods");
+      return;
+    }
+
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+
+    fillProfile(data.user);
+    setCurrentView("paymentMethods");
+  }
+  function openAccountSettings() {
+    setMessage("");
+    setTripMessage("");
+    setProfileMenuOpen(false);
+
+    if (!loggedInUser) {
+      openAccount("Log in", "accountSettings");
+      return;
+    }
+
+    setCurrentView("accountSettings");
+  }
+  // Rewards are stored in the Supabase "rewards" table.
+  // Row-level security lets each user read only their own points.
+  async function loadRewards() {
+    setRewardsLoading(true);
+
+    try {
+      const { data, error } = await supabase
+        .from("rewards")
+        .select("points")
+        .maybeSingle();
+
+      if (error) {
+        console.error("Unable to load rewards:", error);
+        setMessage("Unable to load your rewards points.");
+        return;
+      }
+
+      // No row yet means the user has not earned any points.
+      setRewardsPoints(data?.points ?? 0);
+    } catch (error) {
+      console.error("Unable to load rewards:", error);
+      setMessage("Unable to load your rewards points. Please try again.");
+    } finally {
+      setRewardsLoading(false);
+    }
+  }
+  function openRewards() {
+    setMessage("");
+    setTripMessage("");
+    setProfileMenuOpen(false);
+
+    if (!loggedInUser) {
+      openAccount("Log in", "rewards");
+      return;
+    }
+
+    setCurrentView("rewards");
+    loadRewards();
+  }
   async function saveProfile(event) {
     event.preventDefault();
 
@@ -301,6 +379,68 @@ function App() {
       setMessage("Unable to save your preferences. Please try again.");
     } finally {
       setProfileLoading(false);
+    }
+  }
+  async function savePaymentMethod(event) {
+    event.preventDefault();
+
+    if (profileLoading) return;
+
+    setProfileLoading(true);
+    setMessage("");
+
+    try {
+      // Saves the preferred payment type only. Never store card details here.
+      const { error } = await supabase.auth.updateUser({
+        data: {
+          payment_method_label: profilePaymentMethod,
+        },
+      });
+
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+
+      setMessage("Your payment preference has been updated.");
+    } catch (error) {
+      console.error("Payment preference update failed:", error);
+      setMessage("Unable to save your payment preference. Please try again.");
+    } finally {
+      setProfileLoading(false);
+    }
+  }
+  // Checks the current password first, then saves the new one.
+  // Returns { success, message } for the Account Settings page to show.
+  async function changePassword(currentPassword, newPassword) {
+    try {
+      const { error: checkError } = await supabase.auth.signInWithPassword({
+        email: loggedInUser.email,
+        password: currentPassword,
+      });
+
+      if (checkError) {
+        return {
+          success: false,
+          message: "Your current password is incorrect.",
+        };
+      }
+
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) {
+        return { success: false, message: error.message };
+      }
+
+      return { success: true, message: "Your password has been updated." };
+    } catch (error) {
+      console.error("Password update failed:", error);
+      return {
+        success: false,
+        message: "Unable to update your password. Please try again.",
+      };
     }
   }
 
@@ -551,6 +691,17 @@ function App() {
       if (nextView === "profile") {
         fillProfile(user);
         setCurrentView("profile");
+      } else if (nextView === "countryCurrency") {
+        fillProfile(user);
+        setCurrentView("countryCurrency");
+      } else if (nextView === "paymentMethods") {
+        fillProfile(user);
+        setCurrentView("paymentMethods");
+      } else if (nextView === "accountSettings") {
+        setCurrentView("accountSettings");
+      } else if (nextView === "rewards") {
+        setCurrentView("rewards");
+        loadRewards();
       } else if (nextView === "trips") {
         cancelTripEdit();
         setCurrentView("trips");
@@ -822,25 +973,19 @@ function App() {
                       My Trips
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setProfileMenuOpen(false);
-                        goToDealsRewards();
-                      }}
-                    >
+                    <button type="button" onClick={openRewards}>
                       Rewards Points
                     </button>
 
-                    <button type="button" onClick={openProfile}>
+                    <button type="button" onClick={openPaymentMethods}>
                       Payment Methods
                     </button>
 
-                    <button type="button" onClick={openProfile}>
+                    <button type="button" onClick={openCountryCurrency}>
                       Country &amp; Currency
                     </button>
 
-                    <button type="button" onClick={openProfile}>
+                    <button type="button" onClick={openAccountSettings}>
                       Account Settings
                     </button>
 
@@ -950,6 +1095,31 @@ function App() {
             setProfileCurrency={setProfileCurrency}
             savePreferences={savePreferences}
             profileLoading={profileLoading}
+            returnHome={returnHome}
+            message={message}
+          />
+        )}
+        {currentView === "paymentMethods" && (
+          <PaymentMethodsPage
+            profilePaymentMethod={profilePaymentMethod}
+            setProfilePaymentMethod={setProfilePaymentMethod}
+            savePaymentMethod={savePaymentMethod}
+            profileLoading={profileLoading}
+            returnHome={returnHome}
+            message={message}
+          />
+        )}
+        {currentView === "accountSettings" && loggedInUser && (
+          <AccountSettingsPage
+            accountEmail={loggedInUser.email}
+            changePassword={changePassword}
+            returnHome={returnHome}
+          />
+        )}
+        {currentView === "rewards" && (
+          <RewardsPointsPage
+            rewardsPoints={rewardsPoints}
+            rewardsLoading={rewardsLoading}
             returnHome={returnHome}
             message={message}
           />
