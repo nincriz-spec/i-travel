@@ -1783,3 +1783,17 @@ img {
     padding-left: 18px;
   }
 }
+/* =========================================
+   SEARCH FORM ALIGNMENT FIX
+========================================= */
+
+.search-form .field {
+  justify-content: flex-end;
+  text-align: left;
+}
+
+.search-form .field input,
+.search-form .field select {
+  box-sizing: border-box;
+  height: 46px;
+}

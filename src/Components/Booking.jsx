@@ -265,7 +265,11 @@ function Booking({
 
                             <label className="field">
                                 <span>
-                                    {activeTab === "Flights" ? "DEPARTURE" : "START DATE"}
+                                    {activeTab === "Flights"
+                                        ? "DEPARTURE"
+                                        : activeTab === "Hotels"
+                                            ? "CHECK-IN"
+                                            : "START DATE"}
                                 </span>
 
                                 <input
