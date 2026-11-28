@@ -1,0 +1,101 @@
+// Travelpayouts affiliate links.
+// These IDs are public: they appear in every partner link and are safe in code.
+
+const TRAVELPAYOUTS = {
+  marker: "813337", // your Travelpayouts partner ID
+  trs: "608121", // your ITRAVEL project ID
+};
+
+const PROGRAMS = {
+  aviasales: "4114",
+};
+
+// Wrap any partner page in a Travelpayouts link so the booking is credited to you.
+export function affiliateLink(program, destinationUrl) {
+  const params = new URLSearchParams({
+    campaign_id: "100",
+    marker: TRAVELPAYOUTS.marker,
+    p: PROGRAMS[program],
+    trs: TRAVELPAYOUTS.trs,
+    u: destinationUrl,
+  });
+
+  return `https://tp.media/r?${params.toString()}`;
+}
+
+// "2026-12-01" -> "0112" (day + month, the format Aviasales expects)
+function toDayMonth(isoDate) {
+  const [, month, day] = isoDate.split("-");
+  return `${day}${month}`;
+}
+
+// Turn a typed city ("Manila", "Tokyo" or "MNL") into its IATA code.
+async function findCityCode(cityName) {
+  const typed = cityName.trim();
+
+  if (/^[A-Za-z]{3}$/.test(typed)) {
+    return typed.toUpperCase();
+  }
+
+  const url =
+    "https://autocomplete.travelpayouts.com/places2?locale=en" +
+    "&types[]=city&types[]=airport&term=" +
+    encodeURIComponent(typed);
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("City lookup failed");
+
+  const places = await response.json();
+  const place = places.find((item) => item.type === "city") || places[0];
+
+  if (!place?.code) throw new Error(`No airport found for ${typed}`);
+
+  return place.type === "airport" && place.city_code
+    ? place.city_code
+    : place.code;
+}
+
+// Build the Aviasales search link for a one-way or round-trip flight.
+// Falls back to the Aviasales home page if a city can't be found.
+export async function buildFlightLink({
+  origin,
+  destination,
+  departDate,
+  returnDate,
+  travelers,
+}) {
+  try {
+    const [from, to] = await Promise.all([
+      findCityCode(origin),
+      findCityCode(destination),
+    ]);
+
+    const adults = Math.max(1, Math.min(9, Number.parseInt(travelers, 10) || 1));
+    const route =
+      from +
+      toDayMonth(departDate) +
+      to +
+      (returnDate ? toDayMonth(returnDate) : "") +
+      adults;
+
+    return affiliateLink("aviasales", `https://www.aviasales.com/search/${route}`);
+  } catch (error) {
+    console.warn("Flight link fallback:", error);
+    return affiliateLink("aviasales", "https://www.aviasales.com/");
+  }
+}
+
+// Open a partner page in a new tab. The tab is opened straight away
+// (before any lookup) so the browser doesn't block it as a pop-up.
+export function openPartnerTab(getLink) {
+  const tab = window.open("", "_blank");
+
+  Promise.resolve(getLink()).then((link) => {
+    if (tab) {
+      tab.opener = null;
+      tab.location.href = link;
+    } else {
+      window.location.href = link;
+    }
+  });
+}
