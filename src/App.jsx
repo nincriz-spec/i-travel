@@ -915,7 +915,9 @@ function App() {
             returnHome();
           }}
         >
-          <span className="brand-name">I TRAVEL</span>
+          <span className="brand-name">
+            <span className="brand-mark">I</span>TRAVEL
+          </span>
           <span className="brand-tagline">TRAVEL. DISCOVER. BEGIN AGAIN.</span>
         </a>
 
@@ -1154,7 +1156,9 @@ function App() {
 
       <footer className="footer">
         <div className="footer-simple">
-          <span className="footer-brand">I TRAVEL</span>
+          <span className="footer-brand">
+            <span className="brand-mark">I</span>TRAVEL
+          </span>
           <p>Your next journey starts here.</p>
           <small>© {new Date().getFullYear()} I TRAVEL. All rights reserved.</small>
         </div>

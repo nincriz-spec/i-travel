@@ -1797,3 +1797,21 @@ img {
   box-sizing: border-box;
   height: 46px;
 }
+/* =========================================
+   LOGO: CIRCLED "I"
+========================================= */
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.1em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75em;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: 0.12em;
+}
