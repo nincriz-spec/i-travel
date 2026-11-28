@@ -1,4 +1,3 @@
-
 import Profile from "../Components/Profile.jsx";
 
 function ProfilePage({
@@ -10,12 +9,6 @@ function ProfilePage({
   profileEmail,
   profileAddress,
   setProfileAddress,
-  profileCountry,
-  setProfileCountry,
-  profileCurrency,
-  setProfileCurrency,
-  profilePaymentMethod,
-  setProfilePaymentMethod,
   profileLoading,
   returnHome,
   message,
@@ -30,12 +23,6 @@ function ProfilePage({
       profileEmail={profileEmail}
       profileAddress={profileAddress}
       setProfileAddress={setProfileAddress}
-      profileCountry={profileCountry}
-      setProfileCountry={setProfileCountry}
-      profileCurrency={profileCurrency}
-      setProfileCurrency={setProfileCurrency}
-      profilePaymentMethod={profilePaymentMethod}
-      setProfilePaymentMethod={setProfilePaymentMethod}
       profileLoading={profileLoading}
       returnHome={returnHome}
       message={message}
