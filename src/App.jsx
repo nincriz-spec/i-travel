@@ -11,7 +11,11 @@ import AccountModal from "./Components/AccountModal.jsx";
 import CountryCurrencyPage from "./Pages/CountryCurrencyPage.jsx";
 import AccountSettingsPage from "./Pages/AccountSettingsPage.jsx";
 import RewardsPointsPage from "./Pages/RewardsPointsPage.jsx";
+import InfoPage from "./Pages/InfoPage.jsx";
 
+
+// Shown in the footer "Contact Us" link. Put your public email here.
+const CONTACT_EMAIL = "crixel33@gmail.com";
 
 const bookingTypes = ["Hotels", "Flights", "Activities", "Package Tours"];
 
@@ -543,6 +547,14 @@ function App() {
     setTripMessage("");
   }
 
+  // Footer page: About Us.
+  function openInfoPage(page) {
+    setCurrentView(page);
+    setProfileMenuOpen(false);
+    setMessage("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function openAccount(type, nextView = "") {
     setMessage("");
     setAuthMessage("");
@@ -1039,6 +1051,10 @@ function App() {
             returnHome={returnHome}
           />
         )}
+        {currentView === "about" && (
+          <InfoPage page={currentView} returnHome={returnHome} />
+        )}
+
         {currentView === "rewards" && (
           <RewardsPointsPage
             rewardsPoints={rewardsPoints}
@@ -1081,6 +1097,14 @@ function App() {
             <span className="brand-mark">I</span>TRAVEL
           </span>
           <p>Your next journey starts here.</p>
+
+          <nav className="footer-links" aria-label="Footer">
+            <button type="button" onClick={() => openInfoPage("about")}>
+              About Us
+            </button>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Contact Us</a>
+          </nav>
+
           <small>© {new Date().getFullYear()} I TRAVEL. All rights reserved.</small>
         </div>
       </footer>

@@ -1939,3 +1939,219 @@ img {
     scroll-behavior: auto !important;
   }
 }
+/* =========================================
+   REWARDS BANNER & MY TRIPS PROMO POLISH
+========================================= */
+
+/* Rewards banner: soft gold glow on the green */
+.rewards-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 32px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(198, 166, 107, 0.22), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.06), transparent 40%),
+    var(--green);
+}
+
+.rewards-banner .eyebrow {
+  margin-bottom: 14px;
+  color: var(--gold);
+}
+
+/* Heading in the logo font, white so it reads on the green */
+.rewards-content h2 {
+  margin-bottom: 16px;
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.rewards-content > p:not(.eyebrow):not(.rewards-note) {
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Small, quiet footnote under the button */
+.rewards-note {
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 1;
+}
+
+/* Balance box (shown when logged in) */
+.rewards-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rewards-balance span {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rewards-balance strong {
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.rewards-balance small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* My Trips promo: a clean card, text aligned left, button on the right */
+.my-trips-promo {
+  margin: 0 32px 64px;
+  padding: 40px 44px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(25, 53, 45, 0.05);
+}
+
+.my-trips-promo > div {
+  text-align: left;
+}
+
+.my-trips-promo .eyebrow {
+  margin-bottom: 10px;
+}
+
+.my-trips-promo p:not(.eyebrow) {
+  font-size: 14px;
+}
+
+.my-trips-promo .search-button {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 0 28px;
+}
+
+@media (max-width: 600px) {
+  .rewards-banner {
+    padding: 40px 22px;
+  }
+
+  .my-trips-promo {
+    margin: 0 16px 48px;
+    padding: 28px 22px;
+  }
+
+  .my-trips-promo .search-button {
+    align-self: stretch;
+  }
+}
+/* =========================================
+   FOOTER LINKS & INFO PAGES
+========================================= */
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+  margin-top: 10px;
+}
+
+.footer-links button {
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.footer-links button:hover {
+  color: var(--gold);
+}
+
+.footer-simple .footer-disclosure {
+  max-width: 460px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+
+/* About, Affiliate Disclosure, Privacy Policy */
+.info-content {
+  max-width: 680px;
+  margin: 36px auto 28px;
+  text-align: left;
+}
+
+.info-section {
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.info-section h3 {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.info-section p {
+  margin: 0 0 10px;
+  color: #4d5a53;
+  font-size: 14px;
+  line-height: 1.8;
+}
+/* =========================================
+   LAYOUT FIXES AFTER FULL-WIDTH CHANGE
+========================================= */
+
+/* Keep the My Trips card centered */
+.my-trips-promo {
+  width: calc(100% - 64px);
+  max-width: 1136px;
+  margin: 64px auto;
+}
+
+/* Rewards heading: smaller so it fits on one line */
+.rewards-content {
+  max-width: 640px;
+}
+
+.rewards-content h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+/* Space between the balance box and the note under it */
+.rewards-content .rewards-note {
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  .my-trips-promo {
+    width: calc(100% - 32px);
+    margin: 40px auto;
+  }
+}
+.footer-links a {
+  padding: 4px 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}

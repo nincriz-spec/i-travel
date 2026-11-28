@@ -72,8 +72,7 @@ function Deals({
           )}
 
           <p className="rewards-note">
-            Points, earning rules and redemption options will be
-            activated when the rewards system is connected.
+             Member points and rewards are coming soon.
           </p>
         </div>
       </section>
