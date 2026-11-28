@@ -13,7 +13,6 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
 - **My Trips**: create, edit and delete saved trips (destination, dates, notes). Stored in Postgres and protected by row-level security, so each user only ever sees their own trips.
 - **My Account**: every account menu item opens its own page:
   - **Personal Information**: name, contact number and address.
-  - **Payment Methods**: preferred payment type (no card details are stored).
   - **Country & Currency**: preferred country and currency.
   - **Account Settings**: change password, with the current password checked first.
   - **Rewards Points**: read-only points balance, protected by row-level security.
@@ -116,8 +115,8 @@ npm run lint      # lint the codebase
 src/
 ├── App.jsx           # App state, auth, routing between views, Supabase calls
 ├── supabase.js       # Supabase client (reads env variables)
-├── Pages/            # Full-page views: Home, Profile, Payment Methods,
-│                     # Country & Currency, Account Settings, Rewards Points
+├── Pages/            # Full-page views: Home, Profile, Country & Currency,
+│                     # Account Settings, Rewards Points
 ├── Components/       # UI sections: Hero, Booking, Deals, MyTrips, AccountModal…
 └── assets/           # Images
 ```
@@ -125,7 +124,7 @@ src/
 ## Security notes
 
 - All user data access goes through Supabase with row-level security. The frontend only uses the public publishable key.
-- iTravel never stores card numbers. The profile keeps only a payment method *label*.
+- iTravel never handles payments or card details. Bookings are completed and paid on partner sites.
 - Rewards points live in their own table rather than in user profile data, which users can edit themselves.
 - Changing a password requires the current password.
 

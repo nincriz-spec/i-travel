@@ -9,7 +9,6 @@ import MyTripsPromo from "./Components/MyTripsPromo.jsx";
 import Footer from "./Components/Footer.jsx";
 import AccountModal from "./Components/AccountModal.jsx";
 import CountryCurrencyPage from "./Pages/CountryCurrencyPage.jsx";
-import PaymentMethodsPage from "./Pages/PaymentMethodsPage.jsx";
 import AccountSettingsPage from "./Pages/AccountSettingsPage.jsx";
 import RewardsPointsPage from "./Pages/RewardsPointsPage.jsx";
 
@@ -103,7 +102,6 @@ function App() {
   const [profileAddress, setProfileAddress] = useState("");
   const [profileCountry, setProfileCountry] = useState("Singapore");
   const [profileCurrency, setProfileCurrency] = useState("SGD");
-  const [profilePaymentMethod, setProfilePaymentMethod] = useState("");
   const [profileLoading, setProfileLoading] = useState(false);
 
   // Rewards points (read-only: users can view but never change their points)
@@ -203,7 +201,6 @@ function App() {
     setProfileAddress(details.address || "");
     setProfileCountry(details.country || "Singapore");
     setProfileCurrency(details.currency || "SGD");
-    setProfilePaymentMethod(details.payment_method_label || "");
   }
 
   // Load profile details from Supabase user metadata.
@@ -246,26 +243,6 @@ function App() {
 
     fillProfile(data.user);
     setCurrentView("countryCurrency");
-  }
-  async function openPaymentMethods() {
-    setMessage("");
-    setTripMessage("");
-    setProfileMenuOpen(false);
-
-    if (!loggedInUser) {
-      openAccount("Log in", "paymentMethods");
-      return;
-    }
-
-    const { data, error } = await supabase.auth.getUser();
-
-    if (error) {
-      setMessage(error.message);
-      return;
-    }
-
-    fillProfile(data.user);
-    setCurrentView("paymentMethods");
   }
   function openAccountSettings() {
     setMessage("");
@@ -332,9 +309,6 @@ function App() {
           full_name: profileName.trim(),
           contact_number: profilePhone.trim(),
           address: profileAddress.trim(),
-          country: profileCountry,
-          currency: profileCurrency,
-          payment_method_label: profilePaymentMethod,
         },
       });
 
@@ -377,35 +351,6 @@ function App() {
     } catch (error) {
       console.error("Preference update failed:", error);
       setMessage("Unable to save your preferences. Please try again.");
-    } finally {
-      setProfileLoading(false);
-    }
-  }
-  async function savePaymentMethod(event) {
-    event.preventDefault();
-
-    if (profileLoading) return;
-
-    setProfileLoading(true);
-    setMessage("");
-
-    try {
-      // Saves the preferred payment type only. Never store card details here.
-      const { error } = await supabase.auth.updateUser({
-        data: {
-          payment_method_label: profilePaymentMethod,
-        },
-      });
-
-      if (error) {
-        setMessage(error.message);
-        return;
-      }
-
-      setMessage("Your payment preference has been updated.");
-    } catch (error) {
-      console.error("Payment preference update failed:", error);
-      setMessage("Unable to save your payment preference. Please try again.");
     } finally {
       setProfileLoading(false);
     }
@@ -640,7 +585,6 @@ function App() {
               address: "",
               country: "Singapore",
               currency: "SGD",
-              payment_method_label: "",
             },
           },
         });
@@ -694,9 +638,6 @@ function App() {
       } else if (nextView === "countryCurrency") {
         fillProfile(user);
         setCurrentView("countryCurrency");
-      } else if (nextView === "paymentMethods") {
-        fillProfile(user);
-        setCurrentView("paymentMethods");
       } else if (nextView === "accountSettings") {
         setCurrentView("accountSettings");
       } else if (nextView === "rewards") {
@@ -979,10 +920,6 @@ function App() {
                       Rewards Points
                     </button>
 
-                    <button type="button" onClick={openPaymentMethods}>
-                      Payment Methods
-                    </button>
-
                     <button type="button" onClick={openCountryCurrency}>
                       Country &amp; Currency
                     </button>
@@ -1078,12 +1015,6 @@ function App() {
             profileEmail={profileEmail}
             profileAddress={profileAddress}
             setProfileAddress={setProfileAddress}
-            profileCountry={profileCountry}
-            setProfileCountry={setProfileCountry}
-            profileCurrency={profileCurrency}
-            setProfileCurrency={setProfileCurrency}
-            profilePaymentMethod={profilePaymentMethod}
-            setProfilePaymentMethod={setProfilePaymentMethod}
             profileLoading={profileLoading}
             returnHome={returnHome}
             message={message}
@@ -1096,16 +1027,6 @@ function App() {
             profileCurrency={profileCurrency}
             setProfileCurrency={setProfileCurrency}
             savePreferences={savePreferences}
-            profileLoading={profileLoading}
-            returnHome={returnHome}
-            message={message}
-          />
-        )}
-        {currentView === "paymentMethods" && (
-          <PaymentMethodsPage
-            profilePaymentMethod={profilePaymentMethod}
-            setProfilePaymentMethod={setProfilePaymentMethod}
-            savePaymentMethod={savePaymentMethod}
             profileLoading={profileLoading}
             returnHome={returnHome}
             message={message}
