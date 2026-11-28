@@ -1822,3 +1822,120 @@ img {
   font-weight: 400;
   line-height: 1.5;
 }
+/* =========================================
+   ANIMATIONS & MOTION
+   Subtle movement only. Turned off automatically
+   for visitors who prefer reduced motion.
+========================================= */
+
+/* 1. Hero: text fades up one line after another */
+.hero-content > * {
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+
+/* 2. Sections fade up as you scroll to them
+      (modern browsers; others simply show them normally) */
+@supports (animation-timeline: view()) {
+  .booking-panel,
+  .section-heading,
+  .destination-grid,
+  .deal-card,
+  .rewards-banner,
+  .my-trips-promo {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* 3. Account pages and My Trips fade in when opened */
+.account-page,
+.trips-page {
+  animation: fade-up 0.5s ease both;
+}
+
+/* 4. Card photos zoom gently on hover */
+.destination-card img,
+.deal-card img {
+  transition: scale 0.6s ease;
+}
+
+.destination-card:hover img,
+.deal-card:hover img {
+  scale: 1.06;
+}
+
+/* 5. Buttons press in slightly when clicked */
+.search-button,
+.hero-button,
+.signup-button {
+  transition: background 0.2s ease, scale 0.1s ease;
+}
+
+.search-button:active,
+.hero-button:active,
+.signup-button:active {
+  scale: 0.98;
+}
+
+/* 6. Account menu, login box and messages appear smoothly */
+.profile-dropdown-menu {
+  transform-origin: top right;
+  animation: pop-in 0.18s ease-out both;
+}
+
+.modal-backdrop {
+  animation: fade-in 0.2s ease both;
+}
+
+.account-modal {
+  animation: pop-in 0.25s ease-out both;
+}
+
+.status-message {
+  animation: fade-in 0.3s ease both;
+}
+
+/* Keyframes (translate/scale are used so hover effects keep working) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Respect visitors who turn off motion in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
