@@ -6,16 +6,18 @@ const TRAVELPAYOUTS = {
   trs: "608121", // your ITRAVEL project ID
 };
 
+// Each partner has its own program number (p) and campaign number.
 const PROGRAMS = {
-  aviasales: "4114",
+  aviasales: { p: "4114", campaign: "100" }, // flights
+  klook: { p: "4110", campaign: "137" }, // hotels, activities, tours
 };
 
 // Wrap any partner page in a Travelpayouts link so the booking is credited to you.
 export function affiliateLink(program, destinationUrl) {
   const params = new URLSearchParams({
-    campaign_id: "100",
+    campaign_id: PROGRAMS[program].campaign,
     marker: TRAVELPAYOUTS.marker,
-    p: PROGRAMS[program],
+    p: PROGRAMS[program].p,
     trs: TRAVELPAYOUTS.trs,
     u: destinationUrl,
   });
@@ -83,6 +85,16 @@ export async function buildFlightLink({
     console.warn("Flight link fallback:", error);
     return affiliateLink("aviasales", "https://www.aviasales.com/");
   }
+}
+
+// Klook search results for a destination (hotels, activities and tours).
+export function buildKlookLink(destination) {
+  const url =
+    "https://www.klook.com/search/result/?query=" +
+    encodeURIComponent(destination.trim()) +
+    "&search_scope=main_search";
+
+  return affiliateLink("klook", url);
 }
 
 // Open a partner page in a new tab. The tab is opened straight away

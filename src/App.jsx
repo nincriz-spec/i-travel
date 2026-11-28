@@ -12,6 +12,12 @@ import CountryCurrencyPage from "./Pages/CountryCurrencyPage.jsx";
 import AccountSettingsPage from "./Pages/AccountSettingsPage.jsx";
 import RewardsPointsPage from "./Pages/RewardsPointsPage.jsx";
 import InfoPage from "./Pages/InfoPage.jsx";
+import {
+  affiliateLink,
+  buildFlightLink,
+  buildKlookLink,
+  openPartnerTab,
+} from "./affiliate.js";
 
 
 // Shown in the footer "Contact Us" link. Put your public email here.
@@ -766,8 +772,12 @@ function App() {
           }
         }
 
+        // Multi-city: open Aviasales so the traveller can finish there.
+        openPartnerTab(() =>
+          affiliateLink("aviasales", "https://www.aviasales.com/")
+        );
         setSearchMessage(
-          "Your multi-city flight details are ready. Live flight search is not connected yet."
+          "Aviasales opened in a new tab. Add your flights there to see prices."
         );
         return;
       }
@@ -801,10 +811,18 @@ function App() {
         return;
       }
 
+      // Send the traveller to Aviasales with their search filled in.
+      openPartnerTab(() =>
+        buildFlightLink({
+          origin,
+          destination,
+          departDate: checkIn,
+          returnDate: flightType === "roundTrip" ? checkOut : "",
+          travelers,
+        })
+      );
       setSearchMessage(
-        "Your " +
-        (flightType === "oneWay" ? "one-way" : "round-trip") +
-        " flight details are ready. Live flight search is not connected yet."
+        "Opening flight prices on Aviasales in a new tab…"
       );
       return;
     }
@@ -819,10 +837,11 @@ function App() {
       return;
     }
 
+    // Hotels, activities and package tours: Klook search results.
+    openPartnerTab(() => buildKlookLink(destination));
     setSearchMessage(
-      "Your " +
-      activeTab.toLowerCase() +
-      " search is ready. Live booking services are not connected yet."
+      "Opening " + activeTab.toLowerCase() + " in " + destination.trim() +
+      " on Klook in a new tab…"
     );
   }
 
