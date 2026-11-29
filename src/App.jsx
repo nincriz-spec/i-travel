@@ -12,6 +12,8 @@ import AccountSettingsPage from "./Pages/AccountSettingsPage.jsx";
 import RewardsPointsPage from "./Pages/RewardsPointsPage.jsx";
 import InfoPage from "./Pages/InfoPage.jsx";
 import NotFoundPage from "./Pages/NotFoundPage.jsx";
+import MemoirsPage from "./Pages/MemoirsPage.jsx";
+import MemoirPage from "./Pages/MemoirPage.jsx";
 
 // Start every new page at the top.
 function ScrollToTop() {
@@ -35,6 +37,8 @@ function App() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/about" component={InfoPage} />
+            <Route path="/memoirs" component={MemoirsPage} />
+            <Route path="/memoirs/:slug" component={MemoirPage} />
 
             <Route path="/trips">
               <ProtectedRoute><MyTripsPage /></ProtectedRoute>

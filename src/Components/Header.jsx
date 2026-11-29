@@ -33,6 +33,14 @@ function Header() {
       </a>
 
       <nav className="nav-actions">
+        <button
+          className="login-link"
+          type="button"
+          onClick={() => navigate("/memoirs")}
+        >
+          Travel Memoirs
+        </button>
+
         <button className="login-link" type="button" onClick={() => goHome("explore")}>
           Explore
         </button>

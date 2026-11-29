@@ -3,6 +3,7 @@ import Booking from "../Components/Booking.jsx";
 import Destination from "../Components/Destination.jsx";
 import Deals from "../Components/Deals.jsx";
 import MyTripsPromo from "../Components/MyTripsPromo.jsx";
+import MemoirsPromo from "../Components/MemoirsPromo.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import useSearch from "../hooks/useSearch.js";
 import { bookingTypes, destinations, deals } from "../data/homeContent.js";
@@ -60,6 +61,8 @@ function Home() {
         savePlannedTrip={search.savePlannedTrip}
         loggedInUser={loggedInUser}
       />
+
+      <MemoirsPromo />
 
       <Destination
         destinations={destinations}

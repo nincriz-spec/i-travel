@@ -11,6 +11,7 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
 - **Accounts**: email and password sign-up and log-in with Supabase Auth, including email confirmation and session handling.
 - **Booking search**: tabs for Hotels, Flights, Activities and Package Tours. Flights support one-way, round-trip and multi-city (up to 5 legs) with date-order validation.
 - **Compare partners**: after a search, travellers choose where to book (Aviasales for flights, Klook for hotels, Klook and KKday for activities and tours) through Travelpayouts affiliate links. Flight links arrive with the route, dates and passengers already filled in.
+- **Travel Memoirs**: personal travel stories at `/memoirs/:country`, with a swipeable photo story, a quick guide, tips and partner links for planning the same trip.
 - **Planned trips**: opening a partner while logged in saves the trip to My Trips automatically.
 - **My Trips**: create, edit and delete saved trips (destination, dates, notes). Stored in Postgres and protected by row-level security, so each user only ever sees their own trips.
 - **My Account**: every account menu item has its own URL (`/profile`, `/trips`, `/rewards`, `/account-settings`). Members-only pages ask logged-out visitors to log in, then return them to the same page:
@@ -128,7 +129,8 @@ src/
 │   └── useGoHome.js        # Back to home / scroll to a section
 ├── Pages/                  # One file per URL
 ├── Components/             # UI pieces: Header, Footer, Booking, Deals…
-└── data/homeContent.js     # Destinations and deals shown on the home page
+└── data/                   # Home page content and Travel Memoirs stories
+public/memoirs/            # Travel Memoirs photos
 public/_redirects           # Lets Netlify serve every URL (e.g. /trips) from index.html
 ```
 
@@ -142,7 +144,8 @@ public/_redirects           # Lets Netlify serve every URL (e.g. /trips) from in
 ## Roadmap
 
 - Connect live hotel and flight search
-- Travel Memoirs: personal travel guides at `/memoirs/:country`
+- More Travel Memoirs (Hong Kong, Vietnam, Switzerland and more)
+- Booked trips detected automatically from partner bookings
 - Earning and redeeming rewards points on completed bookings
 - Password reset by email
 - Tests and CI
