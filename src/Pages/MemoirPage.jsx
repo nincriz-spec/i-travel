@@ -55,14 +55,18 @@ function MemoirPage({ params }) {
   return (
     <article className="memoir-page">
       <header className="memoir-hero">
-        <img src={memoir.cover} alt={memoir.title} />
+        <img
+          src={memoir.cover}
+          alt={memoir.title}
+          style={{ objectPosition: memoir.coverPosition }}
+        />
         <div className="memoir-hero-overlay" />
 
         <div className="memoir-hero-content">
           <Link href="/memoirs" className="memoir-back">
             ← Travel Memoirs
           </Link>
-          <p className="eyebrow">{memoir.country}</p>
+          <p className="eyebrow">{memoir.region || memoir.country}</p>
           <h1>{memoir.title}</h1>
         </div>
       </header>
