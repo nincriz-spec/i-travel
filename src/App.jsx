@@ -553,6 +553,12 @@ function App() {
     setTripMessage("");
   }
 
+  // Logo click (header and footer): go to the home page and scroll to the top.
+  function goHomeTop() {
+    returnHome();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   // Footer page: About Us.
   function openInfoPage(page) {
     setCurrentView(page);
@@ -884,7 +890,7 @@ function App() {
           href="#home"
           onClick={(event) => {
             event.preventDefault();
-            returnHome();
+            goHomeTop();
           }}
         >
           <span className="brand-name">
@@ -1032,6 +1038,7 @@ function App() {
             loggedInUser={loggedInUser}
             openAccount={openAccount}
             openTrips={openTrips}
+            openRewards={openRewards}
           />
         )}
 
@@ -1112,9 +1119,14 @@ function App() {
 
       <footer className="footer">
         <div className="footer-simple">
-          <span className="footer-brand">
+          <button
+            type="button"
+            className="footer-brand footer-brand-link"
+            onClick={goHomeTop}
+            aria-label="ITRAVEL home"
+          >
             <span className="brand-mark">I</span>TRAVEL
-          </span>
+          </button>
           <p>Your next journey starts here.</p>
 
           <nav className="footer-links" aria-label="Footer">

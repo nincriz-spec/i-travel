@@ -3,6 +3,7 @@ function Deals({
   selectDeal,
   loggedInUser,
   openAccount,
+  openRewards,
 }) {
   return (
     <section
@@ -53,21 +54,20 @@ function Deals({
           </p>
 
           {loggedInUser ? (
-            <div className="rewards-balance">
-              <span>YOUR REWARDS BALANCE</span>
-              <strong>0 points</strong>
-              <small>
-                Your rewards balance will appear here when the rewards
-                program is connected.
-              </small>
-            </div>
+            <button
+              className="hero-button"
+              type="button"
+              onClick={openRewards}
+            >
+              VIEW MY REWARDS
+            </button>
           ) : (
             <button
               className="hero-button"
               type="button"
               onClick={() => openAccount("Sign up")}
             >
-              Join I TRAVEL Rewards
+              JOIN NOW
             </button>
           )}
 

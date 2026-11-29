@@ -1,4 +1,3 @@
-
 import Hero from "../Components/Hero";
 import Booking from "../Components/Booking.jsx";
 import Destination from "../Components/Destination.jsx";
@@ -36,6 +35,7 @@ function Home({
   loggedInUser,
   openAccount,
   openTrips,
+  openRewards,
 }) {
   return (
     <>
@@ -78,6 +78,7 @@ function Home({
         selectDeal={selectDeal}
         loggedInUser={loggedInUser}
         openAccount={openAccount}
+        openRewards={openRewards}
       />
 
       <MyTripsPromo openTrips={openTrips} />
