@@ -1,4 +1,10 @@
-function RewardsPointsPage({ rewardsPoints, rewardsLoading, returnHome, message }) {
+import { useLocation } from "wouter";
+import useRewards from "../hooks/useRewards.js";
+
+function RewardsPointsPage() {
+  const { rewardsPoints, rewardsLoading, message } = useRewards();
+  const [, navigate] = useLocation();
+
   return (
     <section className="welcome-section account-page">
       <p className="eyebrow">YOUR ACCOUNT</p>
@@ -26,7 +32,7 @@ function RewardsPointsPage({ rewardsPoints, rewardsLoading, returnHome, message 
           <p>3. Redeem points for discounts on future bookings.</p>
         </div>
 
-        <button className="login-link" type="button" onClick={returnHome}>
+        <button className="login-link" type="button" onClick={() => navigate("/")}>
           Back to Home
         </button>
       </div>

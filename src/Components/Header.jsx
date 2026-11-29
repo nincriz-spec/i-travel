@@ -1,15 +1,13 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
+import { useAuth } from "../context/AuthContext.jsx";
+import useGoHome from "../hooks/useGoHome.js";
 
 // Top bar: logo, Explore, Deals & Rewards, and the account menu.
-function Header({
-  loggedInUser,
-  goHomeTop,
-  goToExplore,
-  goToDealsRewards,
-  openAccount,
-  openPage,
-  handleLogout,
-}) {
+function Header() {
+  const { user: loggedInUser, openAccount, logout } = useAuth();
+  const [, navigate] = useLocation();
+  const goHome = useGoHome();
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Close the menu, then do what the clicked option asks.
@@ -25,7 +23,7 @@ function Header({
         href="#home"
         onClick={(event) => {
           event.preventDefault();
-          goHomeTop();
+          goHome();
         }}
       >
         <span className="brand-name">
@@ -35,14 +33,14 @@ function Header({
       </a>
 
       <nav className="nav-actions">
-        <button className="login-link" type="button" onClick={goToExplore}>
+        <button className="login-link" type="button" onClick={() => goHome("explore")}>
           Explore
         </button>
 
         <button
           className="login-link"
           type="button"
-          onClick={goToDealsRewards}
+          onClick={() => goHome("deals-rewards")}
         >
           Deals &amp; Rewards
         </button>
@@ -78,28 +76,21 @@ function Header({
                     <span>{loggedInUser.email}</span>
                   </div>
 
-                  <button type="button" onClick={() => choose(() => openPage("profile"))}>
+                  <button type="button" onClick={() => choose(() => navigate("/profile"))}>
                     Personal Information
                   </button>
 
-                  <button type="button" onClick={() => choose(() => openPage("trips"))}>
+                  <button type="button" onClick={() => choose(() => navigate("/trips"))}>
                     My Trips
                   </button>
 
-                  <button type="button" onClick={() => choose(() => openPage("rewards"))}>
+                  <button type="button" onClick={() => choose(() => navigate("/rewards"))}>
                     Rewards Points
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => choose(() => openPage("countryCurrency"))}
-                  >
-                    Country &amp; Currency
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => choose(() => openPage("accountSettings"))}
+                    onClick={() => choose(() => navigate("/account-settings"))}
                   >
                     Account Settings
                   </button>
@@ -107,7 +98,7 @@ function Header({
                   <button
                     className="dropdown-logout"
                     type="button"
-                    onClick={() => choose(handleLogout)}
+                    onClick={() => choose(logout)}
                   >
                     Log out
                   </button>

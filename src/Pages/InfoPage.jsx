@@ -1,3 +1,5 @@
+import { useLocation } from "wouter";
+
 // "About Us" page, linked from the footer.
 // Edit the text below to change what the page says.
 
@@ -16,13 +18,15 @@ const ABOUT = {
     {
       heading: "Your travel journal",
       body: [
-        "Create a free account to save trips, set your preferred country and currency, and keep track of your plans.",
+        "Create a free account to save trips and keep track of your travel plans.",
       ],
     },
   ],
 };
 
-function InfoPage({ returnHome }) {
+function InfoPage() {
+  const [, navigate] = useLocation();
+
   return (
     <section className="welcome-section account-page info-page">
       <p className="eyebrow">{ABOUT.eyebrow}</p>
@@ -40,7 +44,7 @@ function InfoPage({ returnHome }) {
         ))}
       </div>
 
-      <button className="login-link" type="button" onClick={returnHome}>
+      <button className="login-link" type="button" onClick={() => navigate("/")}>
         Back to Home
       </button>
     </section>

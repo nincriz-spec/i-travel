@@ -1,14 +1,19 @@
+import { Link } from "wouter";
+import useGoHome from "../hooks/useGoHome.js";
+
 // Shown in the "Contact Us" link. Put your public email here.
 const CONTACT_EMAIL = "crixel33@gmail.com";
 
-function Footer({ goHomeTop, openInfoPage }) {
+function Footer() {
+  const goHome = useGoHome();
+
   return (
     <footer className="footer">
       <div className="footer-simple">
         <button
           type="button"
           className="footer-brand footer-brand-link"
-          onClick={goHomeTop}
+          onClick={() => goHome()}
           aria-label="ITRAVEL home"
         >
           <span className="brand-mark">I</span>TRAVEL
@@ -16,9 +21,7 @@ function Footer({ goHomeTop, openInfoPage }) {
         <p>Your next journey starts here.</p>
 
         <nav className="footer-links" aria-label="Footer">
-          <button type="button" onClick={() => openInfoPage("about")}>
-            About Us
-          </button>
+          <Link href="/about">About Us</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>Contact Us</a>
         </nav>
 

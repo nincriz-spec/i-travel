@@ -3,79 +3,69 @@ import Booking from "../Components/Booking.jsx";
 import Destination from "../Components/Destination.jsx";
 import Deals from "../Components/Deals.jsx";
 import MyTripsPromo from "../Components/MyTripsPromo.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import useSearch from "../hooks/useSearch.js";
+import { bookingTypes, destinations, deals } from "../data/homeContent.js";
 
-function Home({
-  bookingTypes,
-  activeTab,
-  changeTab,
-  flightType,
-  changeFlightType,
-  multiCityFlights,
-  removeFlight,
-  updateMultiCityFlight,
-  getToday,
-  travelers,
-  setTravelers,
-  addFlight,
-  origin,
-  setOrigin,
-  destination,
-  setDestination,
-  checkIn,
-  setCheckIn,
-  checkOut,
-  setCheckOut,
-  handleSearch,
-  searchMessage,
-  searchResults,
-  savePlannedTrip,
-  destinations,
-  setActiveTab,
-  setSearchMessage,
-  deals,
-  selectDeal,
-  loggedInUser,
-  openAccount,
-  openTrips,
-  openRewards,
-}) {
+function Home() {
+  const { user: loggedInUser, flashMessage, openAccount, openProtected } =
+    useAuth();
+  const search = useSearch();
+
+  // Deal cards: switch the search tab and scroll to the search form.
+  function selectDeal(tab) {
+    search.changeTab(tab);
+
+    setTimeout(() => {
+      document.getElementById("booking")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }, 50);
+  }
+
   return (
     <>
+      {flashMessage && (
+        <p className="status-message global-message" role="status">
+          {flashMessage}
+        </p>
+      )}
+
       <Hero />
 
       <Booking
         bookingTypes={bookingTypes}
-        activeTab={activeTab}
-        changeTab={changeTab}
-        flightType={flightType}
-        changeFlightType={changeFlightType}
-        multiCityFlights={multiCityFlights}
-        removeFlight={removeFlight}
-        updateMultiCityFlight={updateMultiCityFlight}
-        getToday={getToday}
-        travelers={travelers}
-        setTravelers={setTravelers}
-        addFlight={addFlight}
-        origin={origin}
-        setOrigin={setOrigin}
-        destination={destination}
-        setDestination={setDestination}
-        checkIn={checkIn}
-        setCheckIn={setCheckIn}
-        checkOut={checkOut}
-        setCheckOut={setCheckOut}
-        handleSearch={handleSearch}
-        searchMessage={searchMessage}
-        searchResults={searchResults}
-        savePlannedTrip={savePlannedTrip}
+        activeTab={search.activeTab}
+        changeTab={search.changeTab}
+        flightType={search.flightType}
+        changeFlightType={search.changeFlightType}
+        multiCityFlights={search.multiCityFlights}
+        removeFlight={search.removeFlight}
+        updateMultiCityFlight={search.updateMultiCityFlight}
+        getToday={search.getToday}
+        travelers={search.travelers}
+        setTravelers={search.setTravelers}
+        addFlight={search.addFlight}
+        origin={search.origin}
+        setOrigin={search.setOrigin}
+        destination={search.destination}
+        setDestination={search.setDestination}
+        checkIn={search.checkIn}
+        setCheckIn={search.setCheckIn}
+        checkOut={search.checkOut}
+        setCheckOut={search.setCheckOut}
+        handleSearch={search.handleSearch}
+        searchMessage={search.searchMessage}
+        searchResults={search.searchResults}
+        savePlannedTrip={search.savePlannedTrip}
         loggedInUser={loggedInUser}
       />
 
       <Destination
         destinations={destinations}
-        setDestination={setDestination}
-        setActiveTab={setActiveTab}
-        setSearchMessage={setSearchMessage}
+        setDestination={search.setDestination}
+        setActiveTab={search.changeTab}
+        setSearchMessage={search.setSearchMessage}
       />
 
       <Deals
@@ -83,10 +73,10 @@ function Home({
         selectDeal={selectDeal}
         loggedInUser={loggedInUser}
         openAccount={openAccount}
-        openRewards={openRewards}
+        openRewards={() => openProtected("/rewards")}
       />
 
-      <MyTripsPromo openTrips={openTrips} />
+      <MyTripsPromo openTrips={() => openProtected("/trips")} />
     </>
   );
 }

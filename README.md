@@ -4,16 +4,17 @@
 
 iTravel is a travel planning web app. Search hotels, flights, activities and package tours, explore destinations, and keep your own list of saved trips, all behind a secure account.
 
-> Status: in active development. Booking search validates input but is not yet connected to live inventory.
+> Status: in active development. Live at [i-travel-8api.netlify.app](https://i-travel-8api.netlify.app).
 
 ## Features
 
 - **Accounts**: email and password sign-up and log-in with Supabase Auth, including email confirmation and session handling.
 - **Booking search**: tabs for Hotels, Flights, Activities and Package Tours. Flights support one-way, round-trip and multi-city (up to 5 legs) with date-order validation.
+- **Compare partners**: after a search, travellers choose where to book (Aviasales for flights, Klook for hotels, Klook and KKday for activities and tours) through Travelpayouts affiliate links. Flight links arrive with the route, dates and passengers already filled in.
+- **Planned trips**: opening a partner while logged in saves the trip to My Trips automatically.
 - **My Trips**: create, edit and delete saved trips (destination, dates, notes). Stored in Postgres and protected by row-level security, so each user only ever sees their own trips.
-- **My Account**: every account menu item opens its own page:
+- **My Account**: every account menu item has its own URL (`/profile`, `/trips`, `/rewards`, `/account-settings`). Members-only pages ask logged-out visitors to log in, then return them to the same page:
   - **Personal Information**: name, contact number and address.
-  - **Country & Currency**: preferred country and currency.
   - **Account Settings**: change password, with the current password checked first.
   - **Rewards Points**: read-only points balance, protected by row-level security.
 - **Explore & Deals**: featured destinations and deal sections that jump straight into the matching search tab.
@@ -22,8 +23,9 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
 
 | Layer    | Tools                                        |
 | -------- | -------------------------------------------- |
-| Frontend | React 19, Vite, plain CSS                    |
+| Frontend | React 19, Vite, wouter (routing), plain CSS  |
 | Backend  | Supabase (Auth + Postgres with RLS)          |
+| Hosting  | Netlify                                      |
 | Tooling  | ESLint, GitHub Codespaces                    |
 
 ## Getting started
@@ -113,12 +115,21 @@ npm run lint      # lint the codebase
 
 ```
 src/
-├── App.jsx           # App state, auth, routing between views, Supabase calls
-├── supabase.js       # Supabase client (reads env variables)
-├── Pages/            # Full-page views: Home, Profile, Country & Currency,
-│                     # Account Settings, Rewards Points
-├── Components/       # UI sections: Hero, Booking, Deals, MyTrips, AccountModal…
-└── assets/           # Images
+├── App.jsx                 # Routes only: which page shows at which URL
+├── supabase.js             # Supabase client (reads env variables)
+├── affiliate.js            # Partner links (Aviasales, Klook, KKday)
+├── context/
+│   └── AuthContext.jsx     # Logged-in user, login/sign-up window, log out
+├── hooks/                  # Data and logic, one area per file
+│   ├── useSearch.js        # Booking search and compare buttons
+│   ├── useTrips.js         # My Trips
+│   ├── useProfile.js       # Personal information
+│   ├── useRewards.js       # Rewards points
+│   └── useGoHome.js        # Back to home / scroll to a section
+├── Pages/                  # One file per URL
+├── Components/             # UI pieces: Header, Footer, Booking, Deals…
+└── data/homeContent.js     # Destinations and deals shown on the home page
+public/_redirects           # Lets Netlify serve every URL (e.g. /trips) from index.html
 ```
 
 ## Security notes
@@ -131,7 +142,7 @@ src/
 ## Roadmap
 
 - Connect live hotel and flight search
-- Client-side routing (shareable URLs per page)
+- Travel Memoirs: personal travel guides at `/memoirs/:country`
 - Earning and redeeming rewards points on completed bookings
 - Password reset by email
 - Tests and CI

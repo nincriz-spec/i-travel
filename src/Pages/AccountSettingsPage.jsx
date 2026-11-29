@@ -1,6 +1,11 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
+import { useAuth } from "../context/AuthContext.jsx";
 
-function AccountSettingsPage({ accountEmail, changePassword, returnHome }) {
+function AccountSettingsPage() {
+  const { user, changePassword } = useAuth();
+  const [, navigate] = useLocation();
+  const accountEmail = user.email;
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -95,7 +100,7 @@ function AccountSettingsPage({ accountEmail, changePassword, returnHome }) {
           {saving ? "Updating..." : "Update Password"}
         </button>
 
-        <button className="login-link" type="button" onClick={returnHome}>
+        <button className="login-link" type="button" onClick={() => navigate("/")}>
           Back to Home
         </button>
       </form>

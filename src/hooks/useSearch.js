@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { supabase } from "../supabase";
 import { getCompareLinks } from "../affiliate.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 // The booking search on the home page: the form fields, checking what
 // the traveller typed, and the "Compare on" partner buttons.
 // Opening a partner saves a planned trip to My Trips (when logged in).
 
-function useSearch({ loggedInUser }) {
+function useSearch() {
+  const { user: loggedInUser } = useAuth();
   const [activeTab, setActiveTab] = useState("Hotels");
   const [searchMessage, setSearchMessage] = useState("");
   // Partner buttons shown after a search: { heading, links, trip, tripSaved }

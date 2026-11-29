@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../supabase";
 
 // My Trips: load, add, edit and delete saved trips.
 // Trips are stored in the Supabase "trips" table.
 // Row-level security makes sure each user only sees their own trips.
+// Trips load automatically when the My Trips page opens.
 
 function useTrips() {
   const [trips, setTrips] = useState([]);
-  const [tripsLoading, setTripsLoading] = useState(false);
+  const [tripsLoading, setTripsLoading] = useState(true);
   const [tripDestination, setTripDestination] = useState("");
   const [tripStartDate, setTripStartDate] = useState("");
   const [tripEndDate, setTripEndDate] = useState("");
@@ -16,10 +17,7 @@ function useTrips() {
   const [tripSaving, setTripSaving] = useState(false);
   const [editingTripId, setEditingTripId] = useState(null);
 
-  async function loadTrips() {
-    setTripsLoading(true);
-    setTripMessage("");
-
+  const loadTrips = useCallback(async () => {
     try {
       const { data, error } = await supabase
         .from("trips")
@@ -39,7 +37,11 @@ function useTrips() {
     } finally {
       setTripsLoading(false);
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    loadTrips();
+  }, [loadTrips]);
 
   async function saveTrip(event) {
     event.preventDefault();
@@ -146,12 +148,6 @@ function useTrips() {
     }
   }
 
-  // Forget the trips on screen (used when logging out).
-  function clearTrips() {
-    setTrips([]);
-    cancelTripEdit();
-  }
-
   return {
     trips,
     tripsLoading,
@@ -164,15 +160,12 @@ function useTrips() {
     tripNotes,
     setTripNotes,
     tripMessage,
-    setTripMessage,
     tripSaving,
     editingTripId,
-    loadTrips,
     saveTrip,
     editTrip,
     cancelTripEdit,
     deleteTrip,
-    clearTrips,
   };
 }
 
