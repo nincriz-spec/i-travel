@@ -10,6 +10,7 @@ const TRAVELPAYOUTS = {
 const PROGRAMS = {
   aviasales: { p: "4114", campaign: "100" }, // flights
   klook: { p: "4110", campaign: "137" }, // hotels, activities, tours
+  kkday: { p: "9074", campaign: "633" }, // activities, tours
 };
 
 // Wrap any partner page in a Travelpayouts link so the booking is credited to you.
@@ -108,6 +109,53 @@ export function buildKlookLink(destination, searchType) {
     "klook",
     `https://www.klook.com/search/result/?${params.toString()}`
   );
+}
+
+// KKday activity and tour results for a destination.
+export function buildKkdayLink(destination) {
+  const keyword = encodeURIComponent(destination.trim().toLowerCase());
+
+  return affiliateLink(
+    "kkday",
+    `https://www.kkday.com/en-sg/product/productlist/${keyword}`
+  );
+}
+
+// The partner buttons shown after a search, one per partner.
+// Returns a list like [{ partner: "Klook", url: "https://tp.media/..." }].
+export async function getCompareLinks({
+  searchType,
+  origin,
+  destination,
+  checkIn,
+  checkOut,
+  flightType,
+  travelers,
+}) {
+  if (searchType === "Flights") {
+    const url =
+      flightType === "multiCity"
+        ? affiliateLink("aviasales", "https://www.aviasales.com/")
+        : await buildFlightLink({
+            origin,
+            destination,
+            departDate: checkIn,
+            returnDate: flightType === "roundTrip" ? checkOut : "",
+            travelers,
+          });
+
+    return [{ partner: "Aviasales", url }];
+  }
+
+  if (searchType === "Hotels") {
+    return [{ partner: "Klook", url: buildKlookLink(destination, "Hotels") }];
+  }
+
+  // Activities and Package Tours
+  return [
+    { partner: "Klook", url: buildKlookLink(destination, searchType) },
+    { partner: "KKday", url: buildKkdayLink(destination) },
+  ];
 }
 
 // Open a partner page in a new tab. The tab is opened straight away

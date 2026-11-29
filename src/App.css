@@ -2168,3 +2168,66 @@ img {
 .footer-brand-link:hover {
   color: var(--gold);
 }
+/* =========================================
+   COMPARE PARTNERS (after a search)
+========================================= */
+
+.compare-panel {
+  margin: 0 24px 24px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--cream, #faf8f4);
+  text-align: left;
+  animation: fade-in 0.3s ease both;
+}
+
+.compare-heading {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+.compare-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.compare-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, translate 0.2s ease;
+}
+
+.compare-button:hover {
+  background: var(--green);
+  color: #fff;
+  translate: 0 -1px;
+}
+
+.compare-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .compare-panel {
+    margin: 0 14px 18px;
+  }
+
+  .compare-button {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}

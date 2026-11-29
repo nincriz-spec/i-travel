@@ -21,6 +21,9 @@ function Booking({
     setCheckOut,
     handleSearch,
     searchMessage,
+    searchResults,
+    savePlannedTrip,
+    loggedInUser,
 }) {
     return (
         <section className="booking-section" id="booking">
@@ -331,11 +334,42 @@ function Booking({
                         {searchMessage}
                     </p>
                 )}
+
+                {searchResults && (
+                    <div className="compare-panel" role="status">
+                        <p className="compare-heading">{searchResults.heading}</p>
+
+                        {searchResults.links.length === 0 ? (
+                            <p className="compare-note">Finding the best partners…</p>
+                        ) : (
+                            <div className="compare-buttons">
+                                {searchResults.links.map((link) => (
+                                    <a
+                                        key={link.partner}
+                                        className="compare-button"
+                                        href={link.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer sponsored"
+                                        onClick={() => savePlannedTrip(link.partner)}
+                                    >
+                                        <span>{link.partner}</span>
+                                        <span aria-hidden="true">↗</span>
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+
+                        <p className="compare-note">
+                            {!loggedInUser
+                                ? "Log in to save this trip to My Trips automatically."
+                                : searchResults.tripSaved
+                                    ? "Saved to My Trips as a planned trip."
+                                    : "Opening a partner saves this trip to My Trips."}
+                        </p>
+                    </div>
+                )}
             </div>
         </section>
-
-
-
     );
 }
 

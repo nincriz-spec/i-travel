@@ -27,6 +27,8 @@ function Home({
   setCheckOut,
   handleSearch,
   searchMessage,
+  searchResults,
+  savePlannedTrip,
   destinations,
   setActiveTab,
   setSearchMessage,
@@ -64,6 +66,9 @@ function Home({
         setCheckOut={setCheckOut}
         handleSearch={handleSearch}
         searchMessage={searchMessage}
+        searchResults={searchResults}
+        savePlannedTrip={savePlannedTrip}
+        loggedInUser={loggedInUser}
       />
 
       <Destination
