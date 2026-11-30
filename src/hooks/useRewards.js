@@ -1,52 +1,56 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../supabase";
 
-// Rewards points are stored in the Supabase "rewards" table.
-// Row-level security lets each user read (never change) only their own points.
+// Rewards points come from the Supabase "points_ledger" table: one row for
+// every change (welcome bonus, booking, redeem). Row-level security lets
+// each member read only their own rows, and never change them.
+
+export const PESO_PER_POINT = 0.1; // 1,000 points = ₱100
 
 function useRewards() {
-  const [rewardsPoints, setRewardsPoints] = useState(0);
+  const [entries, setEntries] = useState([]);
   const [rewardsLoading, setRewardsLoading] = useState(true);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    let active = true;
+  const loadRewards = useCallback(async () => {
+    try {
+      const { data, error } = await supabase
+        .from("points_ledger")
+        .select("id, kind, points, status, description, created_at")
+        .order("created_at", { ascending: false });
 
-    async function loadRewards() {
-      try {
-        const { data, error } = await supabase
-          .from("rewards")
-          .select("points")
-          .maybeSingle();
-
-        if (!active) return;
-
-        if (error) {
-          console.error("Unable to load rewards:", error);
-          setMessage("Unable to load your rewards points.");
-          return;
-        }
-
-        // No row yet means the user has not earned any points.
-        setRewardsPoints(data?.points ?? 0);
-      } catch (error) {
+      if (error) {
         console.error("Unable to load rewards:", error);
-        if (active) {
-          setMessage("Unable to load your rewards points. Please try again.");
-        }
-      } finally {
-        if (active) setRewardsLoading(false);
+        setMessage("Unable to load your rewards points.");
+        return;
       }
+
+      setEntries(data || []);
+    } catch (error) {
+      console.error("Unable to load rewards:", error);
+      setMessage("Unable to load your rewards points. Please try again.");
+    } finally {
+      setRewardsLoading(false);
     }
-
-    loadRewards();
-
-    return () => {
-      active = false;
-    };
   }, []);
 
-  return { rewardsPoints, rewardsLoading, message };
+  useEffect(() => {
+    loadRewards();
+  }, [loadRewards]);
+
+  const sum = (status) =>
+    entries
+      .filter((entry) => entry.status === status)
+      .reduce((total, entry) => total + entry.points, 0);
+
+  return {
+    entries,
+    rewardsPoints: sum("confirmed"),
+    pendingPoints: sum("pending"),
+    rewardsLoading,
+    message,
+    reloadRewards: loadRewards,
+  };
 }
 
 export default useRewards;

@@ -1,5 +1,25 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../supabase";
+
 // Two small cards at the bottom of the home page: My Trips and Rewards.
 function MemberCards({ loggedInUser, openTrips, openRewards, openAccount }) {
+  // How many of the 34 welcome bonuses are still available.
+  const [spotsLeft, setSpotsLeft] = useState(null);
+
+  useEffect(() => {
+    supabase
+      .rpc("welcome_bonus_left")
+      .then(({ data, error }) => {
+        if (!error && typeof data === "number") setSpotsLeft(data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const rewardsText =
+    spotsLeft > 0
+      ? `Our first 34 members get 1,000 welcome points (₱100). Only ${spotsLeft} ${spotsLeft === 1 ? "spot" : "spots"} left!`
+      : "Earn points when you book through iTravel. 1,000 points = ₱100.";
+
   return (
     <section className="member-cards">
       <article className="member-card">
@@ -14,7 +34,7 @@ function MemberCards({ loggedInUser, openTrips, openRewards, openAccount }) {
       <article className="member-card">
         <p className="eyebrow">REWARDS</p>
         <h3>Earn points as you travel</h3>
-        <p>Member points and rewards are coming soon.</p>
+        <p>{rewardsText}</p>
         {loggedInUser ? (
           <button className="search-button" type="button" onClick={openRewards}>
             View My Rewards

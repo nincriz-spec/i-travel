@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { supabase } from "../supabase";
 import AccountModal from "../Components/AccountModal.jsx";
+import { startPartnerClickTracking } from "../partnerClicks.js";
 
 // Shares the logged-in user with every page and component, so nothing
 // has to pass it down as props. Also owns the login / sign-up window.
@@ -86,6 +87,30 @@ export function AuthProvider({ children }) {
       data.subscription.unsubscribe();
     };
   }, []);
+
+  // Welcome bonus: the first 34 members with a confirmed email get
+  // 1,000 points. The server decides, so this is safe to call every login.
+  useEffect(() => {
+    if (!user?.id) return;
+
+    supabase
+      .rpc("claim_welcome_bonus")
+      .then(({ data, error }) => {
+        if (!error && data > 0) {
+          showFlash(
+            "🎉 Welcome to iTravel! 1,000 bonus points (₱100) have been added to your Rewards."
+          );
+        }
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
+
+  // Booking points: tag partner links with a Sub ID while logged in.
+  useEffect(() => {
+    if (!user?.id) return undefined;
+    return startPartnerClickTracking();
+  }, [user?.id]);
 
   // Show a message on the home page for a few seconds.
   function showFlash(text) {

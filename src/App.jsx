@@ -11,6 +11,7 @@ import ProfilePage from "./Pages/ProfilePage.jsx";
 import AccountSettingsPage from "./Pages/AccountSettingsPage.jsx";
 import RewardsPointsPage from "./Pages/RewardsPointsPage.jsx";
 import InfoPage from "./Pages/InfoPage.jsx";
+import RewardsTermsPage from "./Pages/RewardsTermsPage.jsx";
 import NotFoundPage from "./Pages/NotFoundPage.jsx";
 import MemoirsPage from "./Pages/MemoirsPage.jsx";
 import MemoirPage from "./Pages/MemoirPage.jsx";
@@ -37,6 +38,7 @@ function App() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/about" component={InfoPage} />
+            <Route path="/rewards-terms" component={RewardsTermsPage} />
             <Route path="/memoirs" component={MemoirsPage} />
             <Route path="/memoirs/:slug" component={MemoirPage} />
 

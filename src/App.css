@@ -2893,3 +2893,355 @@ img {
     padding: 20px;
   }
 }
+
+/* =========================================
+   PROMO CODES
+========================================= */
+
+.content-section.promo-section {
+  padding-top: 24px;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+  justify-content: center;
+  gap: 20px;
+}
+
+.promo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  border: 2px dashed rgba(156, 131, 84, 0.55);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+}
+
+/* Ticket notches on each side */
+.promo-card::before,
+.promo-card::after {
+  content: "";
+  position: absolute;
+  top: 58%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cream);
+  transform: translateY(-50%);
+}
+
+.promo-card::before {
+  left: -12px;
+}
+
+.promo-card::after {
+  right: -12px;
+}
+
+.promo-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.promo-partner {
+  color: #9c8354;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.promo-discount {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.promo-card h3 {
+  margin: 14px 0 4px;
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.promo-details {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.promo-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(36, 69, 61, 0.2);
+  border-radius: 8px;
+  background: #f8f5ec;
+  color: var(--green);
+  font: inherit;
+  cursor: pointer;
+}
+
+.promo-code span:first-child {
+  min-width: 0;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.promo-copy {
+  flex: 0 0 auto;
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.promo-code:hover {
+  border-color: var(--green);
+}
+
+.promo-conditions {
+  margin: 12px 0 18px;
+  color: #888c85;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.promo-book {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+  text-decoration: none;
+}
+
+.promo-reveal {
+  text-decoration: none;
+}
+
+.promo-reveal span:first-child {
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+
+.promo-more {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.promo-more .text-button {
+  padding: 8px 4px;
+  border: none;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.promo-locked span:first-child {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.promo-book {
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================================
+   REWARDS POINTS HISTORY
+========================================= */
+
+.rewards-balance-card h3 {
+  margin-bottom: 4px;
+  font-size: 34px;
+}
+
+.points-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+.points-row strong {
+  display: block;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.points-row span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.points-row b {
+  flex: 0 0 auto;
+  color: var(--green);
+  font-size: 16px;
+}
+
+.points-pending b {
+  color: #9c8354;
+}
+
+.points-cancelled b {
+  color: #b0b3ad;
+  text-decoration: line-through;
+}
+
+.account-page .profile-rewards-summary {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px auto;
+}
+
+/* =========================================
+   REDEEMING POINTS (coupons)
+========================================= */
+
+.redeem-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.redeem-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.redeem-hint,
+.redeem-message {
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.redeem-message {
+  color: var(--green) !important;
+  font-weight: 600;
+}
+
+.rewards-steps ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.rewards-steps a {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.coupon-card {
+  margin-top: 12px;
+  padding: 16px;
+  border: 2px dashed rgba(156, 131, 84, 0.5);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.coupon-cancelled,
+.coupon-expired {
+  opacity: 0.55;
+}
+
+.coupon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.coupon-top b {
+  color: var(--green);
+  font-size: 22px;
+}
+
+.coupon-code {
+  margin: 0 !important;
+  color: var(--green) !important;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 16px !important;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.coupon-status {
+  margin: 2px 0 0 !important;
+  color: #9c8354 !important;
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+.coupon-note {
+  margin: 10px 0 0 !important;
+}
+
+.coupon-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.coupon-form .field {
+  margin-bottom: 0;
+}
+
+.coupon-wide {
+  grid-column: 1 / -1;
+}
+
+.coupon-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.coupon-cancel {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .coupon-form {
+    grid-template-columns: 1fr;
+  }
+}

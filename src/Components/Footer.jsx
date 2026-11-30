@@ -22,6 +22,7 @@ function Footer() {
 
         <nav className="footer-links" aria-label="Footer">
           <Link href="/about">About Us</Link>
+          <Link href="/rewards-terms">Rewards terms</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>Contact Us</a>
         </nav>
 

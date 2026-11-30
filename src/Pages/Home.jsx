@@ -2,6 +2,7 @@ import Hero from "../Components/Hero";
 import Booking from "../Components/Booking.jsx";
 import Destination from "../Components/Destination.jsx";
 import Deals from "../Components/Deals.jsx";
+import PromoCodes from "../Components/PromoCodes.jsx";
 import MemberCards from "../Components/MemberCards.jsx";
 import MemoirsPromo from "../Components/MemoirsPromo.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -72,6 +73,8 @@ function Home() {
       />
 
       <Deals deals={deals} selectDeal={selectDeal} />
+
+      <PromoCodes />
 
       <MemberCards
         loggedInUser={loggedInUser}

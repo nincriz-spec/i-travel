@@ -2,47 +2,59 @@
 
 **Travel. Discover. Begin again.**
 
-iTravel is a travel planning web app. Search hotels, flights, activities and package tours, explore destinations, and keep your own list of saved trips, all behind a secure account.
+iTravel is a travel planning web app. Search hotels, flights, activities and package tours, read real travel stories, unlock member promo codes, and earn rewards points on bookings made through partner sites.
 
-> Status: in active development. Live at [i-travel-8api.netlify.app](https://i-travel-8api.netlify.app).
+> Live at **[itravelmemoirs.com](https://itravelmemoirs.com)**
 
 ## Features
 
-- **Accounts**: email and password sign-up and log-in with Supabase Auth, including email confirmation and session handling.
-- **Booking search**: tabs for Hotels, Flights, Activities and Package Tours. Flights support one-way, round-trip and multi-city (up to 5 legs) with date-order validation.
-- **Compare partners**: after a search, travellers choose where to book (Aviasales for flights, Klook for hotels, Klook and KKday for activities and tours) through Travelpayouts affiliate links. Flight links arrive with the route, dates and passengers already filled in.
-- **Travel Memoirs**: personal travel stories at `/memoirs/:country`, with a swipeable photo story, a quick guide, tips, more places worth visiting and partner links for planning the same trip.
+### Plan and book
+- **Booking search** in the home page hero: Hotels, Flights, Activities and Package Tours. Flights support one-way, round-trip and multi-city (up to 5 legs) with date-order validation.
+- **Compare partners**: after a search, travellers choose where to book (Aviasales for flights, Klook for hotels, Klook and KKday for activities and tours) through Travelpayouts affiliate links. Flight links arrive with the route, dates and passengers filled in.
+- **Popular destinations** as postcards: one click fills the search.
 - **Planned trips**: opening a partner while logged in saves the trip to My Trips automatically.
-- **My Trips**: create, edit and delete saved trips (destination, dates, notes). Stored in Postgres and protected by row-level security, so each user only ever sees their own trips.
-- **My Account**: every account menu item has its own URL (`/profile`, `/trips`, `/rewards`, `/account-settings`). Members-only pages ask logged-out visitors to log in, then return them to the same page:
-  - **Personal Information**: name, contact number and address.
-  - **Account Settings**: change password, with the current password checked first.
-  - **Forgot password**: a reset code (or link) is emailed, then the user sets a new password. The reply is the same whether or not the email is registered.
-  - **Rewards Points**: read-only points balance, protected by row-level security.
-- **Home page**: search sits inside the hero, followed by Travel Memoirs, popular destinations (one click fills the search), deals that open the matching search tab, and My Trips and Rewards cards.
+
+### Travel Memoirs
+- Personal travel stories for 10 places at `/memoirs/:country`, each with a swipeable photo story, a quick guide, tips and partner links.
+- **Beyond the Highlights**: more places to visit, with photos and descriptions loaded live from Wikipedia's API (cached per visit, with credit), and a pop-up with tour links.
+
+### Members
+- **Accounts** with Supabase Auth: sign-up with email confirmation, log-in, and **forgot password** by emailed code or link (the reply is the same whether or not an email is registered).
+- **Members-only promo codes**: codes live in Supabase and can be changed from the dashboard without a redeploy. Logged-out visitors only receive a teaser (discount and title) from a database function, never the codes. Expired codes hide themselves.
+- **Rewards points**:
+  - A **welcome bonus** for the first 34 members with a confirmed email, enforced in the database with an advisory lock so the limit can't be raced.
+  - **Booking points**: each partner click by a member gets its own Sub ID. A scheduled Edge Function reads the Travelpayouts statistics API daily and adds pending points, then confirmed or cancelled points as partners update the booking.
+  - **Redeeming**: 1,000 points become a ₱100 coupon. Members submit their booking and payout method, and coupons expire after 90 days with points returned automatically.
+  - A **points history** and a public **Rewards terms** page.
+- **My Trips**: create, edit and delete saved trips.
+- **My Account** pages with their own URLs (`/profile`, `/trips`, `/rewards`, `/account-settings`). Members-only pages ask logged-out visitors to log in, then return them to the same page.
 
 ## Tech stack
 
-| Layer    | Tools                                        |
-| -------- | -------------------------------------------- |
-| Frontend | React 19, Vite, wouter (routing), plain CSS  |
-| Backend  | Supabase (Auth + Postgres with RLS)          |
-| Hosting  | Netlify                                      |
-| Tooling  | ESLint, GitHub Codespaces                    |
+| Layer    | Tools                                                                 |
+| -------- | --------------------------------------------------------------------- |
+| Frontend | React 19, Vite, wouter (routing), plain CSS                           |
+| Backend  | Supabase: Auth, Postgres with row-level security, SQL functions, Edge Functions (Deno), Cron |
+| APIs     | Travelpayouts (affiliate links and statistics), Wikipedia REST API    |
+| Hosting  | Netlify, custom domain                                                |
+| Tooling  | ESLint, GitHub Codespaces                                             |
+
+## How rewards stay safe
+
+Points are money, so the browser is never trusted with them:
+
+- Members can **read** only their own points, coupons and clicks. There are no insert or update policies on `points_ledger` or `redemptions`, so nobody can change points from the website.
+- Every change goes through `security definer` SQL functions that check the rules: enough points, one open coupon at a time, a booking of at least ₱2,000, and valid payout details.
+- Booking points are written only by `record_partner_booking`, which can be called by the server (`service_role`) and nobody else. A booking is never counted twice, because each one is stored with a unique `booking_ref`.
+- The Travelpayouts API token and the cron secret are **Edge Function secrets**, never `VITE_` variables, so they never reach the browser.
 
 ## Getting started
 
 ### 1. Open the project
 
-**Option A: GitHub Codespaces (no setup needed)**
+**Option A: GitHub Codespaces.** On the repo page, click **Code → Codespaces → Create codespace on main**, then run `npm install`.
 
-On the repo page, click **Code → Codespaces → Create codespace on main**, then run:
-
-```bash
-npm install
-```
-
-**Option B: Run it on your own computer**
+**Option B: your own computer.**
 
 ```bash
 git clone https://github.com/nincriz-spec/i-travel.git
@@ -63,48 +75,23 @@ Copy `.env.example` to `.env` and fill in the values from your Supabase project 
 
 ### 3. Database
 
-Run the following in the Supabase **SQL Editor**.
+Run the files in `supabase/sql/` in order, in the Supabase **SQL Editor**:
 
-**Saved trips**: create a `trips` table in Supabase with row-level security turned on:
+| File                               | What it creates                                        |
+| ---------------------------------- | ------------------------------------------------------ |
+| `01_trips.sql`                     | My Trips                                               |
+| `02_points_and_welcome_bonus.sql`  | Points history and the welcome bonus                   |
+| `03_promo_codes.sql`               | Members-only promo codes, with sample codes            |
+| `04_redeeming.sql`                 | Coupons, payouts and automatic refunds                 |
+| `05_booking_points.sql`            | Partner click tracking and booking points              |
 
-```sql
-create table public.trips (
-  id          uuid primary key default gen_random_uuid(),
-  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  destination text not null,
-  start_date  date,
-  end_date    date,
-  notes       text default '',
-  created_at  timestamptz not null default now()
-);
+### 4. Booking points sync (optional)
 
-alter table public.trips enable row level security;
+1. Deploy `supabase/functions/sync-bookings` as an Edge Function.
+2. Add the Edge Function secrets `TRAVELPAYOUTS_API_TOKEN` and `SYNC_SECRET`.
+3. Create a daily Supabase Cron job that calls the function with the header `x-sync-secret: <your SYNC_SECRET>`.
 
-create policy "Users manage their own trips"
-  on public.trips
-  for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
-```
-
-**Rewards points**: users can read their own balance but can never change it. Points are meant to be added only from the server side.
-
-```sql
-create table public.rewards (
-  user_id    uuid primary key references auth.users (id) on delete cascade,
-  points     integer not null default 0 check (points >= 0),
-  updated_at timestamptz not null default now()
-);
-
-alter table public.rewards enable row level security;
-
-create policy "Users can view their own rewards"
-  on public.rewards
-  for select
-  using (auth.uid() = user_id);
-```
-
-### 4. Run
+### 5. Run
 
 ```bash
 npm run dev       # start the dev server
@@ -120,18 +107,24 @@ src/
 ├── App.jsx                 # Routes only: which page shows at which URL
 ├── supabase.js             # Supabase client (reads env variables)
 ├── affiliate.js            # Partner links (Aviasales, Klook, KKday)
+├── partnerClicks.js        # Adds a Sub ID to partner links for booking points
 ├── context/
-│   └── AuthContext.jsx     # Logged-in user, login/sign-up window, log out
+│   └── AuthContext.jsx     # Logged-in user, login/sign-up/reset window, welcome bonus
 ├── hooks/                  # Data and logic, one area per file
 │   ├── useSearch.js        # Booking search and compare buttons
 │   ├── useTrips.js         # My Trips
 │   ├── useProfile.js       # Personal information
-│   ├── useRewards.js       # Rewards points
-│   └── useGoHome.js        # Back to home / scroll to a section
+│   ├── useRewards.js       # Points balance and history
+│   ├── useRedemptions.js   # Coupons and payouts
+│   ├── usePromoCodes.js    # Members-only promo codes
+│   └── useWikiSummary.js   # Place photos and descriptions from Wikipedia
 ├── Pages/                  # One file per URL
-├── Components/             # UI pieces: Header, Footer, Booking, Deals…
+├── Components/             # UI pieces: Header, Footer, Booking, PromoCodes…
 └── data/                   # Home page content and Travel Memoirs stories
-public/memoirs/            # Travel Memoirs photos
+supabase/
+├── sql/                    # Database tables, policies and functions, in order
+└── functions/sync-bookings # Daily Edge Function for booking points
+public/memoirs/             # Travel Memoirs photos
 public/_redirects           # Lets Netlify serve every URL (e.g. /trips) from index.html
 ```
 
@@ -139,16 +132,15 @@ public/_redirects           # Lets Netlify serve every URL (e.g. /trips) from in
 
 - All user data access goes through Supabase with row-level security. The frontend only uses the public publishable key.
 - iTravel never handles payments or card details. Bookings are completed and paid on partner sites.
-- Rewards points live in their own table rather than in user profile data, which users can edit themselves.
-- Changing a password requires the current password.
+- Payout details (a mobile number or email) are only asked for when redeeming and are visible only to the member and the site owner.
+- Changing a password requires the current password, and password reset never reveals whether an email is registered.
 
 ## Roadmap
 
-- Connect live hotel and flight search
-- More Travel Memoirs (Hong Kong, Vietnam, Switzerland and more)
-- Booked trips detected automatically from partner bookings
-- Earning and redeeming rewards points on completed bookings
-- Password reset by email
+- Code-splitting to make the first page load faster
+- Mark trips as "Booked" automatically from partner bookings
+- Admin page for approving coupons
+- Live hotel and flight prices
 - Tests and CI
 
 ## Author

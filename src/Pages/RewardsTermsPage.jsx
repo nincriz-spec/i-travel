@@ -1,0 +1,77 @@
+import { useLocation } from "wouter";
+
+// "Rewards terms" page, linked from the Rewards page and the footer.
+// Edit the text below to change the rules shown to members.
+
+const SECTIONS = [
+  {
+    heading: "Earning points",
+    body: [
+      "You earn points when you are logged in to iTravel, open Klook or KKday from iTravel, and complete a booking.",
+      "Points show as pending until the partner confirms the booking. Klook confirms when the booking is completed. KKday confirms after your trip, then checks the booking within 30 days of the end of that month.",
+      "Bookings that are cancelled or refunded don't earn points. If points were already added, they are removed.",
+      "Some products don't earn points, for example items the partner doesn't pay us for. If in doubt, ask us before you book.",
+    ],
+  },
+  {
+    heading: "Welcome bonus",
+    body: [
+      "Our first 34 members with a confirmed email get 1,000 welcome points, once per person.",
+      "Welcome points can only be used together with a qualifying booking, as described below. They can't be exchanged for cash on their own.",
+    ],
+  },
+  {
+    heading: "Redeeming points",
+    body: [
+      "1,000 points can be redeemed for a ₱100 coupon. You can have one coupon in progress at a time.",
+      "To use a coupon, book a hotel, tour or activity worth ₱2,000 or more on Klook or KKday, opening the partner from iTravel, then send us your booking ID on the Rewards page.",
+      "Each coupon can be used for one booking. Coupons expire 90 days after you redeem them. If a coupon is cancelled or expires unused, your points are returned.",
+      "We send ₱100 to your GCash or Maya, or as a Klook gift card by email, within 30 days after the partner confirms your booking.",
+      "If the booking is cancelled or can't be confirmed, the coupon is cancelled and your points are returned.",
+    ],
+  },
+  {
+    heading: "Your details",
+    body: [
+      "We only ask for your mobile number or email when you redeem, and only use it to send your payout. Only you and iTravel can see it.",
+    ],
+  },
+  {
+    heading: "Fair use and changes",
+    body: [
+      "Points have no cash value except as described here and can't be transferred to another account.",
+      "We may cancel points or coupons gained through fake accounts, fake bookings or other misuse.",
+      "We may change or end the rewards program. If we do, we'll give members notice, and coupons already in progress will still be honoured.",
+      "Questions? Contact us using the Contact Us link at the bottom of every page.",
+    ],
+  },
+];
+
+function RewardsTermsPage() {
+  const [, navigate] = useLocation();
+
+  return (
+    <section className="welcome-section account-page info-page">
+      <p className="eyebrow">ITRAVEL REWARDS</p>
+      <h2>Rewards terms</h2>
+      <p>How points, coupons and payouts work.</p>
+
+      <div className="info-content">
+        {SECTIONS.map((section) => (
+          <div className="info-section" key={section.heading}>
+            <h3>{section.heading}</h3>
+            {section.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <button className="login-link" type="button" onClick={() => navigate("/")}>
+        Back to Home
+      </button>
+    </section>
+  );
+}
+
+export default RewardsTermsPage;
