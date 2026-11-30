@@ -35,9 +35,11 @@ function MemoirsPage() {
         ))}
       </div>
 
-      <p className="memoir-coming-soon">
-        <span>Coming soon:</span> {comingSoon.join(" · ")}
-      </p>
+      {comingSoon.length > 0 && (
+        <p className="memoir-coming-soon">
+          <span>Coming soon:</span> {comingSoon.join(" · ")}
+        </p>
+      )}
     </section>
   );
 }

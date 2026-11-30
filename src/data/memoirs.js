@@ -6,9 +6,9 @@ export const memoirs = [
   {
     slug: "malaysia",
     country: "Malaysia",
-    title: "Walking above the clouds in Langkawi",
+    title: "From city towers to cloud bridges in Malaysia",
     summary:
-      "A bridge in the sky in Langkawi, then cool flower hills in Cameron Highlands.",
+      "City lights in Kuala Lumpur, old red streets in Melaka, a bridge in the sky in Langkawi and cool flower hills in Cameron Highlands.",
     cover: "/memoirs/malaysia/sky-bridge-cover.jpg",
     intro:
       "Some places make you forget everything you carried with you. For me, it was a bridge hanging over the rainforest, with the sea stretching out to the horizon.",
@@ -51,6 +51,36 @@ export const memoirs = [
         caption:
           "A sea of purple and a lavender ice cream in my hand. Small, sweet moments like this are why I keep going.",
       },
+      {
+        image: "/memoirs/malaysia/batu-caves.jpg",
+        place: "Batu Caves, Selangor",
+        caption:
+          "Rainbow steps climbing up to a cave, with a giant golden statue standing guard. Every colour looked brighter here.",
+      },
+      {
+        image: "/memoirs/malaysia/petronas-twin-towers.jpg",
+        place: "Petronas Twin Towers, Kuala Lumpur",
+        caption:
+          "Silver towers glowing at night and a lot of laughing. Kuala Lumpur after dark is pure energy.",
+      },
+      {
+        image: "/memoirs/malaysia/putrajaya.jpg",
+        place: "Putrajaya",
+        caption:
+          "Giant colourful letters, green domes and wide open squares. A calm, rainy morning outside the big city.",
+      },
+      {
+        image: "/memoirs/malaysia/melaka-red-square.jpg",
+        place: "Dutch Square, Melaka",
+        caption:
+          "Old red buildings, yellow flowers and a big I LOVE MELAKA sign. The evening light made everything glow.",
+      },
+      {
+        image: "/memoirs/malaysia/genting-skytropolis.jpg",
+        place: "Genting Highlands",
+        caption:
+          "Cotton candy bigger than my face, in a theme park full of lights up in the mountains. I felt like a kid again.",
+      },
     ],
 
     // Short practical guide.
@@ -64,6 +94,10 @@ export const memoirs = [
         value: "About 30 minutes' drive from Cameron Highlands",
       },
       { label: "Cameron Highlands weather", value: "Cool all year, around 14–22°C" },
+      { label: "Batu Caves", value: "272 colourful steps up to the cave temple" },
+      { label: "Petronas Twin Towers", value: "452 m tall, in the heart of Kuala Lumpur" },
+      { label: "Day trips from Kuala Lumpur", value: "Putrajaya, Batu Caves and Genting Highlands" },
+      { label: "Melaka", value: "About 2 hours by bus from Kuala Lumpur (UNESCO old town)" },
     ],
     tips: [
       "Go early on a weekday to avoid the queues.",
@@ -71,19 +105,21 @@ export const memoirs = [
       "Bring a light jacket and hold on to your hat. It gets windy at the top.",
       "Walk to the end of the bridge and look back for the best photo.",
       "Pack a warm layer for Cameron Highlands. It stays cool all year.",
+      "Cover your shoulders and knees at Batu Caves, and keep snacks away from the monkeys.",
+      "See the Twin Towers at night from KLCC Park, when they are fully lit.",
     ],
 
     // Places for the partner buttons (Klook, KKday).
-    cities: ["Langkawi", "Cameron Highlands"],
+    cities: ["Kuala Lumpur", "Melaka", "Langkawi", "Cameron Highlands"],
   },
   {
     slug: "hong-kong",
     country: "Hong Kong",
-    title: "A fairytale day in Hong Kong",
-    summary: "Castle towers, cloudy skies and a day of feeling like a kid again.",
+    title: "Fairytales and city lights in Hong Kong",
+    summary: "A castle, a mountain view, a giant ark and a skyline that glows at night.",
     cover: "/memoirs/hong-kong/disneyland-castle.jpg",
     intro:
-      "Hong Kong is fast, bright and busy, but one day there felt like pure magic. I let myself be a kid again, and I did not want it to end.",
+      "Hong Kong is fast, bright and busy, but it also has quiet views and little bits of magic. I let myself be a kid again, and I did not want it to end.",
 
     slides: [
       {
@@ -91,6 +127,36 @@ export const memoirs = [
         place: "Hong Kong Disneyland",
         caption:
           "Even under grey clouds, the castle looked like it came out of a dream. I smiled the whole day without even trying.",
+      },
+      {
+        image: "/memoirs/hong-kong/disneyland-ice-cream.jpg",
+        place: "Main Street, Hong Kong Disneyland",
+        caption:
+          "A cold, sweet treat on a hot, sticky day, with the castle waiting at the end of the street.",
+      },
+      {
+        image: "/memoirs/hong-kong/victoria-peak.jpg",
+        place: "Victoria Peak",
+        caption:
+          "Wind in my hair, green hills below and the sea all the way to the islands. Worth the ride up.",
+      },
+      {
+        image: "/memoirs/hong-kong/noahs-ark-ma-wan.jpg",
+        place: "Noah's Ark, Ma Wan",
+        caption:
+          "Walking beside a giant wooden ark, with the big bridge right behind it. Such a fun surprise.",
+      },
+      {
+        image: "/memoirs/hong-kong/victoria-harbour-night.jpg",
+        place: "Victoria Harbour from Tsim Sha Tsui",
+        caption:
+          "The skyline lit up in every colour, reflected in the water. Just a short walk from where I stayed.",
+      },
+      {
+        image: "/memoirs/hong-kong/evening-fountain.jpg",
+        place: "An evening by the fountain",
+        caption:
+          "Warm lights, dancing water and a slow end to a busy day. This is how I like to finish a trip.",
       },
     ],
 
@@ -100,14 +166,17 @@ export const memoirs = [
         label: "Getting there",
         value: "MTR to Sunny Bay, then the Disneyland Resort line",
       },
-      { label: "Time needed", value: "A full day" },
+      { label: "Victoria Peak", value: "Take the Peak Tram up for the best views" },
+      { label: "Best skyline view", value: "Tsim Sha Tsui waterfront, after dark" },
       { label: "Where I stayed", value: "Tsim Sha Tsui" },
+      { label: "Time needed", value: "Three to four days" },
     ],
     tips: [
       "Compare ticket prices online before you go. Partner sites often have deals.",
-      "Go on a weekday if you can. Weekends and holidays are much busier.",
+      "Go to Disneyland on a weekday if you can. Weekends and holidays are much busier.",
+      "Visit Victoria Peak on a clear day. Clouds can hide the view.",
+      "Walk the Tsim Sha Tsui waterfront at night to see the skyline glow.",
       "Bring a small umbrella. The weather can change quickly.",
-      "Stay until evening. The castle looks magical when the lights come on.",
     ],
 
     cities: ["Hong Kong"],
@@ -471,13 +540,169 @@ export const memoirs = [
 
     cities: ["Amsterdam", "Zaandam"],
   },
+  {
+    slug: "belgium",
+    country: "Belgium",
+    title: "Waffles, flowers and old squares in Belgium",
+    summary: "Four cities in one small country: Brussels, Antwerp, Ghent and Leuven.",
+    cover: "/memoirs/belgium/leuven-garden.jpg",
+    coverPosition: "center 62%",
+    intro:
+      "Belgium surprised me. In a few days I went from a giant silver atom to a palace of a train station, with warm waffles in between.",
+
+    slides: [
+      {
+        image: "/memoirs/belgium/atomium.jpg",
+        place: "Atomium, Brussels",
+        caption:
+          "Giant silver balls shining under the clouds. It looks like something from the future, but it is older than I thought.",
+      },
+      {
+        image: "/memoirs/belgium/brussels-waffle.jpg",
+        place: "Gaufre de Bruxelles, Brussels",
+        caption:
+          "Flowers, flags and the smell of fresh waffles. You cannot visit Belgium without stopping here.",
+      },
+      {
+        image: "/memoirs/belgium/manneken-pis.jpg",
+        place: "Manneken Pis, Brussels",
+        caption:
+          "So small, but so famous. He was wearing the red Belgium football kit the day I visited.",
+      },
+      {
+        image: "/memoirs/belgium/antwerp-central-station.jpg",
+        place: "Antwerp Central Station",
+        caption:
+          "Marble stairs, a glass dome and a golden clock. The most beautiful train station I have ever seen.",
+      },
+      {
+        image: "/memoirs/belgium/antwerp-grote-markt.jpg",
+        place: "Grote Markt, Antwerp",
+        caption:
+          "A grand city hall full of flags and the Brabo fountain in the middle. Antwerp has big-city energy.",
+      },
+      {
+        image: "/memoirs/belgium/ghent-graslei.jpg",
+        place: "Graslei, Ghent",
+        caption:
+          "Colourful old houses lined up along the water, with boats waiting to take you around. My favourite city in Belgium.",
+      },
+      {
+        image: "/memoirs/belgium/leuven-town-hall.jpg",
+        place: "Town Hall, Leuven",
+        caption:
+          "Hundreds of stone statues looking down at me. I could not stop smiling.",
+      },
+      {
+        image: "/memoirs/belgium/leuven-library.jpg",
+        place: "University Library, Leuven",
+        caption:
+          "Suitcase in hand, one last stop before moving on. A beautiful library tower to say goodbye.",
+      },
+      {
+        image: "/memoirs/belgium/leuven-garden.jpg",
+        place: "A quiet garden",
+        caption:
+          "Tall trees, soft paths and fresh air. A slow walk after busy city days.",
+      },
+    ],
+
+    facts: [
+      { label: "Atomium", value: "102 m tall, built for Expo 58" },
+      { label: "Cities in this story", value: "Brussels, Antwerp, Ghent, Leuven" },
+      { label: "Getting around", value: "Trains link all four cities" },
+      { label: "Time needed", value: "Four to five days" },
+    ],
+    tips: [
+      "Stay in Brussels and take day trips by train to Antwerp, Ghent and Leuven.",
+      "Try a waffle from a proper shop, not a street cart.",
+      "Take a short boat ride in Ghent to see the old houses from the water.",
+      "Bring an umbrella. Sun and rain can come in the same hour.",
+    ],
+
+    cities: ["Brussels", "Antwerp", "Ghent"],
+  },
+  {
+    slug: "vietnam",
+    country: "Vietnam",
+    title: "Clouds, mountains and train tracks in Vietnam",
+    summary: "Misty mountain views in Sapa, the top of Fansipan and a glowing night on Hanoi's Train Street.",
+    cover: "/memoirs/vietnam/moana-sky-piano.jpg",
+    coverPosition: "center 45%",
+    intro:
+      "Vietnam felt like two worlds. Up in Sapa, everything was cool, quiet and wrapped in clouds. Down in Hanoi, the streets were warm, loud and full of light.",
+
+    slides: [
+      {
+        image: "/memoirs/vietnam/i-love-sapa.jpg",
+        place: "Sapa",
+        caption:
+          "Thick fog, cold air and a big red heart. Sapa welcomed me with clouds instead of views, and I loved it anyway.",
+      },
+      {
+        image: "/memoirs/vietnam/moana-sky-piano.jpg",
+        place: "Moana Sapa",
+        caption:
+          "A white piano in the middle of a pool, floating above the valley. It felt like playing music in the sky.",
+      },
+      {
+        image: "/memoirs/vietnam/moana-bali-gate.jpg",
+        place: "Gate of Heaven, Moana Sapa",
+        caption:
+          "Two tall stone gates and nothing but clouds in between. Arms up, big smiles, good company.",
+      },
+      {
+        image: "/memoirs/vietnam/fansipan-summit.jpg",
+        place: "Fansipan summit",
+        caption:
+          "The roof of Indochina. Blue sky above, clouds below and a shiny marker telling me I made it.",
+      },
+      {
+        image: "/memoirs/vietnam/rong-may-rainbow-stairs.jpg",
+        place: "Rong May Glass Bridge, near Sapa",
+        caption:
+          "Rainbow steps going down to a glass platform over the mountains. My legs were shaking a little.",
+      },
+      {
+        image: "/memoirs/vietnam/cat-cat-village.jpg",
+        place: "Cat Cat Village, Sapa",
+        caption:
+          "Dressed up in traditional clothes, with wooden houses glowing by the river. A night full of laughter.",
+      },
+      {
+        image: "/memoirs/vietnam/sapa-sun-plaza.jpg",
+        place: "Sun Plaza, Sapa town",
+        caption:
+          "Golden lights and big clocks in the evening chill. Sapa town looks like a little piece of Europe.",
+      },
+      {
+        image: "/memoirs/vietnam/hanoi-train-street.jpg",
+        place: "Train Street, Hanoi",
+        caption:
+          "Fairy lights, tiny cafés and real train tracks right between the houses. Hanoi at night is pure energy.",
+      },
+    ],
+
+    facts: [
+      { label: "Fansipan", value: "3,143 m, the highest peak in Indochina" },
+      { label: "Getting up Fansipan", value: "Cable car from Sapa town" },
+      { label: "Hanoi to Sapa", value: "About 5–6 hours by bus" },
+      { label: "Sapa weather", value: "Cool and often foggy, cold in winter" },
+      { label: "Time needed", value: "Five to seven days" },
+    ],
+    tips: [
+      "Bring warm layers for Sapa. It can be cold and foggy even when Hanoi is warm.",
+      "Go up Fansipan early in the morning for the best chance of clear skies.",
+      "Book a sleeper bus or limousine van from Hanoi to Sapa ahead of time.",
+      "On Train Street, sit at a café and follow the staff when a train is coming.",
+    ],
+
+    cities: ["Sapa", "Hanoi"],
+  },
 ];
 
 // Places I have been to and will write about next.
-export const comingSoon = [
-  "Vietnam",
-  "Belgium",
-];
+export const comingSoon = [];
 
 // The 4 places shown in "Somewhere beautiful" on the home page, in order.
 // A place without a story yet shows as "Coming soon".
