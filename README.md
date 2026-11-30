@@ -11,14 +11,15 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
 - **Accounts**: email and password sign-up and log-in with Supabase Auth, including email confirmation and session handling.
 - **Booking search**: tabs for Hotels, Flights, Activities and Package Tours. Flights support one-way, round-trip and multi-city (up to 5 legs) with date-order validation.
 - **Compare partners**: after a search, travellers choose where to book (Aviasales for flights, Klook for hotels, Klook and KKday for activities and tours) through Travelpayouts affiliate links. Flight links arrive with the route, dates and passengers already filled in.
-- **Travel Memoirs**: personal travel stories at `/memoirs/:country`, with a swipeable photo story, a quick guide, tips and partner links for planning the same trip.
+- **Travel Memoirs**: personal travel stories at `/memoirs/:country`, with a swipeable photo story, a quick guide, tips, more places worth visiting and partner links for planning the same trip.
 - **Planned trips**: opening a partner while logged in saves the trip to My Trips automatically.
 - **My Trips**: create, edit and delete saved trips (destination, dates, notes). Stored in Postgres and protected by row-level security, so each user only ever sees their own trips.
 - **My Account**: every account menu item has its own URL (`/profile`, `/trips`, `/rewards`, `/account-settings`). Members-only pages ask logged-out visitors to log in, then return them to the same page:
   - **Personal Information**: name, contact number and address.
   - **Account Settings**: change password, with the current password checked first.
+  - **Forgot password**: a reset code (or link) is emailed, then the user sets a new password. The reply is the same whether or not the email is registered.
   - **Rewards Points**: read-only points balance, protected by row-level security.
-- **Explore & Deals**: featured destinations and deal sections that jump straight into the matching search tab.
+- **Home page**: search sits inside the hero, followed by Travel Memoirs, popular destinations (one click fills the search), deals that open the matching search tab, and My Trips and Rewards cards.
 
 ## Tech stack
 

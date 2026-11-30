@@ -41,6 +41,13 @@ export function AuthProvider({ children }) {
   const [authMessage, setAuthMessage] = useState("");
   const [nextPath, setNextPath] = useState("");
 
+  // Forgot password: a code is emailed, then the visitor picks a new password.
+  const [resetCode, setResetCode] = useState("");
+  const [resetCodeSent, setResetCodeSent] = useState(false);
+  // True when the visitor arrived from the reset link in the email
+  // (they are already verified, so they only need a new password).
+  const [resetByLink, setResetByLink] = useState(false);
+
   // Check the current Supabase login session and follow any changes.
   useEffect(() => {
     let mounted = true;
@@ -60,9 +67,17 @@ export function AuthProvider({ children }) {
 
     checkLogin();
 
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (mounted) {
-        setUser(formatUser(session?.user));
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+
+      setUser(formatUser(session?.user));
+
+      // Opened the reset link from the email: ask for a new password.
+      if (event === "PASSWORD_RECOVERY") {
+        setAuthMessage("");
+        setAccountPassword("");
+        setResetByLink(true);
+        setAccountType("Reset password");
       }
     });
 
@@ -91,8 +106,80 @@ export function AuthProvider({ children }) {
     setAccountName("");
     setAccountEmail("");
     setAccountPassword("");
+    setResetCode("");
+    setResetCodeSent(false);
+    setResetByLink(false);
     setNextPath(path);
     setAccountType(type);
+  }
+
+  // Switch the window to "Forgot password", keeping the email typed so far.
+  function openPasswordReset() {
+    setAuthMessage("");
+    setAccountPassword("");
+    setResetCode("");
+    setResetCodeSent(false);
+    setAccountType("Reset password");
+  }
+
+  // Step 1: email a one-time code. The message is the same whether or not
+  // the email has an account, so strangers can't check who is registered.
+  async function sendResetCode() {
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      accountEmail.trim(),
+      { redirectTo: window.location.origin }
+    );
+
+    if (error) {
+      setAuthMessage(error.message);
+      return;
+    }
+
+    setResetCodeSent(true);
+    setResetCode("");
+    setAuthMessage(
+      "If an account exists for this email, we've sent a code. It can take a minute to arrive, so check your spam folder too."
+    );
+  }
+
+  // Step 2: check the code (skipped when they came from the email link),
+  // then save the new password.
+  async function resetPassword() {
+    if (!resetByLink) {
+      const { error: codeError } = await supabase.auth.verifyOtp({
+        email: accountEmail.trim(),
+        token: resetCode.trim(),
+        type: "recovery",
+      });
+
+      if (codeError) {
+        setAuthMessage("That code is wrong or has expired. Request a new code.");
+        return;
+      }
+    }
+
+    const { data, error } = await supabase.auth.updateUser({
+      password: accountPassword,
+    });
+
+    if (error) {
+      setAuthMessage(error.message);
+      return;
+    }
+
+    setUser(formatUser(data.user));
+    setAccountType("");
+    setAccountEmail("");
+    setAccountPassword("");
+    setResetCode("");
+    setResetCodeSent(false);
+    setResetByLink(false);
+    showFlash("Your password has been changed and you're now logged in.");
+
+    if (nextPath) {
+      navigate(nextPath);
+    }
+    setNextPath("");
   }
 
   // Go to a members-only page, or ask the visitor to log in first.
@@ -121,6 +208,15 @@ export function AuthProvider({ children }) {
     setAuthMessage("");
 
     try {
+      if (accountType === "Reset password") {
+        if (resetCodeSent || resetByLink) {
+          await resetPassword();
+        } else {
+          await sendResetCode();
+        }
+        return;
+      }
+
       const email = accountEmail.trim();
       let result;
 
@@ -262,6 +358,16 @@ export function AuthProvider({ children }) {
         setAccountPassword={setAccountPassword}
         accountLoading={accountLoading}
         authMessage={authMessage}
+        openPasswordReset={openPasswordReset}
+        resetCode={resetCode}
+        setResetCode={setResetCode}
+        resetCodeSent={resetCodeSent}
+        resetByLink={resetByLink}
+        requestNewCode={() => {
+          setResetCodeSent(false);
+          setAuthMessage("");
+        }}
+        backToLogin={() => openAccount("Log in", nextPath)}
       />
     </AuthContext.Provider>
   );

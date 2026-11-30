@@ -2,7 +2,7 @@ import Hero from "../Components/Hero";
 import Booking from "../Components/Booking.jsx";
 import Destination from "../Components/Destination.jsx";
 import Deals from "../Components/Deals.jsx";
-import MyTripsPromo from "../Components/MyTripsPromo.jsx";
+import MemberCards from "../Components/MemberCards.jsx";
 import MemoirsPromo from "../Components/MemoirsPromo.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import useSearch from "../hooks/useSearch.js";
@@ -32,35 +32,35 @@ function Home() {
         </p>
       )}
 
-      <Hero />
-
-      <Booking
-        bookingTypes={bookingTypes}
-        activeTab={search.activeTab}
-        changeTab={search.changeTab}
-        flightType={search.flightType}
-        changeFlightType={search.changeFlightType}
-        multiCityFlights={search.multiCityFlights}
-        removeFlight={search.removeFlight}
-        updateMultiCityFlight={search.updateMultiCityFlight}
-        getToday={search.getToday}
-        travelers={search.travelers}
-        setTravelers={search.setTravelers}
-        addFlight={search.addFlight}
-        origin={search.origin}
-        setOrigin={search.setOrigin}
-        destination={search.destination}
-        setDestination={search.setDestination}
-        checkIn={search.checkIn}
-        setCheckIn={search.setCheckIn}
-        checkOut={search.checkOut}
-        setCheckOut={search.setCheckOut}
-        handleSearch={search.handleSearch}
-        searchMessage={search.searchMessage}
-        searchResults={search.searchResults}
-        savePlannedTrip={search.savePlannedTrip}
-        loggedInUser={loggedInUser}
-      />
+      <Hero>
+        <Booking
+          bookingTypes={bookingTypes}
+          activeTab={search.activeTab}
+          changeTab={search.changeTab}
+          flightType={search.flightType}
+          changeFlightType={search.changeFlightType}
+          multiCityFlights={search.multiCityFlights}
+          removeFlight={search.removeFlight}
+          updateMultiCityFlight={search.updateMultiCityFlight}
+          getToday={search.getToday}
+          travelers={search.travelers}
+          setTravelers={search.setTravelers}
+          addFlight={search.addFlight}
+          origin={search.origin}
+          setOrigin={search.setOrigin}
+          destination={search.destination}
+          setDestination={search.setDestination}
+          checkIn={search.checkIn}
+          setCheckIn={search.setCheckIn}
+          checkOut={search.checkOut}
+          setCheckOut={search.setCheckOut}
+          handleSearch={search.handleSearch}
+          searchMessage={search.searchMessage}
+          searchResults={search.searchResults}
+          savePlannedTrip={search.savePlannedTrip}
+          loggedInUser={loggedInUser}
+        />
+      </Hero>
 
       <MemoirsPromo />
 
@@ -71,15 +71,14 @@ function Home() {
         setSearchMessage={search.setSearchMessage}
       />
 
-      <Deals
-        deals={deals}
-        selectDeal={selectDeal}
-        loggedInUser={loggedInUser}
-        openAccount={openAccount}
-        openRewards={() => openProtected("/rewards")}
-      />
+      <Deals deals={deals} selectDeal={selectDeal} />
 
-      <MyTripsPromo openTrips={() => openProtected("/trips")} />
+      <MemberCards
+        loggedInUser={loggedInUser}
+        openTrips={() => openProtected("/trips")}
+        openRewards={() => openProtected("/rewards")}
+        openAccount={openAccount}
+      />
     </>
   );
 }

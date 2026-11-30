@@ -1,23 +1,12 @@
-function Deals({
-  deals,
-  selectDeal,
-  loggedInUser,
-  openAccount,
-  openRewards,
-}) {
+// Deal cards: each one switches the search tab and scrolls up to the search box.
+function Deals({ deals, selectDeal }) {
   return (
-    <section
-      className="content-section deals-section"
-      id="deals-rewards"
-    >
+    <section className="content-section deals-section" id="deals-rewards">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">A LITTLE SOMETHING FOR YOUR JOURNEY</p>
-          <h2>Discover your next great escape</h2>
-          <p>
-            Explore travel inspiration and offers for your next
-            adventure.
-          </p>
+          <p className="eyebrow">TRAVEL DEALS</p>
+          <h2>Find a good deal</h2>
+          <p>Hotels, flights and experiences from trusted travel partners.</p>
         </div>
       </div>
 
@@ -42,40 +31,6 @@ function Deals({
           </article>
         ))}
       </div>
-
-      <section className="rewards-banner">
-        <div className="rewards-content">
-          <p className="eyebrow">THE I TRAVEL REWARDS CLUB</p>
-          <h2>Travel more. Earn more. Experience more.</h2>
-          <p>
-            Make every eligible journey count. Discover how to collect
-            points, unlock member benefits and redeem rewards for your
-            future adventures.
-          </p>
-
-          {loggedInUser ? (
-            <button
-              className="hero-button"
-              type="button"
-              onClick={openRewards}
-            >
-              VIEW MY REWARDS
-            </button>
-          ) : (
-            <button
-              className="hero-button"
-              type="button"
-              onClick={() => openAccount("Sign up")}
-            >
-              JOIN NOW
-            </button>
-          )}
-
-          <p className="rewards-note">
-             Member points and rewards are coming soon.
-          </p>
-        </div>
-      </section>
     </section>
   );
 }

@@ -109,6 +109,34 @@ export const memoirs = [
       "See the Twin Towers at night from KLCC Park, when they are fully lit.",
     ],
 
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Pantai Cenang, Langkawi",
+        wiki: "Pantai Cenang",
+        icon: "🏖️",
+        note: "Langkawi's best-known beach, with soft sand and lovely sunsets.",
+      },
+      {
+        name: "George Town, Penang",
+        wiki: "George Town, Penang",
+        icon: "🎨",
+        note: "A UNESCO old town full of street art and famous hawker food.",
+      },
+      {
+        name: "Petaling Street, Kuala Lumpur",
+        wiki: "Petaling Street",
+        icon: "🛍️",
+        note: "Chinatown's busy market street for snacks and souvenirs.",
+      },
+      {
+        name: "Tea plantations, Cameron Highlands",
+        wiki: "Cameron Highlands",
+        icon: "🍵",
+        note: "Rolling green tea fields with a café and a view.",
+      },
+    ],
+
     // Places for the partner buttons (Klook, KKday).
     cities: ["Kuala Lumpur", "Melaka", "Langkawi", "Cameron Highlands"],
   },
@@ -179,6 +207,34 @@ export const memoirs = [
       "Bring a small umbrella. The weather can change quickly.",
     ],
 
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Tian Tan Buddha, Lantau",
+        wiki: "Tian Tan Buddha",
+        icon: "🛕",
+        note: "A giant bronze Buddha, reached by the Ngong Ping 360 cable car.",
+      },
+      {
+        name: "Star Ferry",
+        wiki: "Star Ferry",
+        icon: "⛴️",
+        note: "A cheap, classic boat ride across Victoria Harbour.",
+      },
+      {
+        name: "Temple Street Night Market",
+        wiki: "Temple Street, Hong Kong",
+        icon: "🏮",
+        note: "Street food, fortune tellers and bargains after dark.",
+      },
+      {
+        name: "Ocean Park",
+        wiki: "Ocean Park Hong Kong",
+        icon: "🎢",
+        note: "A theme park with rides, pandas and sea views.",
+      },
+    ],
+
     cities: ["Hong Kong"],
     // Optional: search hotels in a specific area instead of the whole city.
     hotelAreas: { "Hong Kong": "Tsim Sha Tsui" },
@@ -215,7 +271,7 @@ export const memoirs = [
         image: "/memoirs/macau/londoner-phone-booth.jpg",
         place: "The Londoner Macao",
         caption:
-          "A red phone booth, a pretend call home and a big laugh. The silly photos are always my favourites.",
+          "A red phone booth, Gothic towers and a London bus in the background.",
       },
     ],
 
@@ -237,6 +293,34 @@ export const memoirs = [
       "Wear comfortable shoes. There are lots of steps and old streets to walk.",
       "Go to the Cotai Strip in the afternoon and stay for the evening lights.",
       "Bring an umbrella for both sun and sudden rain.",
+    ],
+
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Senado Square",
+        wiki: "Senado Square",
+        icon: "🏛️",
+        note: "Wavy Portuguese tiles and pastel buildings, a short walk from St. Paul's.",
+      },
+      {
+        name: "Taipa Village",
+        wiki: "Taipa",
+        icon: "🥧",
+        note: "Old colourful houses and a food street famous for egg tarts.",
+      },
+      {
+        name: "Macau Tower",
+        wiki: "Macau Tower",
+        icon: "🗼",
+        note: "City views from the top, and the bungee jump if you dare.",
+      },
+      {
+        name: "A-Ma Temple",
+        wiki: "A-Ma Temple",
+        icon: "🛕",
+        note: "One of the oldest temples in Macau, by the harbour.",
+      },
     ],
 
     cities: ["Macau"],
@@ -304,6 +388,34 @@ export const memoirs = [
       "Check the latest travel advice for the region before you book.",
     ],
 
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Dubai Marina",
+        wiki: "Dubai Marina",
+        icon: "🌇",
+        note: "A waterfront walk among skyscrapers, best in the evening.",
+      },
+      {
+        name: "Al Fahidi and Dubai Creek",
+        wiki: "Al Fahidi Historical Neighbourhood",
+        icon: "⛵",
+        note: "Old Dubai's lanes, plus a short abra boat ride across the creek.",
+      },
+      {
+        name: "Gold and Spice Souks",
+        wiki: "Deira, Dubai",
+        icon: "🪙",
+        note: "Traditional markets in Deira, full of colour and smells.",
+      },
+      {
+        name: "Museum of the Future",
+        wiki: "Museum of the Future",
+        icon: "🔭",
+        note: "A striking building with exhibits about life in the years ahead.",
+      },
+    ],
+
     cities: ["Dubai"],
   },
   {
@@ -342,6 +454,34 @@ export const memoirs = [
       "Check the mosque's visiting hours online before you go. They change on Fridays and holidays.",
       "Abu Dhabi is an easy day trip from Dubai by bus, taxi or tour.",
       "Book Ferrari World tickets online. Partner sites often have deals.",
+    ],
+
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Louvre Abu Dhabi",
+        wiki: "Louvre Abu Dhabi",
+        icon: "🖼️",
+        note: "Art from around the world under a huge lace-like dome.",
+      },
+      {
+        name: "Qasr Al Watan",
+        wiki: "Qasr Al Watan",
+        icon: "🏰",
+        note: "A grand presidential palace that welcomes visitors.",
+      },
+      {
+        name: "Corniche",
+        wiki: "Abu Dhabi",
+        icon: "🏖️",
+        note: "A long seaside promenade with beaches and city views.",
+      },
+      {
+        name: "Yas Waterworld",
+        wiki: "Yas Waterworld",
+        icon: "🌊",
+        note: "A water park next to Ferrari World on Yas Island.",
+      },
     ],
 
     cities: ["Abu Dhabi"],
@@ -406,6 +546,34 @@ export const memoirs = [
       "Look at the Swiss Travel Pass if you will take many trains, boats and buses.",
       "Bring a warm, waterproof jacket. Mountain weather changes fast, even in summer.",
       "Base yourself in Interlaken for easy day trips to Lauterbrunnen, Grindelwald and Iseltwald.",
+    ],
+
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Jungfraujoch",
+        wiki: "Jungfraujoch",
+        icon: "🏔️",
+        note: "A train ride up to snow and glaciers, called the Top of Europe.",
+      },
+      {
+        name: "Harder Kulm, Interlaken",
+        wiki: "Harder Kulm",
+        icon: "🚠",
+        note: "A funicular up to a viewpoint over two lakes.",
+      },
+      {
+        name: "Mount Pilatus, Lucerne",
+        wiki: "Pilatus (mountain)",
+        icon: "🚞",
+        note: "Cable cars and one of the steepest cogwheel railways in the world.",
+      },
+      {
+        name: "Zermatt",
+        wiki: "Zermatt",
+        icon: "⛰️",
+        note: "A car-free mountain village below the Matterhorn.",
+      },
     ],
 
     cities: ["Lucerne", "Interlaken", "Zurich"],
@@ -479,6 +647,34 @@ export const memoirs = [
       "Keep your bag closed and in front of you in busy places and on the metro.",
     ],
 
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Seine river cruise",
+        wiki: "Seine",
+        icon: "🚢",
+        note: "See the city's landmarks from the water, lovely at sunset.",
+      },
+      {
+        name: "Musée d'Orsay",
+        wiki: "Musée d'Orsay",
+        icon: "🖼️",
+        note: "Impressionist paintings inside an old railway station.",
+      },
+      {
+        name: "Notre-Dame Cathedral",
+        wiki: "Notre-Dame de Paris",
+        icon: "⛪",
+        note: "The famous Gothic cathedral on the Île de la Cité.",
+      },
+      {
+        name: "Le Marais",
+        wiki: "Le Marais",
+        icon: "☕",
+        note: "Old streets, small shops, cafés and pretty squares.",
+      },
+    ],
+
     cities: ["Paris"],
   },
   {
@@ -536,6 +732,34 @@ export const memoirs = [
       "Watch out for bikes. Never walk in the red bike lanes.",
       "Take the short train ride to Zaandam for colourful houses and fewer crowds.",
       "Ride the trams to get around the city centre easily.",
+    ],
+
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Zaanse Schans",
+        wiki: "Zaanse Schans",
+        icon: "🏡",
+        note: "Working windmills and wooden houses, right next to Zaandam.",
+      },
+      {
+        name: "Keukenhof",
+        wiki: "Keukenhof",
+        icon: "🌷",
+        note: "Millions of tulips in bloom, open in spring only.",
+      },
+      {
+        name: "Rijksmuseum, Amsterdam",
+        wiki: "Rijksmuseum",
+        icon: "🖼️",
+        note: "Dutch masterpieces, including Rembrandt's Night Watch.",
+      },
+      {
+        name: "Giethoorn",
+        wiki: "Giethoorn",
+        icon: "🛶",
+        note: "A quiet village where canals and footpaths replace roads.",
+      },
     ],
 
     cities: ["Amsterdam", "Zaandam"],
@@ -620,6 +844,34 @@ export const memoirs = [
       "Bring an umbrella. Sun and rain can come in the same hour.",
     ],
 
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Grand-Place, Brussels",
+        wiki: "Grand-Place",
+        icon: "🏛️",
+        note: "A golden square of guild houses, one of Europe's most beautiful.",
+      },
+      {
+        name: "Bruges",
+        wiki: "Bruges",
+        icon: "🛶",
+        note: "A fairytale medieval town of canals and cobbled streets.",
+      },
+      {
+        name: "Gravensteen, Ghent",
+        wiki: "Gravensteen",
+        icon: "🏰",
+        note: "A real medieval castle in the middle of the city.",
+      },
+      {
+        name: "Cathedral of Our Lady, Antwerp",
+        wiki: "Cathedral of Our Lady (Antwerp)",
+        icon: "⛪",
+        note: "A tall Gothic cathedral with paintings by Rubens.",
+      },
+    ],
+
     cities: ["Brussels", "Antwerp", "Ghent"],
   },
   {
@@ -695,6 +947,34 @@ export const memoirs = [
       "Go up Fansipan early in the morning for the best chance of clear skies.",
       "Book a sleeper bus or limousine van from Hanoi to Sapa ahead of time.",
       "On Train Street, sit at a café and follow the staff when a train is coming.",
+    ],
+
+    // More places worth visiting (shown under My tips).
+    spots: [
+      {
+        name: "Ha Long Bay",
+        wiki: "Ha Long Bay",
+        icon: "⛵",
+        note: "A boat cruise among thousands of limestone islands.",
+      },
+      {
+        name: "Hoan Kiem Lake and Old Quarter, Hanoi",
+        wiki: "Hoan Kiem Lake",
+        icon: "🍜",
+        note: "A calm lake beside busy streets full of food and shops.",
+      },
+      {
+        name: "Muong Hoa Valley, Sapa",
+        wiki: "Sa Pa",
+        icon: "🌾",
+        note: "Rice terraces and small villages, great for a guided walk.",
+      },
+      {
+        name: "Trang An, Ninh Binh",
+        wiki: "Tràng An",
+        icon: "🛶",
+        note: "A rowing boat trip through caves and rice fields.",
+      },
     ],
 
     cities: ["Sapa", "Hanoi"],

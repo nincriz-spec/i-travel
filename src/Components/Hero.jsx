@@ -1,5 +1,5 @@
-
-function Hero() {
+// Top of the home page: the aurora photo, the headline and the search box.
+function Hero({ children }) {
   return (
     <section className="hero" id="home">
       <div className="hero-overlay"></div>
@@ -14,20 +14,10 @@ function Hero() {
         </h1>
 
         <p className="hero-description">
-          Stay somewhere beautiful. Go somewhere unforgettable.
+          Compare hotels, flights and things to do from trusted partners.
         </p>
 
-        <button
-          className="hero-button"
-          type="button"
-          onClick={() =>
-            document.getElementById("booking")?.scrollIntoView({
-              behavior: "smooth",
-            })
-          }
-        >
-          Plan your next escape
-        </button>
+        {children}
       </div>
     </section>
   );

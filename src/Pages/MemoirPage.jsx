@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { findMemoir } from "../data/memoirs.js";
 import { buildKlookLink, buildKkdayLink } from "../affiliate.js";
 import NotFoundPage from "./NotFoundPage.jsx";
+import BeyondHighlights from "../Components/BeyondHighlights.jsx";
 
 // /memoirs/:slug, for example /memoirs/malaysia
 function MemoirPage({ params }) {
@@ -29,28 +30,28 @@ function MemoirPage({ params }) {
     if (box) setCurrent(Math.round(box.scrollLeft / box.clientWidth));
   }
 
-  // Partner buttons: one box per place in the story.
-  const partners = cities.map((city) => ({
-    heading: city,
-    rows: [
-      {
-        label: "Things to do",
-        links: [
-          { partner: "Klook", url: buildKlookLink(city, "Activities") },
-          { partner: "KKday", url: buildKkdayLink(city) },
-        ],
-      },
-      {
-        label: "Hotels",
-        links: [
-          {
-            partner: "Klook",
-            url: buildKlookLink(memoir.hotelAreas?.[city] || city, "Hotels"),
-          },
-        ],
-      },
-    ],
-  }));
+  // Partner buttons: one "Things to do" card and one "Hotels" card.
+  // Klook searches the whole country; KKday and hotels use the main place.
+  const mainPlace = cities?.[0] || memoir.country;
+  const hotelPlace = memoir.hotelAreas?.[mainPlace] || mainPlace;
+
+  const partners = [
+    {
+      title: "Things to do",
+      icon: "🎟️",
+      text: `Tours, tickets and day trips in ${memoir.country}.`,
+      links: [
+        { partner: "Klook", url: buildKlookLink(memoir.country, "Activities") },
+        { partner: "KKday", url: buildKkdayLink(mainPlace) },
+      ],
+    },
+    {
+      title: "Hotels",
+      icon: "🏨",
+      text: `Places to stay in ${memoir.country}.`,
+      links: [{ partner: "Klook", url: buildKlookLink(hotelPlace, "Hotels") }],
+    },
+  ];
 
   return (
     <article className="memoir-page">
@@ -146,35 +147,35 @@ function MemoirPage({ params }) {
         </div>
       </section>
 
+      <BeyondHighlights memoir={memoir} />
+
       <section className="memoir-plan">
         <p className="eyebrow">PLAN YOUR OWN TRIP</p>
         <h2>Your turn to go</h2>
 
         <div className="memoir-plan-grid">
           {partners.map((group) => (
-            <div className="compare-panel" key={group.heading}>
-              <p className="compare-heading">{group.heading}</p>
+            <div className="memoir-plan-card" key={group.title}>
+              <span className="memoir-plan-icon" aria-hidden="true">
+                {group.icon}
+              </span>
+              <h3>{group.title}</h3>
+              <p>{group.text}</p>
 
-              {group.rows.map((row) => (
-                <div className="memoir-plan-row" key={row.label}>
-                  <span className="memoir-plan-label">{row.label}:</span>
-
-                  <div className="compare-buttons">
-                    {row.links.map((link) => (
-                      <a
-                        key={link.partner}
-                        className="compare-button"
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                      >
-                        <span>{link.partner}</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ))}
+              <div className="compare-buttons">
+                {group.links.map((link) => (
+                  <a
+                    key={link.partner}
+                    className="compare-button"
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                  >
+                    <span>{link.partner}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
         </div>

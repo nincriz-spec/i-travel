@@ -27,15 +27,6 @@ function Booking({
 }) {
     return (
         <section className="booking-section" id="booking">
-            <div className="booking-heading">
-                <p className="eyebrow">PLAN YOUR NEXT ESCAPE</p>
-                <h2>Where will life take you?</h2>
-                <p>
-                    Find a stay, book a flight, discover experiences or plan your
-                    complete getaway.
-                </p>
-            </div>
-
             <div className="booking-panel">
                 <div className="booking-tabs">
                     {bookingTypes.map((type) => (
