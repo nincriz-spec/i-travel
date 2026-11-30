@@ -27,6 +27,7 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
   - **Redeeming**: 1,000 points become a ₱100 coupon. Members submit their booking and payout method, and coupons expire after 90 days with points returned automatically.
   - A **points history** and a public **Rewards terms** page.
 - **My Trips**: create, edit and delete saved trips.
+- **Admin page** (`/admin`, owner only): approve and pay coupons, add and edit promo codes, see members, and give points by hand. It's loaded as a separate chunk, so visitors never download it.
 - **My Account** pages with their own URLs (`/profile`, `/trips`, `/rewards`, `/account-settings`). Members-only pages ask logged-out visitors to log in, then return them to the same page.
 
 ## Tech stack
@@ -46,6 +47,7 @@ Points are money, so the browser is never trusted with them:
 - Members can **read** only their own points, coupons and clicks. There are no insert or update policies on `points_ledger` or `redemptions`, so nobody can change points from the website.
 - Every change goes through `security definer` SQL functions that check the rules: enough points, one open coupon at a time, a booking of at least ₱2,000, and valid payout details.
 - Booking points are written only by `record_partner_booking`, which can be called by the server (`service_role`) and nobody else. A booking is never counted twice, because each one is stored with a unique `booking_ref`.
+- The admin page is only a view. Every admin action is a database function that checks the `admins` table on the server, so editing the browser can't unlock it. Rejecting a coupon returns the member's points through the same trigger as a cancellation.
 - The Travelpayouts API token and the cron secret are **Edge Function secrets**, never `VITE_` variables, so they never reach the browser.
 
 ## Getting started
@@ -84,6 +86,7 @@ Run the files in `supabase/sql/` in order, in the Supabase **SQL Editor**:
 | `03_promo_codes.sql`               | Members-only promo codes, with sample codes            |
 | `04_redeeming.sql`                 | Coupons, payouts and automatic refunds                 |
 | `05_booking_points.sql`            | Partner click tracking and booking points              |
+| `06_admin.sql`                     | Admin page access (change the email on its last line)  |
 
 ### 4. Booking points sync (optional)
 
@@ -117,6 +120,7 @@ src/
 │   ├── useRewards.js       # Points balance and history
 │   ├── useRedemptions.js   # Coupons and payouts
 │   ├── usePromoCodes.js    # Members-only promo codes
+│   ├── useIsAdmin.js       # Whether to show the admin page
 │   └── useWikiSummary.js   # Place photos and descriptions from Wikipedia
 ├── Pages/                  # One file per URL
 ├── Components/             # UI pieces: Header, Footer, Booking, PromoCodes…
@@ -139,7 +143,6 @@ public/_redirects           # Lets Netlify serve every URL (e.g. /trips) from in
 
 - Code-splitting to make the first page load faster
 - Mark trips as "Booked" automatically from partner bookings
-- Admin page for approving coupons
 - Live hotel and flight prices
 - Tests and CI
 

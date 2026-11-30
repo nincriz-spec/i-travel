@@ -4,6 +4,7 @@ import { findMemoir } from "../data/memoirs.js";
 import { buildKlookLink, buildKkdayLink } from "../affiliate.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import BeyondHighlights from "../Components/BeyondHighlights.jsx";
+import TripCost from "../Components/TripCost.jsx";
 
 // /memoirs/:slug, for example /memoirs/malaysia
 function MemoirPage({ params }) {
@@ -146,6 +147,8 @@ function MemoirPage({ params }) {
           </ul>
         </div>
       </section>
+
+      <TripCost memoir={memoir} />
 
       <BeyondHighlights memoir={memoir} />
 

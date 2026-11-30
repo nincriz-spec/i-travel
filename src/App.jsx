@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import "./App.css";
 import { AuthProvider } from "./context/AuthContext.jsx";
@@ -15,6 +15,9 @@ import RewardsTermsPage from "./Pages/RewardsTermsPage.jsx";
 import NotFoundPage from "./Pages/NotFoundPage.jsx";
 import MemoirsPage from "./Pages/MemoirsPage.jsx";
 import MemoirPage from "./Pages/MemoirPage.jsx";
+
+// Loaded only when someone opens /admin, so visitors never download it.
+const AdminPage = lazy(() => import("./Pages/AdminPage.jsx"));
 
 // Start every new page at the top.
 function ScrollToTop() {
@@ -53,6 +56,14 @@ function App() {
             </Route>
             <Route path="/account-settings">
               <ProtectedRoute><AccountSettingsPage /></ProtectedRoute>
+            </Route>
+
+            <Route path="/admin">
+              <ProtectedRoute>
+                <Suspense fallback={null}>
+                  <AdminPage />
+                </Suspense>
+              </ProtectedRoute>
             </Route>
 
             <Route component={NotFoundPage} />

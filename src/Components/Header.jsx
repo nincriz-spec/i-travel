@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "../context/AuthContext.jsx";
 import useGoHome from "../hooks/useGoHome.js";
+import useIsAdmin from "../hooks/useIsAdmin.js";
 
 // Top bar: logo, Explore, Deals & Rewards, and the account menu.
 function Header() {
@@ -9,6 +10,7 @@ function Header() {
   const [, navigate] = useLocation();
   const goHome = useGoHome();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isAdmin } = useIsAdmin();
 
   // Close the menu, then do what the clicked option asks.
   function choose(action) {
@@ -102,6 +104,12 @@ function Header() {
                   >
                     Account Settings
                   </button>
+
+                  {isAdmin && (
+                    <button type="button" onClick={() => choose(() => navigate("/admin"))}>
+                      Admin
+                    </button>
+                  )}
 
                   <button
                     className="dropdown-logout"
