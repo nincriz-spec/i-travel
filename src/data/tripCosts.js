@@ -1,7 +1,8 @@
 // What my trips really cost, shown on the memoir pages of each stop.
 // Amounts are what I paid, per person. "extra: true" marks shopping and
 // excess baggage, so the page can also show the trip cost without them.
-// "book" adds a Klook link for readers who want the same thing.
+// "book" adds a partner link for readers who want the same thing:
+// Klook search (query), Airalo eSIM (esim) or Tiqets (tiqets).
 
 export const tripCosts = [
   {
@@ -29,7 +30,7 @@ export const tripCosts = [
           { label: "eSIM for Belgium", amount: 9.65 },
           { label: "eSIM for Switzerland", amount: 6.35 },
         ],
-        book: { label: "eSIMs on Klook", query: "Europe eSIM" },
+        book: { label: "Get an eSIM on Airalo", esim: "belgium" },
       },
       {
         icon: "🚆",
@@ -47,7 +48,7 @@ export const tripCosts = [
           { label: "Louvre Museum and Versailles", amount: 80 },
           { label: "Disneyland Paris", amount: 95 },
         ],
-        book: { label: "Paris tickets on Klook", query: "Disneyland Paris" },
+        book: { label: "Paris tickets on Tiqets", tiqets: "Paris" },
       },
       {
         icon: "🇧🇪",

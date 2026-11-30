@@ -1,7 +1,13 @@
 import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { findMemoir } from "../data/memoirs.js";
-import { buildKlookLink, buildKkdayLink } from "../affiliate.js";
+import {
+  buildKlookLink,
+  buildKkdayLink,
+  buildTiqetsLink,
+  buildEsimLink,
+  partnerHomeLinks,
+} from "../affiliate.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 import BeyondHighlights from "../Components/BeyondHighlights.jsx";
 import TripCost from "../Components/TripCost.jsx";
@@ -31,8 +37,8 @@ function MemoirPage({ params }) {
     if (box) setCurrent(Math.round(box.scrollLeft / box.clientWidth));
   }
 
-  // Partner buttons: one "Things to do" card and one "Hotels" card.
-  // Klook searches the whole country; KKday and hotels use the main place.
+  // Partner cards. Klook and Tiqets search the whole country;
+  // KKday and hotels use the main place.
   const mainPlace = cities?.[0] || memoir.country;
   const hotelPlace = memoir.hotelAreas?.[mainPlace] || mainPlace;
 
@@ -44,6 +50,7 @@ function MemoirPage({ params }) {
       links: [
         { partner: "Klook", url: buildKlookLink(memoir.country, "Activities") },
         { partner: "KKday", url: buildKkdayLink(mainPlace) },
+        { partner: "Tiqets", url: buildTiqetsLink(memoir.country) },
       ],
     },
     {
@@ -51,6 +58,21 @@ function MemoirPage({ params }) {
       icon: "🏨",
       text: `Places to stay in ${memoir.country}.`,
       links: [{ partner: "Klook", url: buildKlookLink(hotelPlace, "Hotels") }],
+    },
+    {
+      title: "Stay connected",
+      icon: "📶",
+      text: "An eSIM gives you data the moment you land, with no SIM shop queue.",
+      links: [{ partner: "Airalo eSIM", url: buildEsimLink(memoir.slug) }],
+    },
+    {
+      title: "Getting around",
+      icon: "🚕",
+      text: "A driver waiting at arrivals, or a car for day trips.",
+      links: [
+        { partner: "Airport transfer", url: partnerHomeLinks.gettransfer },
+        { partner: "Car rental", url: partnerHomeLinks.economybookings },
+      ],
     },
   ];
 

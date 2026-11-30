@@ -109,7 +109,8 @@ function RewardsPointsPage() {
             <li>Collect at least 1,000 points (worth ₱100).</li>
             <li>Tap <b>Redeem</b> to get your coupon.</li>
             <li>
-              Book a hotel or tour for ₱2,000 or more on Klook or KKday,
+              Book something for ₱2,000 or more with one of our partners
+              (Klook, KKday, Tiqets, Airalo, GetTransfer or EconomyBookings),
               opening them from iTravel.
             </li>
             <li>Send us your booking ID and how you want to be paid.</li>
@@ -126,7 +127,10 @@ function RewardsPointsPage() {
         <div className="profile-rewards-summary rewards-steps">
           <p className="eyebrow">HOW TO EARN</p>
           <ol>
-            <li>Log in, then open Klook or KKday from iTravel and book.</li>
+            <li>
+              Log in, then open Klook, KKday, Tiqets, Airalo, GetTransfer or
+              EconomyBookings from iTravel and book.
+            </li>
             <li>Your points show as pending while the booking is checked.</li>
             <li>Once the partner confirms the booking, the points are added.</li>
           </ol>

@@ -6,11 +6,28 @@ const TRAVELPAYOUTS = {
   trs: "608121", // your ITRAVEL project ID
 };
 
+// Kiwi.com only offers a ready-made link (no search deep links),
+// so it opens Kiwi's home page and the traveller enters the route there.
+const KIWI_LINK = "https://kiwi.tpo.lu/LoWbSI1y";
+
 // Each partner has its own program number (p) and campaign number.
 const PROGRAMS = {
-  aviasales: { p: "4114", campaign: "100" }, // flights
   klook: { p: "4110", campaign: "137" }, // hotels, activities, tours
   kkday: { p: "9074", campaign: "633" }, // activities, tours
+  tiqets: { p: "2074", campaign: "89" }, // museum and attraction tickets
+  airalo: { p: "8310", campaign: "541" }, // travel eSIMs
+  gettransfer: { p: "4439", campaign: "147" }, // airport transfers
+  economybookings: { p: "2018", campaign: "10" }, // car rental
+};
+
+// How each partner is written on the site (promo codes, coupons, admin).
+export const PARTNER_NAMES = {
+  klook: "Klook",
+  kkday: "KKday",
+  tiqets: "Tiqets",
+  airalo: "Airalo",
+  gettransfer: "GetTransfer",
+  economybookings: "EconomyBookings",
 };
 
 // Wrap any partner page in a Travelpayouts link so the booking is credited to you.
@@ -24,68 +41,6 @@ export function affiliateLink(program, destinationUrl) {
   });
 
   return `https://tp.media/r?${params.toString()}`;
-}
-
-// "2026-12-01" -> "0112" (day + month, the format Aviasales expects)
-function toDayMonth(isoDate) {
-  const [, month, day] = isoDate.split("-");
-  return `${day}${month}`;
-}
-
-// Turn a typed city ("Manila", "Tokyo" or "MNL") into its IATA code.
-async function findCityCode(cityName) {
-  const typed = cityName.trim();
-
-  if (/^[A-Za-z]{3}$/.test(typed)) {
-    return typed.toUpperCase();
-  }
-
-  const url =
-    "https://autocomplete.travelpayouts.com/places2?locale=en" +
-    "&types[]=city&types[]=airport&term=" +
-    encodeURIComponent(typed);
-
-  const response = await fetch(url);
-  if (!response.ok) throw new Error("City lookup failed");
-
-  const places = await response.json();
-  const place = places.find((item) => item.type === "city") || places[0];
-
-  if (!place?.code) throw new Error(`No airport found for ${typed}`);
-
-  return place.type === "airport" && place.city_code
-    ? place.city_code
-    : place.code;
-}
-
-// Build the Aviasales search link for a one-way or round-trip flight.
-// Falls back to the Aviasales home page if a city can't be found.
-export async function buildFlightLink({
-  origin,
-  destination,
-  departDate,
-  returnDate,
-  travelers,
-}) {
-  try {
-    const [from, to] = await Promise.all([
-      findCityCode(origin),
-      findCityCode(destination),
-    ]);
-
-    const adults = Math.max(1, Math.min(9, Number.parseInt(travelers, 10) || 1));
-    const route =
-      from +
-      toDayMonth(departDate) +
-      to +
-      (returnDate ? toDayMonth(returnDate) : "") +
-      adults;
-
-    return affiliateLink("aviasales", `https://www.aviasales.com/search/${route}`);
-  } catch (error) {
-    console.warn("Flight link fallback:", error);
-    return affiliateLink("aviasales", "https://www.aviasales.com/");
-  }
 }
 
 // Klook search results for a destination.
@@ -123,39 +78,26 @@ export function buildKkdayLink(destination) {
 
 // The partner buttons shown after a search, one per partner.
 // Returns a list like [{ partner: "Klook", url: "https://tp.media/..." }].
-export async function getCompareLinks({
-  searchType,
-  origin,
-  destination,
-  checkIn,
-  checkOut,
-  flightType,
-  travelers,
-}) {
+export function getCompareLinks({ searchType, destination }) {
   if (searchType === "Flights") {
-    const url =
-      flightType === "multiCity"
-        ? affiliateLink("aviasales", "https://www.aviasales.com/")
-        : await buildFlightLink({
-            origin,
-            destination,
-            departDate: checkIn,
-            returnDate: flightType === "roundTrip" ? checkOut : "",
-            travelers,
-          });
-
-    return [{ partner: "Aviasales", url }];
+    return [{ partner: "Kiwi.com", url: KIWI_LINK, hint: "Enter your route there" }];
   }
 
   if (searchType === "Hotels") {
     return [{ partner: "Klook", url: buildKlookLink(destination, "Hotels") }];
   }
 
-  // Activities and Package Tours
-  return [
+  // Activities and Package Tours (Tiqets only sells attraction tickets)
+  const links = [
     { partner: "Klook", url: buildKlookLink(destination, searchType) },
     { partner: "KKday", url: buildKkdayLink(destination) },
   ];
+
+  if (searchType === "Activities") {
+    links.push({ partner: "Tiqets", url: buildTiqetsLink(destination) });
+  }
+
+  return links;
 }
 
 // Open a partner page in a new tab. The tab is opened straight away
@@ -172,3 +114,28 @@ export function openPartnerTab(getLink) {
     }
   });
 }
+
+// Tiqets: museum and attraction tickets for a city or country.
+export function buildTiqetsLink(place) {
+  const query = encodeURIComponent(place.trim());
+  return affiliateLink("tiqets", `https://www.tiqets.com/en/search?q=${query}`);
+}
+
+// Airalo eSIM pages are named after the country, like airalo.com/france-esim.
+const ESIM_COUNTRIES = {
+  macau: "macao",
+  paris: "france",
+  dubai: "united-arab-emirates",
+  "abu-dhabi": "united-arab-emirates",
+};
+
+export function buildEsimLink(memoirSlug) {
+  const country = ESIM_COUNTRIES[memoirSlug] || memoirSlug;
+  return affiliateLink("airalo", `https://www.airalo.com/${country}-esim`);
+}
+
+// Partners whose links open their home page.
+export const partnerHomeLinks = {
+  gettransfer: affiliateLink("gettransfer", "https://gettransfer.com/"),
+  economybookings: affiliateLink("economybookings", "https://www.economybookings.com/"),
+};

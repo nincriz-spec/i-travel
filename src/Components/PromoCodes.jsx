@@ -10,6 +10,10 @@ import { useAuth } from "../context/AuthContext.jsx";
 const PARTNER_HOME = {
   klook: "https://www.klook.com/deals",
   kkday: "https://www.kkday.com/en-sg",
+  tiqets: "https://www.tiqets.com/",
+  airalo: "https://www.airalo.com/",
+  gettransfer: "https://gettransfer.com/",
+  economybookings: "https://www.economybookings.com/",
 };
 
 const FIRST_SHOWN = 3;

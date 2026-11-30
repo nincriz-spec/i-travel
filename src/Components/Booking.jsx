@@ -343,7 +343,10 @@ function Booking({
                                         rel="noopener noreferrer sponsored"
                                         onClick={() => savePlannedTrip(link.partner)}
                                     >
-                                        <span>{link.partner}</span>
+                                        <span>
+                                            {link.partner}
+                                            {link.hint && <small>{link.hint}</small>}
+                                        </span>
                                         <span aria-hidden="true">↗</span>
                                     </a>
                                 ))}

@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { findTripCost } from "../data/tripCosts.js";
 import { findMemoir } from "../data/memoirs.js";
-import { buildKlookLink } from "../affiliate.js";
+import { buildKlookLink, buildEsimLink, buildTiqetsLink } from "../affiliate.js";
 
 // "What it cost": the real budget of the trip this memoir was part of.
 // The stop you're reading about opens first and is marked "You're here".
@@ -15,6 +15,12 @@ function money(amount, currency) {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
+}
+
+function bookLink(book) {
+  if (book.esim) return buildEsimLink(book.esim);
+  if (book.tiqets) return buildTiqetsLink(book.tiqets);
+  return buildKlookLink(book.query, book.tab);
 }
 
 function TripCost({ memoir }) {
@@ -81,7 +87,7 @@ function TripCost({ memoir }) {
               {group.book && (
                 <a
                   className="trip-cost-book"
-                  href={buildKlookLink(group.book.query, group.book.tab)}
+                  href={bookLink(group.book)}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                 >

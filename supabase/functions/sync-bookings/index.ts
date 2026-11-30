@@ -1,16 +1,24 @@
 // Supabase Edge Function: sync-bookings
-// Runs once a day (Supabase Cron). Asks Travelpayouts for recent Klook and
-// KKday bookings, and gives members points for bookings that came from
-// their own clicks on iTravel (matched by Sub ID).
+// Runs once a day (Supabase Cron). Asks Travelpayouts for recent bookings
+// from each partner in PROGRAMS, and gives members points for bookings that
+// came from their own clicks on iTravel (matched by Sub ID).
 //
 // Secrets (Supabase > Edge Functions > Secrets), set by the site owner:
 //   TRAVELPAYOUTS_API_TOKEN  your Travelpayouts API token
 //   SYNC_SECRET              any long random text; the cron job sends it
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided automatically.
+// SUPABASE_URL and the secret key are provided automatically by Supabase.
+// Turn OFF "Verify JWT" for this function: it checks SYNC_SECRET instead.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const PROGRAMS: Record<string, number> = { klook: 137, kkday: 633 };
+const PROGRAMS: Record<string, number> = {
+  klook: 137,
+  kkday: 633,
+  tiqets: 89,
+  airalo: 541,
+  gettransfer: 147,
+  economybookings: 10,
+};
 const DAYS_BACK = 120; // KKday can take weeks to confirm a booking
 const PAGE_SIZE = 1000;
 const API = "https://api.travelpayouts.com/statistics/v1/execute_query";
@@ -53,10 +61,18 @@ Deno.serve(async (request) => {
     return new Response("TRAVELPAYOUTS_API_TOKEN is not set", { status: 500 });
   }
 
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  // New projects provide SUPABASE_SECRET_KEYS; older ones SUPABASE_SERVICE_ROLE_KEY.
+  let serverKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  try {
+    serverKey = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default ?? serverKey;
+  } catch {
+    // keep the service role key
+  }
+  if (!serverKey) {
+    return new Response("No Supabase secret key available", { status: 500 });
+  }
+
+  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, serverKey);
 
   const since = new Date(Date.now() - DAYS_BACK * 86_400_000).toISOString().slice(0, 10);
   const summary: Record<string, Record<string, number>> = {};

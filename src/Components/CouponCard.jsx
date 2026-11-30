@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PARTNER_NAMES } from "../affiliate.js";
 
 // One redeemed coupon on the Rewards page. While it's waiting, the member
 // can send their booking and payout details, or cancel it.
@@ -60,7 +61,7 @@ function CouponCard({ coupon, busy, onSubmit, onCancel }) {
 
       {coupon.status === "submitted" && (
         <p className="coupon-note">
-          {coupon.booking_partner === "kkday" ? "KKday" : "Klook"} booking{" "}
+          {PARTNER_NAMES[coupon.booking_partner]} booking{" "}
           {coupon.booking_ref} · payout by {PAYOUT_LABELS[coupon.payout_method]}
         </p>
       )}
@@ -76,8 +77,11 @@ function CouponCard({ coupon, busy, onSubmit, onCancel }) {
             <label className="field">
               <span>BOOKED ON</span>
               <select value={form.partner} onChange={update("partner")}>
-                <option value="klook">Klook</option>
-                <option value="kkday">KKday</option>
+                {Object.entries(PARTNER_NAMES).map(([value, name]) => (
+                  <option key={value} value={value}>
+                    {name}
+                  </option>
+                ))}
               </select>
             </label>
 

@@ -7,7 +7,15 @@ import { supabase } from "./supabase";
 
 const SUB_ID_PARAM = "sub_id";
 const PARTNER_LINKS = 'a[href^="https://tp.media/r"]';
-const CAMPAIGNS = { 137: "klook", 633: "kkday", 100: "aviasales" };
+// Travelpayouts campaign number -> partner name (the daily sync checks these).
+const CAMPAIGNS = {
+  137: "klook",
+  633: "kkday",
+  89: "tiqets",
+  541: "airalo",
+  147: "gettransfer",
+  10: "economybookings",
+};
 
 // "it" + 10 random letters/numbers, for example "it4k9x2m7qpa".
 function newSubId() {

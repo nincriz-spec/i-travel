@@ -7,8 +7,8 @@ const SECTIONS = [
   {
     heading: "Earning points",
     body: [
-      "You earn points when you are logged in to iTravel, open Klook or KKday from iTravel, and complete a booking.",
-      "Points show as pending until the partner confirms the booking. Klook confirms when the booking is completed. KKday confirms after your trip, then checks the booking within 30 days of the end of that month.",
+      "You earn points when you are logged in to iTravel, open one of our partners (Klook, KKday, Tiqets, Airalo, GetTransfer or EconomyBookings) from iTravel, and complete a booking. Flights on Kiwi.com don't earn points.",
+      "Points show as pending until the partner confirms the booking. Each partner confirms at its own pace: Klook when the booking is completed, KKday and most others after your trip, which can take up to two months.",
       "Bookings that are cancelled or refunded don't earn points. If points were already added, they are removed.",
       "Some products don't earn points, for example items the partner doesn't pay us for. If in doubt, ask us before you book.",
     ],
@@ -24,7 +24,7 @@ const SECTIONS = [
     heading: "Redeeming points",
     body: [
       "1,000 points can be redeemed for a ₱100 coupon. You can have one coupon in progress at a time.",
-      "To use a coupon, book a hotel, tour or activity worth ₱2,000 or more on Klook or KKday, opening the partner from iTravel, then send us your booking ID on the Rewards page.",
+      "To use a coupon, book something worth ₱2,000 or more with one of our partners above, opening the partner from iTravel, then send us your booking ID on the Rewards page.",
       "Each coupon can be used for one booking. Coupons expire 90 days after you redeem them. If a coupon is cancelled or expires unused, your points are returned.",
       "We send ₱100 to your GCash or Maya, or as a Klook gift card by email, within 30 days after the partner confirms your booking.",
       "If the booking is cancelled or can't be confirmed, the coupon is cancelled and your points are returned.",

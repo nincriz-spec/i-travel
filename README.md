@@ -10,7 +10,9 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
 
 ### Plan and book
 - **Booking search** in the home page hero: Hotels, Flights, Activities and Package Tours. Flights support one-way, round-trip and multi-city (up to 5 legs) with date-order validation.
-- **Compare partners**: after a search, travellers choose where to book (Aviasales for flights, Klook for hotels, Klook and KKday for activities and tours) through Travelpayouts affiliate links. Flight links arrive with the route, dates and passengers filled in.
+- **Compare partners**: after a search, travellers choose where to book (Kiwi.com for flights, Klook for hotels, Klook, KKday and Tiqets for activities and tours) through Travelpayouts affiliate links.
+- **Plan your trip cards** on every memoir: things to do, hotels, an eSIM for that country (Airalo), airport transfers (GetTransfer) and car rental (EconomyBookings).
+- **What it cost**: a real, per-person trip budget on the memoir pages it covers, with totals worked out from the line items.
 - **Popular destinations** as postcards: one click fills the search.
 - **Planned trips**: opening a partner while logged in saves the trip to My Trips automatically.
 
@@ -87,6 +89,7 @@ Run the files in `supabase/sql/` in order, in the Supabase **SQL Editor**:
 | `04_redeeming.sql`                 | Coupons, payouts and automatic refunds                 |
 | `05_booking_points.sql`            | Partner click tracking and booking points              |
 | `06_admin.sql`                     | Admin page access (change the email on its last line)  |
+| `07_more_partners.sql`             | Promo codes, coupons and points for the newer partners |
 
 ### 4. Booking points sync (optional)
 
@@ -109,7 +112,7 @@ npm run lint      # lint the codebase
 src/
 ├── App.jsx                 # Routes only: which page shows at which URL
 ├── supabase.js             # Supabase client (reads env variables)
-├── affiliate.js            # Partner links (Aviasales, Klook, KKday)
+├── affiliate.js            # Partner links (Klook, KKday, Tiqets, Airalo, Kiwi.com and more)
 ├── partnerClicks.js        # Adds a Sub ID to partner links for booking points
 ├── context/
 │   └── AuthContext.jsx     # Logged-in user, login/sign-up/reset window, welcome bonus

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../supabase";
 import useIsAdmin from "../hooks/useIsAdmin.js";
+import { PARTNER_NAMES } from "../affiliate.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 
 // Admin page (/admin): coupons to pay, promo codes, members and points.
@@ -95,7 +96,7 @@ function AdminCoupon({ coupon, onChange, busy }) {
           <>
             <dt>Booking</dt>
             <dd>
-              {coupon.booking_partner === "kkday" ? "KKday" : "Klook"} ·{" "}
+              {PARTNER_NAMES[coupon.booking_partner]} ·{" "}
               <code>{coupon.booking_ref}</code> · ₱
               {Number(coupon.booking_amount).toLocaleString()}
             </dd>
@@ -250,8 +251,11 @@ function PromoForm({ initial, onSave, onCancel, busy }) {
       <label className="field">
         <span>PARTNER</span>
         <select value={form.partner} onChange={update("partner")}>
-          <option value="klook">Klook</option>
-          <option value="kkday">KKday</option>
+          {Object.entries(PARTNER_NAMES).map(([value, name]) => (
+            <option key={value} value={value}>
+              {name}
+            </option>
+          ))}
         </select>
       </label>
       <label className="field">
@@ -349,7 +353,7 @@ function PromosTab() {
     setMessage("");
     const row = {
       partner: form.partner,
-      partner_name: form.partner === "kkday" ? "KKday" : "Klook",
+      partner_name: PARTNER_NAMES[form.partner],
       code: form.code.trim(),
       discount: form.discount.trim(),
       title: form.title.trim(),

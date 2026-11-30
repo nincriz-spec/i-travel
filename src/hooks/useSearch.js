@@ -159,7 +159,7 @@ function useSearch() {
           }
         }
 
-        // Multi-city: Aviasales lets the traveller add each flight there.
+        // Multi-city: the traveller adds each flight on the partner site.
         const lastFlight = multiCityFlights[multiCityFlights.length - 1];
         showCompareLinks("Compare multi-city flights", {
           destination: lastFlight.destination.trim(),
