@@ -66,7 +66,7 @@ function Home() {
 
       {loggedInUser && (
         <p className="invite-strip">
-          <span>🤝 Invite friends and earn ₱50 cash for every friend who joins.</span>
+          <span>🤝 Invite friends and earn ₱20 cash for every friend who joins.</span>
           <Link href="/rewards">See details in My Rewards →</Link>
         </p>
       )}

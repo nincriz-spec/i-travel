@@ -105,6 +105,76 @@ export const tripCosts = [
       },
     ],
   },
+  {
+    id: "hong-kong-macau",
+    title: "Hong Kong & Macau",
+    currency: "SGD",
+    note: "These are the prices I paid.",
+    memoirs: ["hong-kong", "macau"],
+    groups: [
+      {
+        icon: "✈️",
+        label: "Flights",
+        items: [{ label: "Flights to Hong Kong", amount: 450 }],
+      },
+      {
+        icon: "🇭🇰",
+        label: "Hong Kong",
+        memoirs: ["hong-kong"],
+        items: [
+          { label: "Hotel", amount: 268 },
+          { label: "Attraction tickets", amount: 150 },
+          { label: "Trains and taxis", amount: 100 },
+          { label: "Food", amount: 100 },
+        ],
+        book: { label: "Hong Kong tickets on Klook", query: "Hong Kong" },
+      },
+      {
+        icon: "🇲🇴",
+        label: "Macau",
+        memoirs: ["macau"],
+        items: [
+          { label: "Ferry", amount: 35 },
+          { label: "Food, transport and other spending", amount: 100 },
+        ],
+        book: { label: "Macau ferry on Klook", query: "Macau ferry" },
+      },
+    ],
+  },
+  {
+    id: "vietnam",
+    title: "Sapa & Hanoi",
+    currency: "SGD",
+    note: "These are the prices I paid.",
+    memoirs: ["vietnam"],
+    groups: [
+      {
+        icon: "✈️",
+        label: "Flights",
+        items: [{ label: "Flights to Hanoi", amount: 250 }],
+      },
+      {
+        icon: "🚌",
+        label: "Getting around",
+        items: [
+          { label: "Bus from Hanoi to Sapa", amount: 45 },
+          { label: "Local transport", amount: 70 },
+        ],
+        book: { label: "Hanoi to Sapa bus on Klook", query: "Hanoi Sapa bus" },
+      },
+      {
+        icon: "🇻🇳",
+        label: "Sapa and Hanoi",
+        memoirs: ["vietnam"],
+        items: [
+          { label: "Hotel", amount: 106 },
+          { label: "Activities", amount: 114 },
+          { label: "Food", amount: 100 },
+        ],
+        book: { label: "Sapa tours on Klook", query: "Sapa" },
+      },
+    ],
+  },
 ];
 
 export function findTripCost(memoirSlug) {

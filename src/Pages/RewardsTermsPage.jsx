@@ -24,8 +24,8 @@ const SECTIONS = [
     heading: "Inviting friends",
     body: [
       "Share your invite link from the Rewards page. Your friend gets 200 points (₱20) when they sign up with it within 7 days and confirm their email.",
-      "You get ₱50 cash for each friend, unlocked once they have been a member for 7 days and have come back to iTravel at least a day after joining.",
-      "You can cash out from ₱100 (2 friends) to GCash or Maya. We check each request and send the money within 7 days. One cash-out can be in progress at a time.",
+      "You get ₱20 cash for each friend, unlocked once they have been a member for 7 days and have come back to iTravel at least a day after joining.",
+      "You can cash out from ₱100 (5 friends) to GCash or Maya. We check each request and send the money within 7 days. One cash-out can be in progress at a time.",
       "Each friend can only be invited once, you can't invite yourself, and up to 20 friends a month earn you money. Fake, duplicate or self-made accounts don't count, and a cash-out with them can be rejected.",
       "Top Sharer of the month: the member who invites the most friends in a calendar month (Philippine time), with at least 10, wins ₱500 cash, sent to GCash or Maya within 30 days after the month ends.",
     ],

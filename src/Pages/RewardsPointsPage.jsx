@@ -136,7 +136,7 @@ function RewardsPointsPage() {
             </li>
             <li>Your points show as pending while the booking is checked.</li>
             <li>Once the partner confirms the booking, the points are added.</li>
-            <li>Invite friends with your link: ₱50 cash for each friend who joins.</li>
+            <li>Invite friends with your link: ₱20 cash for each friend who joins.</li>
           </ol>
         </div>
 

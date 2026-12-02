@@ -3,7 +3,7 @@ import { supabase } from "../supabase";
 import { inviteLink } from "../referral.js";
 
 // "Invite friends" card on the Rewards page: the member's own link,
-// share buttons, invite money (₱50 per friend) and cashing it out.
+// share buttons, invite money (₱20 per friend) and cashing it out.
 
 const TOP_SHARER_GOAL = 10;
 const MIN_CASH_OUT = 100;
@@ -90,10 +90,10 @@ function InviteFriends() {
   return (
     <div className="profile-rewards-summary invite-card">
       <p className="eyebrow">INVITE FRIENDS</p>
-      <h3>Get ₱50 cash for every friend who joins</h3>
+      <h3>Get ₱20 cash for every friend who joins</h3>
       <p>
         Share your link. When a friend signs up with it, they get 200 bonus points, and you get
-        ₱50 once they&apos;ve been a member for 7 days and come back to iTravel. Cash out to
+        ₱20 once they&apos;ve been a member for 7 days and come back to iTravel. Cash out to
         GCash or Maya from ₱100.
       </p>
 
@@ -191,7 +191,7 @@ function InviteFriends() {
             </form>
           ) : (
             <p className="admin-empty">
-              You can cash out from ₱{MIN_CASH_OUT} (2 friends).
+              You can cash out from ₱{MIN_CASH_OUT} (5 friends).
             </p>
           )}
 

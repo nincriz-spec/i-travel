@@ -3691,6 +3691,16 @@ img {
   margin-bottom: 20px;
 }
 
+.trip-cost-single {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+}
+
+.trip-cost-single div {
+  border-color: var(--gold) !important;
+  background: #fbf6ec !important;
+}
+
 .trip-cost-totals div {
   display: flex;
   flex-direction: column;

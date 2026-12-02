@@ -1,7 +1,7 @@
 -- Invite friends:
---   * ₱50 cash for each friend who joins with your link, confirms their email,
+--   * ₱20 cash for each friend who joins with your link, confirms their email,
 --     and is still active 7 days later (logged in again at least a day after joining).
---   * Cash out from ₱100 (2 friends) to GCash or Maya; the owner approves it.
+--   * Cash out from ₱100 (5 friends) to GCash or Maya; the owner approves it.
 --   * The friend gets 200 points (₱20), used like other points.
 --   * Top Sharer of the month (at least 10 friends) wins ₱500 cash.
 -- Paste into Supabase > SQL Editor > New query, then click Run. Safe to run again.
@@ -75,7 +75,7 @@ as $$
   select to_char(now() at time zone 'Asia/Manila', 'YYYY-MM');
 $$;
 
--- A friend's ₱50 unlocks once they joined 7+ days ago and came back
+-- A friend's ₱20 unlocks once they joined 7+ days ago and came back
 -- at least a day after joining.
 create or replace function public.referral_unlocked(r public.referrals)
 returns boolean
@@ -149,7 +149,7 @@ begin
     return 'not logged in';
   end if;
 
-  -- Already invited: just note the visit (this is what unlocks the ₱50).
+  -- Already invited: just note the visit (this is what unlocks the ₱20).
   update referrals set friend_seen_at = now() where friend_id = uid;
   if found then
     return 'already invited';
@@ -217,9 +217,9 @@ begin
   return json_build_object(
     'this_month', (select count(*) from referrals where inviter_id = uid and month = current_month()),
     'total', (select count(*) from referrals where inviter_id = uid),
-    'ready', 50 * (select count(*) from referrals r
+    'ready', 20 * (select count(*) from referrals r
                    where r.inviter_id = uid and r.payout_id is null and referral_unlocked(r)),
-    'unlocking', 50 * (select count(*) from referrals r
+    'unlocking', 20 * (select count(*) from referrals r
                        where r.inviter_id = uid and r.payout_id is null and r.rewarded
                          and not referral_unlocked(r)),
     'paid', (select coalesce(sum(amount), 0) from invite_payouts
@@ -263,9 +263,9 @@ begin
     from referrals r
     where r.inviter_id = uid and r.payout_id is null and referral_unlocked(r);
 
-  total := 50 * coalesce(array_length(ready_ids, 1), 0);
+  total := 20 * coalesce(array_length(ready_ids, 1), 0);
   if total < 100 then
-    raise exception 'You can cash out from ₱100 (2 friends).';
+    raise exception 'You can cash out from ₱100 (5 friends).';
   end if;
 
   insert into invite_payouts (user_id, amount, friends, payout_method, payout_details)

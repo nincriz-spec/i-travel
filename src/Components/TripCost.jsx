@@ -40,18 +40,21 @@ function TripCost({ memoir }) {
       <p className="eyebrow">WHAT IT COST</p>
       <h2>My {trip.title} trip budget</h2>
       <p className="trip-cost-intro">
-        {memoir.country} was one stop of this trip. {trip.note} Prices in {trip.currency}.
+        {trip.memoirs.length > 1 && `${memoir.country} was one stop of this trip. `}
+        {trip.note} Prices in {trip.currency}.
       </p>
 
-      <div className="trip-cost-totals">
+      <div className={`trip-cost-totals${withoutExtras < total ? "" : " trip-cost-single"}`}>
         <div>
           <b>{money(total, trip.currency)}</b>
           <span>Everything I spent</span>
         </div>
-        <div className="trip-cost-main">
-          <b>{money(withoutExtras, trip.currency)}</b>
-          <span>The trip itself, without shopping and excess baggage</span>
-        </div>
+        {withoutExtras < total && (
+          <div className="trip-cost-main">
+            <b>{money(withoutExtras, trip.currency)}</b>
+            <span>The trip itself, without shopping and excess baggage</span>
+          </div>
+        )}
       </div>
 
       <div className="trip-cost-groups">

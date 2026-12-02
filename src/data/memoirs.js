@@ -362,12 +362,7 @@ export const memoirs = [
         caption:
           "A wooden tower of Turkish breakfast: warm simit, cheeses, honey and endless tea, with the yachts of the marina right outside.",
       },
-      {
-        image: "/memoirs/dubai/palm-jumeirah-boardwalk.jpg",
-        place: "Palm Jumeirah boardwalk",
-        caption:
-          "Sea on one side, palm trees on the other and a strong breeze. I could have walked here forever.",
-      },
+
       {
         image: "/memoirs/dubai/palm-boardwalk-blue-sky.jpg",
         place: "Palm Jumeirah, under blue skies",
