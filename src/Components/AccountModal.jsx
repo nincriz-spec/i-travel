@@ -1,4 +1,6 @@
 // The login, sign-up and forgot-password window.
+import { getStoredReferral } from "../referral.js";
+
 const DESCRIPTIONS = {
   "Log in": "Welcome back. Your next journey awaits.",
   "Sign up": "Create an account to start planning your journeys.",
@@ -69,6 +71,10 @@ function AccountModal({
               ? "Enter the code from your email and choose a new password."
               : DESCRIPTIONS[accountType]}
         </p>
+
+        {accountType === "Sign up" && getStoredReferral() && (
+          <p className="invite-note">🤝 You were invited by a friend: you'll get 200 bonus points.</p>
+        )}
 
         <form onSubmit={handleAccount} className="account-form">
           {accountType === "Sign up" && (

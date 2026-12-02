@@ -13,6 +13,7 @@ const TABS = [
   { id: "promos", label: "Promo codes" },
   { id: "members", label: "Members" },
   { id: "points", label: "Give points" },
+  { id: "sharers", label: "Invites" },
 ];
 
 const COUPON_STATUS = {
@@ -592,6 +593,262 @@ function PointsTab({ email: startEmail, onDone }) {
   );
 }
 
+/* ---------- Invites: cash-outs and top sharers ---------- */
+
+function InvitePayouts({ onDone }) {
+  const [rows, setRows] = useState(null);
+  const [notes, setNotes] = useState({});
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [showDone, setShowDone] = useState(false);
+
+  const load = useCallback(async () => {
+    const { data, error } = await supabase.rpc("admin_invite_payouts");
+    if (error) setMessage(cleanError(error));
+    setRows(data || []);
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  async function update(row, status) {
+    const note = notes[row.id] || "";
+    if (status === "rejected" && !note.trim()) {
+      window.alert("Write a short reason first, so the member knows why.");
+      return;
+    }
+    if (status === "paid" && !window.confirm(`Did you send ₱${row.amount} to ${row.payout_details}?`)) {
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.rpc("admin_update_invite_payout", {
+      p_id: row.id,
+      p_status: status,
+      p_note: note || null,
+    });
+    setBusy(false);
+    setMessage(
+      error
+        ? cleanError(error)
+        : status === "paid"
+          ? `₱${row.amount} to ${row.email} marked as paid. 🎉`
+          : `Cash-out for ${row.email} rejected. Those friends no longer count.`
+    );
+    load();
+    onDone();
+  }
+
+  if (!rows) return <p className="admin-empty">Loading cash-outs…</p>;
+
+  const open = rows.filter((row) => row.status === "submitted");
+  const done = rows.filter((row) => row.status !== "submitted");
+
+  function card(row) {
+    return (
+      <div key={row.id} className={`coupon-card admin-coupon coupon-${row.status === "submitted" ? "approved" : row.status === "paid" ? "paid" : "cancelled"}`}>
+        <div className="coupon-top">
+          <div>
+            <p className="coupon-code">Invite cash-out</p>
+            <p className="coupon-status">
+              {row.status === "submitted" ? "To pay" : row.status === "paid" ? "Paid" : "Rejected"}
+            </p>
+          </div>
+          <b>₱{row.amount}</b>
+        </div>
+        <dl className="admin-details">
+          <dt>Member</dt>
+          <dd>{row.email}</dd>
+          <dt>Pay to</dt>
+          <dd>
+            {row.payout_method === "maya" ? "Maya" : "GCash"} · <code>{row.payout_details}</code>
+          </dd>
+          <dt>Friends</dt>
+          <dd>{row.friend_emails || "—"}</dd>
+          <dt>Asked</dt>
+          <dd>{formatDate(row.created_at)}</dd>
+          {row.admin_note && (
+            <>
+              <dt>Note</dt>
+              <dd>{row.admin_note}</dd>
+            </>
+          )}
+        </dl>
+        {row.status === "submitted" && (
+          <div className="admin-coupon-actions">
+            <input
+              type="text"
+              placeholder="Note (needed to reject)"
+              value={notes[row.id] || ""}
+              maxLength={200}
+              onChange={(event) => setNotes({ ...notes, [row.id]: event.target.value })}
+            />
+            <button className="search-button" type="button" disabled={busy} onClick={() => update(row, "paid")}>
+              Mark paid
+            </button>
+            <button className="coupon-cancel" type="button" disabled={busy} onClick={() => update(row, "rejected")}>
+              Reject
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="admin-section">
+      <h3>Invite cash-outs</h3>
+      <p className="admin-empty">
+        Check the friends look real (not similar emails made by the same person), send the money,
+        then click Mark paid.
+      </p>
+      {message && <p className="redeem-message">{message}</p>}
+      {open.length === 0 ? <p className="admin-empty">No cash-outs to send. 🎉</p> : open.map(card)}
+      {done.length > 0 && (
+        <>
+          <button className="account-link admin-toggle" type="button" onClick={() => setShowDone(!showDone)}>
+            {showDone ? "Hide" : "Show"} past cash-outs ({done.length})
+          </button>
+          {showDone && done.map(card)}
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Top sharers ---------- */
+
+function monthKey(offset) {
+  const now = new Date();
+  const date = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function monthLabel(key) {
+  const [year, month] = key.split("-").map(Number);
+  return new Date(year, month - 1, 1).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function SharersTab() {
+  const [month, setMonth] = useState(monthKey(-1));
+  const [rows, setRows] = useState(null);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    setRows(null);
+    const { data, error } = await supabase.rpc("admin_top_sharers", { p_month: month });
+    if (error) setMessage(cleanError(error));
+    setRows(data || []);
+  }, [month]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  async function pay(email) {
+    const note = window.prompt(
+      `Record the ₱500 Top Sharer prize for ${monthLabel(month)} to ${email}?\n\nSend the money first, then type the GCash/Maya reference (optional):`,
+      ""
+    );
+    if (note === null) return;
+
+    setBusy(true);
+    const { error } = await supabase.rpc("admin_pay_top_sharer", {
+      p_month: month,
+      p_email: email,
+      p_note: note || null,
+    });
+    setBusy(false);
+    setMessage(error ? cleanError(error) : `Prize recorded for ${email}. 🏆`);
+    load();
+  }
+
+  const paidAlready = rows?.some((row) => row.prize_paid);
+
+  return (
+    <div className="admin-section">
+      <h3>Top Sharer of the month (₱500)</h3>
+      <div className="admin-month">
+        {[-1, 0].map((offset) => {
+          const key = monthKey(offset);
+          return (
+            <button
+              key={key}
+              type="button"
+              className={month === key ? "active" : ""}
+              onClick={() => setMonth(key)}
+            >
+              {monthLabel(key)}
+              {offset === 0 && " (so far)"}
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="admin-empty">
+        A winner needs at least 10 friends in the month. Before paying, check the friends look
+        real: many friends who never logged in again can mean fake accounts.
+      </p>
+
+      {message && <p className="redeem-message">{message}</p>}
+
+      {!rows ? (
+        <p className="admin-empty">Loading…</p>
+      ) : rows.length === 0 ? (
+        <p className="admin-empty">No invites in {monthLabel(month)} yet.</p>
+      ) : (
+        <div className="admin-table-wrap">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Friends</th>
+                <th>Came back</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={row.email}>
+                  <td>
+                    {index === 0 && row.qualifies ? "🏆 " : ""}
+                    {row.email}
+                    {!row.qualifies && <small>Needs 10 to qualify</small>}
+                  </td>
+                  <td>{row.friends}</td>
+                  <td>{row.friends_who_logged_in_again}</td>
+                  <td className="admin-row-actions">
+                    {row.prize_paid ? (
+                      <b>Paid ✓</b>
+                    ) : (
+                      row.qualifies &&
+                      !paidAlready &&
+                      month !== monthKey(0) && (
+                        <button
+                          className="search-button"
+                          type="button"
+                          disabled={busy}
+                          onClick={() => pay(row.email)}
+                        >
+                          Record ₱500
+                        </button>
+                      )
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------- Page ---------- */
 
 function AdminPage() {
@@ -658,6 +915,12 @@ function AdminPage() {
               setTab("points");
             }}
           />
+        )}
+        {tab === "sharers" && (
+          <>
+            <InvitePayouts onDone={loadOverview} />
+            <SharersTab />
+          </>
         )}
         {tab === "points" && (
           <PointsTab key={pointsEmail} email={pointsEmail} onDone={loadOverview} />

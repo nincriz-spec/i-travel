@@ -1,64 +1,36 @@
 import { Link } from "wouter";
-import { homeFeatured, findMemoir } from "../data/memoirs.js";
+import { findMemoir } from "../data/memoirs.js";
 
-// Home page section that leads to Travel Memoirs.
-// Same card layout as "A little inspiration for your next escape".
-// The places come from homeFeatured in src/data/memoirs.js.
+// "Get inspired" band on the home page. It has no photos on purpose:
+// the photos live on the Travel Memoirs page, so the home page stays
+// about planning a trip.
+const FEATURED = ["switzerland", "netherlands", "paris", "belgium"];
+
 function MemoirsPromo() {
+  const featured = FEATURED.map(findMemoir).filter(Boolean);
+
   return (
-    <section className="content-section memoirs-promo">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">TRAVEL MEMOIRS</p>
-          <h2>Somewhere beautiful</h2>
-          <p>Real trips, real photos and the little things I wish I had known.</p>
+    <section className="inspire-band">
+      <div className="inspire-band-inner">
+        <p className="eyebrow">GET INSPIRED</p>
+        <h2>Every journey has a story.</h2>
+        <p>
+          Explore destinations through personal stories, genuine recommendations, transparent
+          travel costs, and insights gathered along the way.
+        </p>
+
+        <div className="inspire-places">
+          {featured.map((memoir) => (
+            <Link key={memoir.slug} href={`/memoirs/${memoir.slug}`} className="inspire-place">
+              {memoir.country}
+            </Link>
+          ))}
         </div>
+
+        <Link href="/memoirs" className="inspire-link">
+          Journey Through the Pages →
+        </Link>
       </div>
-
-      <div className="destination-grid">
-        {homeFeatured.map(({ slug, name }) => {
-          const memoir = findMemoir(slug);
-
-          if (memoir) {
-            return (
-              <Link
-                key={slug}
-                href={`/memoirs/${slug}`}
-                className="destination-card"
-              >
-                <img src={memoir.cover} alt={memoir.title} loading="lazy" />
-
-                <div className="destination-card-content">
-                  <p className="eyebrow">
-                    {memoir.region || memoir.cities.join(" · ")}
-                  </p>
-                  <h3>{memoir.country}</h3>
-                  <p>{memoir.summary}</p>
-                  <span className="text-button">Read the story →</span>
-                </div>
-              </Link>
-            );
-          }
-
-          return (
-            <article className="destination-card memoir-soon-card" key={slug}>
-              <div className="memoir-soon-image" aria-hidden="true">
-                <span>{name}</span>
-              </div>
-
-              <div className="destination-card-content">
-                <p className="eyebrow">COMING SOON</p>
-                <h3>{name}</h3>
-                <p>My story from {name} is on its way.</p>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      <Link href="/memoirs" className="memoirs-all-link">
-        Read my travel memoirs →
-      </Link>
     </section>
   );
 }

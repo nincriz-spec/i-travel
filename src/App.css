@@ -807,11 +807,6 @@ img {
    POPULAR DESTINATIONS
 ========================================= */
 
-/* Tighter spacing between Travel Memoirs and the postcards */
-.content-section.memoirs-promo {
-  padding-bottom: 20px;
-}
-
 .content-section.popular-section {
   padding-top: 20px;
   padding-bottom: 40px;
@@ -2258,19 +2253,6 @@ img {
   line-height: 1.8;
 }
 
-.memoirs-all-link {
-  display: block;
-  margin-top: 26px;
-  color: var(--green);
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.memoirs-all-link:hover {
-  color: #9c8354;
-}
-
 .memoir-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -2388,48 +2370,144 @@ img {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 6px 24px rgba(25, 53, 45, 0.08);
+  border-radius: 18px;
+  background: #1f2a26;
+  box-shadow: 0 18px 50px rgba(25, 53, 45, 0.18);
 }
 
 .memoir-slider::-webkit-scrollbar {
   display: none;
 }
 
+/* One slide: a tilted polaroid on a blurred copy of the same photo,
+   with the story told on a paper card beside it. */
 .memoir-slide {
+  position: relative;
   display: grid;
   flex: 0 0 100%;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
   margin: 0;
+  padding: 48px 56px;
+  overflow: hidden;
   scroll-snap-align: start;
 }
 
-.memoir-slide img {
-  width: 100%;
-  height: 520px;
+.memoir-slide-backdrop {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
   object-fit: cover;
+  filter: blur(28px) brightness(0.55) saturate(1.2);
+  transform: scale(1.05);
+}
+
+.memoir-polaroid {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+  padding: 12px 12px 0;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+  transform: rotate(-2.5deg);
+  transition: transform 0.4s ease;
+}
+
+.memoir-slide:nth-child(even) .memoir-polaroid {
+  transform: rotate(2deg);
+}
+
+.memoir-polaroid:hover,
+.memoir-slide:nth-child(even) .memoir-polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.memoir-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.memoir-polaroid span {
+  display: block;
+  padding: 12px 4px 16px;
+  color: #5f6b63;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
 }
 
 .memoir-slide figcaption {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 40px;
+  position: relative;
+  padding: 34px 32px;
+  border-radius: 6px;
+  background: #fbf8f1;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
   text-align: left;
 }
 
+.memoir-slide figcaption::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 90px;
+  height: 22px;
+  background: rgba(217, 196, 154, 0.75);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.memoir-slide-count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+
+.memoir-slide-count b {
+  color: #9c8354;
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.memoir-slide-count span {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
 .memoir-slide figcaption .eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6d8bd;
   text-transform: uppercase;
 }
 
-.memoir-slide figcaption p:not(.eyebrow) {
+.memoir-slide-caption {
   margin: 0;
   color: var(--green);
   font-family: 'Playfair Display', serif;
-  font-size: clamp(18px, 2vw, 22px);
+  font-size: clamp(17px, 1.9vw, 21px);
   line-height: 1.7;
+}
+
+.memoir-slide-counter {
+  display: none;
+  margin: 0;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .memoir-slider-controls {
@@ -2558,12 +2636,33 @@ img {
     padding: 24px;
   }
 
-  .memoir-slide img {
-    height: 380px;
+  .memoir-slide {
+    gap: 26px;
+    padding: 32px 22px 30px;
+  }
+
+  .memoir-polaroid {
+    max-width: 290px;
+    padding: 10px 10px 0;
   }
 
   .memoir-slide figcaption {
-    padding: 24px;
+    padding: 26px 22px 22px;
+  }
+
+  .memoir-slide-count b {
+    font-size: 34px;
+  }
+
+  /* Phones: a "3 / 11" counter instead of a long row of dots */
+  .memoir-dots {
+    display: none;
+  }
+
+  .memoir-slide-counter {
+    display: block;
+    min-width: 64px;
+    text-align: center;
   }
 
   .memoir-hero-content {
@@ -3677,5 +3776,351 @@ img {
   .trip-cost-totals,
   .trip-cost-groups {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   INVITE FRIENDS (Rewards page, sign-up, admin)
+========================================= */
+
+.invite-card h3 {
+  margin: 4px 0 8px;
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.invite-link {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+
+.invite-link input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #faf8f3;
+  color: var(--green);
+  font: inherit;
+  font-size: 13px;
+}
+
+.invite-link .search-button {
+  flex: none;
+  width: auto;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 18px;
+}
+
+.invite-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.invite-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+
+.invite-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  text-align: center;
+}
+
+.invite-stats b {
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.invite-stats span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.invite-goal {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: #fbf6ec;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.invite-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fbf6ec;
+  color: #7a6440;
+  font-size: 13px;
+  text-align: center;
+}
+
+.admin-month {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.admin-month button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-month button.active {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.invite-money {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.invite-money div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: #fbf6ec;
+  text-align: center;
+}
+
+.invite-money b {
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.invite-money span {
+  color: #7a6440;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.invite-cashout {
+  margin-bottom: 14px;
+}
+
+.admin-section {
+  margin-bottom: 36px;
+}
+
+.admin-section h3 {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* =========================================
+   GET INSPIRED (home page link to Travel Memoirs, no photos)
+========================================= */
+
+.inspire-band {
+  padding: 24px 24px 40px;
+}
+
+.inspire-band-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 44px 32px;
+  border: 1px solid #e6d8bd;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.7), transparent 45%),
+    radial-gradient(circle at 88% 85%, rgba(156, 131, 84, 0.18), transparent 45%),
+    #f1e6d2;
+  color: var(--green);
+  text-align: center;
+}
+
+.inspire-band .eyebrow {
+  color: #9c8354;
+}
+
+.inspire-band h2 {
+  margin: 6px 0 10px;
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 500;
+}
+
+.inspire-band-inner > p:not(.eyebrow) {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #5f6b63;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.inspire-places {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  margin: 26px auto 24px;
+}
+
+.inspire-place {
+  padding: 14px 16px;
+  border: 1px solid #9c8354;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, translate 0.2s ease;
+}
+
+.inspire-place:hover {
+  background: #9c8354;
+  color: #fff;
+  translate: 0 -1px;
+}
+
+.inspire-link {
+  color: #9c8354;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.inspire-link:hover {
+  color: var(--green);
+}
+
+@media (max-width: 700px) {
+  .inspire-places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Travel Memoirs page: the same postcards, tilted in a repeating pattern */
+.memoir-postcards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 34px;
+}
+
+.memoir-postcards .postcard {
+  flex: 0 1 calc((100% - 78px) / 4);
+}
+
+@media (max-width: 900px) {
+  .memoir-postcards .postcard {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+@media (max-width: 520px) {
+  .memoir-postcards .postcard {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+
+  .memoir-postcards .postcard-name {
+    font-size: 16px;
+  }
+}
+
+.memoir-postcards .postcard:nth-child(4n + 1) {
+  transform: rotate(-2deg);
+}
+
+.memoir-postcards .postcard:nth-child(4n + 2) {
+  transform: rotate(1.5deg);
+}
+
+.memoir-postcards .postcard:nth-child(4n + 3) {
+  transform: rotate(-1deg);
+}
+
+.memoir-postcards .postcard:nth-child(4n + 4) {
+  transform: rotate(2deg);
+}
+
+.memoir-postcards .postcard:hover,
+.memoir-postcards .postcard:focus-visible {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.memoir-postcards .postcard-name {
+  font-size: 20px;
+}
+
+/* =========================================
+   INVITE STRIP (home page, logged-in members)
+========================================= */
+
+.invite-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  max-width: 1100px;
+  margin: 18px auto 0;
+  padding: 12px 18px;
+  border: 1px solid #e6d8bd;
+  border-radius: 999px;
+  background: #fbf6ec;
+  color: var(--green);
+  font-size: 14px;
+  text-align: center;
+}
+
+.invite-strip a {
+  color: #9c8354;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.invite-strip a:hover {
+  color: var(--green);
+}
+
+@media (max-width: 700px) {
+  .invite-strip {
+    margin: 14px 16px 0;
+    border-radius: 14px;
+    font-size: 13px;
   }
 }

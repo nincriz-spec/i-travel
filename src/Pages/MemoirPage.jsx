@@ -99,12 +99,23 @@ function MemoirPage({ params }) {
 
       <section className="memoir-slides" aria-label="Photo story">
         <div className="memoir-slider" ref={slider} onScroll={handleScroll}>
-          {slides.map((slide) => (
+          {slides.map((slide, index) => (
             <figure className="memoir-slide" key={slide.image}>
-              <img src={slide.image} alt={slide.place} loading="lazy" />
+              {/* Soft, blurred copy of the photo behind the postcard */}
+              <img className="memoir-slide-backdrop" src={slide.image} alt="" aria-hidden="true" loading="lazy" />
+
+              <div className="memoir-polaroid">
+                <img src={slide.image} alt={slide.place} loading="lazy" />
+                <span>{slide.place}</span>
+              </div>
+
               <figcaption>
+                <p className="memoir-slide-count">
+                  <b>{String(index + 1).padStart(2, "0")}</b>
+                  <span>/ {String(slides.length).padStart(2, "0")}</span>
+                </p>
                 <p className="eyebrow">{slide.place}</p>
-                <p>{slide.caption}</p>
+                <p className="memoir-slide-caption">{slide.caption}</p>
               </figcaption>
             </figure>
           ))}
@@ -119,6 +130,10 @@ function MemoirPage({ params }) {
             >
               ←
             </button>
+
+            <p className="memoir-slide-counter" aria-hidden="true">
+              {current + 1} / {slides.length}
+            </p>
 
             <div className="memoir-dots">
               {slides.map((slide, index) => (

@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { memoirs, comingSoon } from "../data/memoirs.js";
 
-// /memoirs: a grid of the countries I have written about.
+// /memoirs: postcards of the countries I have written about
+// (same style as "Your Next Escape Awaits" on the home page).
 function MemoirsPage() {
   return (
     <section className="content-section memoirs-page">
@@ -16,21 +17,22 @@ function MemoirsPage() {
         </div>
       </div>
 
-      <div className="memoir-grid">
+      <div className="postcard-list memoir-postcards">
         {memoirs.map((memoir) => (
-          <Link
-            key={memoir.slug}
-            href={`/memoirs/${memoir.slug}`}
-            className="memoir-card"
-          >
-            <img src={memoir.cover} alt={memoir.title} loading="lazy" />
+          <Link key={memoir.slug} href={`/memoirs/${memoir.slug}`} className="postcard">
+            <span className="postcard-photo">
+              <img
+                src={memoir.cover}
+                alt={memoir.title}
+                loading="lazy"
+                style={memoir.coverPosition ? { objectPosition: memoir.coverPosition } : undefined}
+              />
+              <span className="postcard-stamp">{memoir.country}</span>
+            </span>
 
-            <div className="memoir-card-content">
-              <p className="eyebrow">{memoir.country}</p>
-              <h3>{memoir.title}</h3>
-              <p>{memoir.summary}</p>
-              <span className="text-button">Read the story →</span>
-            </div>
+            <span className="postcard-name">{memoir.title}</span>
+            <span className="postcard-vibe">{memoir.summary}</span>
+            <span className="postcard-cta">Read the story →</span>
           </Link>
         ))}
       </div>

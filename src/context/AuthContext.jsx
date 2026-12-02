@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { supabase } from "../supabase";
 import AccountModal from "../Components/AccountModal.jsx";
 import { startPartnerClickTracking } from "../partnerClicks.js";
+import { getStoredReferral, clearStoredReferral } from "../referral.js";
 
 // Shares the logged-in user with every page and component, so nothing
 // has to pass it down as props. Also owns the login / sign-up window.
@@ -88,21 +89,37 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  // Welcome bonus: the first 34 members with a confirmed email get
-  // 1,000 points. The server decides, so this is safe to call every login.
+  // Joining bonuses, checked on every login (the server decides, so this
+  // is safe): the welcome bonus for the first 34 members, and the gift for
+  // joining with a friend's invite link.
   useEffect(() => {
     if (!user?.id) return;
+    let active = true;
 
-    supabase
-      .rpc("claim_welcome_bonus")
-      .then(({ data, error }) => {
-        if (!error && data > 0) {
-          showFlash(
-            "🎉 Welcome to iTravel! 1,000 bonus points (₱100) have been added to your Rewards."
-          );
+    async function claimBonuses() {
+      const messages = [];
+
+      const welcome = await supabase.rpc("claim_welcome_bonus");
+      if (!welcome.error && welcome.data > 0) {
+        messages.push("🎉 Welcome to iTravel! 1,000 bonus points (₱100) have been added to your Rewards.");
+      }
+
+      const invite = await supabase.rpc("claim_referral", { p_code: getStoredReferral() });
+      if (!invite.error) {
+        if (invite.data === "rewarded" || invite.data === "counted") {
+          messages.push("🤝 You joined with a friend's invite: 200 bonus points added.");
         }
-      })
-      .catch(() => {});
+        // Keep the code until the email is confirmed; otherwise it's used up.
+        if (invite.data !== "email not confirmed") clearStoredReferral();
+      }
+
+      if (active && messages.length) showFlash(messages.join(" "));
+    }
+
+    claimBonuses().catch(() => {});
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id]);
 
@@ -254,6 +271,9 @@ export function AuthProvider({ children }) {
               full_name: accountName.trim(),
               contact_number: "",
               address: "",
+              // Invite code, so the invite still counts if the friend
+              // confirms their email on another device.
+              referred_by: getStoredReferral() || undefined,
             },
           },
         });

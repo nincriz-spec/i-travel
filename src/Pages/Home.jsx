@@ -5,6 +5,7 @@ import Deals from "../Components/Deals.jsx";
 import PromoCodes from "../Components/PromoCodes.jsx";
 import MemberCards from "../Components/MemberCards.jsx";
 import MemoirsPromo from "../Components/MemoirsPromo.jsx";
+import { Link } from "wouter";
 import { useAuth } from "../context/AuthContext.jsx";
 import useSearch from "../hooks/useSearch.js";
 import { bookingTypes, destinations, deals } from "../data/homeContent.js";
@@ -63,7 +64,12 @@ function Home() {
         />
       </Hero>
 
-      <MemoirsPromo />
+      {loggedInUser && (
+        <p className="invite-strip">
+          <span>🤝 Invite friends and earn ₱50 cash for every friend who joins.</span>
+          <Link href="/rewards">See details in My Rewards →</Link>
+        </p>
+      )}
 
       <Destination
         destinations={destinations}
@@ -73,6 +79,8 @@ function Home() {
       />
 
       <Deals deals={deals} selectDeal={selectDeal} />
+
+      <MemoirsPromo />
 
       <PromoCodes />
 

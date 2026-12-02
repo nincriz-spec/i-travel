@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import useRewards, { PESO_PER_POINT } from "../hooks/useRewards.js";
 import useRedemptions from "../hooks/useRedemptions.js";
 import CouponCard from "../Components/CouponCard.jsx";
+import InviteFriends from "../Components/InviteFriends.jsx";
 
 const REDEEM_POINTS = 1000;
 
@@ -103,6 +104,8 @@ function RewardsPointsPage() {
           </div>
         )}
 
+        <InviteFriends />
+
         <div className="profile-rewards-summary rewards-steps">
           <p className="eyebrow">HOW TO REDEEM</p>
           <ol>
@@ -133,6 +136,7 @@ function RewardsPointsPage() {
             </li>
             <li>Your points show as pending while the booking is checked.</li>
             <li>Once the partner confirms the booking, the points are added.</li>
+            <li>Invite friends with your link: ₱50 cash for each friend who joins.</li>
           </ol>
         </div>
 

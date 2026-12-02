@@ -271,7 +271,7 @@ export const memoirs = [
         image: "/memoirs/macau/londoner-phone-booth.jpg",
         place: "The Londoner Macao",
         caption:
-          "A red phone booth, Gothic towers and a London bus in the background.",
+          "A red phone booth, Gothic towers and a London bus in the background. For a moment I really felt like I was in London.",
       },
     ],
 
@@ -986,13 +986,6 @@ export const comingSoon = [];
 
 // The 4 places shown in "Somewhere beautiful" on the home page, in order.
 // A place without a story yet shows as "Coming soon".
-export const homeFeatured = [
-  { slug: "switzerland", name: "Switzerland" },
-  { slug: "paris", name: "Paris" },
-  { slug: "netherlands", name: "Netherlands" },
-  { slug: "belgium", name: "Belgium" },
-];
-
 export function findMemoir(slug) {
   return memoirs.find((memoir) => memoir.slug === slug);
 }

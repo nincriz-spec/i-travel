@@ -29,6 +29,7 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
   - **Redeeming**: 1,000 points become a ₱100 coupon. Members submit their booking and payout method, and coupons expire after 90 days with points returned automatically.
   - A **points history** and a public **Rewards terms** page.
 - **My Trips**: create, edit and delete saved trips.
+- **Invite friends**: every member gets a personal link. A friend who joins gets 200 points; the inviter earns ₱50 cash per friend, unlocked after 7 days once the friend comes back, and cashed out from ₱100 to GCash or Maya after the owner checks it. The top sharer of the month (10+ friends) wins ₱500.
 - **Admin page** (`/admin`, owner only): approve and pay coupons, add and edit promo codes, see members, and give points by hand. It's loaded as a separate chunk, so visitors never download it.
 - **My Account** pages with their own URLs (`/profile`, `/trips`, `/rewards`, `/account-settings`). Members-only pages ask logged-out visitors to log in, then return them to the same page.
 
@@ -90,6 +91,7 @@ Run the files in `supabase/sql/` in order, in the Supabase **SQL Editor**:
 | `05_booking_points.sql`            | Partner click tracking and booking points              |
 | `06_admin.sql`                     | Admin page access (change the email on its last line)  |
 | `07_more_partners.sql`             | Promo codes, coupons and points for the newer partners |
+| `08_referrals.sql`                 | Invite links, invite cash-outs and the Top Sharer prize |
 
 ### 4. Booking points sync (optional)
 
