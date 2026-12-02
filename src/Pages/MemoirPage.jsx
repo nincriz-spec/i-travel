@@ -78,20 +78,28 @@ function MemoirPage({ params }) {
 
   return (
     <article className="memoir-page">
+      {/* Cover: on computers the whole photo sits in a frame beside the
+          title, over a blurred copy of it; on phones it fills the screen. */}
       <header className="memoir-hero">
-        <img
-          src={memoir.cover}
-          alt={memoir.title}
-          style={{ objectPosition: memoir.coverPosition }}
-        />
-        <div className="memoir-hero-overlay" />
+        <img className="memoir-hero-backdrop" src={memoir.cover} alt="" aria-hidden="true" />
 
-        <div className="memoir-hero-content">
-          <Link href="/memoirs" className="memoir-back">
-            ← Travel Memoirs
-          </Link>
-          <p className="eyebrow">{memoir.region || memoir.country}</p>
-          <h1>{memoir.title}</h1>
+        <div className="memoir-hero-inner">
+          <div className="memoir-hero-content">
+            <Link href="/memoirs" className="memoir-back">
+              ← Travel Memoirs
+            </Link>
+            <p className="eyebrow">{memoir.region || memoir.country}</p>
+            <h1>{memoir.title}</h1>
+            {cities?.length > 0 && <p className="memoir-hero-cities">{cities.join(" · ")}</p>}
+          </div>
+
+          <div className="memoir-hero-photo">
+            <img
+              src={memoir.cover}
+              alt={memoir.title}
+              style={{ objectPosition: memoir.coverPosition }}
+            />
+          </div>
         </div>
       </header>
 
@@ -104,7 +112,7 @@ function MemoirPage({ params }) {
               {/* Soft, blurred copy of the photo behind the postcard */}
               <img className="memoir-slide-backdrop" src={slide.image} alt="" aria-hidden="true" loading="lazy" />
 
-              <div className="memoir-polaroid">
+              <div className={`memoir-polaroid${slide.wide ? " memoir-polaroid-wide" : ""}`}>
                 <img src={slide.image} alt={slide.place} loading="lazy" />
                 <span>{slide.place}</span>
               </div>

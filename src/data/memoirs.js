@@ -1,6 +1,7 @@
 // Travel Memoirs: my own trips, one entry per country.
 // To add a country, copy the Malaysia entry, change the text, and put
 // its photos in public/memoirs/<slug>/ (for example public/memoirs/vietnam/).
+// Add `wide: true` to a slide whose photo is landscape, so it isn't cropped.
 
 export const memoirs = [
   {
@@ -355,10 +356,29 @@ export const memoirs = [
           "A giant golden picture frame with old Dubai on one side and new Dubai on the other.",
       },
       {
+        image: "/memoirs/dubai/blume-breakfast-marina.jpg",
+        wide: true,
+        place: "Breakfast at Blume, Dubai Marina",
+        caption:
+          "A wooden tower of Turkish breakfast: warm simit, cheeses, honey and endless tea, with the yachts of the marina right outside.",
+      },
+      {
         image: "/memoirs/dubai/palm-jumeirah-boardwalk.jpg",
         place: "Palm Jumeirah boardwalk",
         caption:
           "Sea on one side, palm trees on the other and a strong breeze. I could have walked here forever.",
+      },
+      {
+        image: "/memoirs/dubai/palm-boardwalk-blue-sky.jpg",
+        place: "Palm Jumeirah, under blue skies",
+        caption:
+          "Not a single cloud, palm trees swaying in the wind and the pink boardwalk stretching along the sea.",
+      },
+      {
+        image: "/memoirs/dubai/desert-safari-camp.jpg",
+        place: "Desert safari camp",
+        caption:
+          "Scarves on, VIP passes around our necks, and the camp gate glowing gold behind us.",
       },
       {
         image: "/memoirs/dubai/desert-quad-bike.jpg",
@@ -525,6 +545,12 @@ export const memoirs = [
         place: "Grindelwald",
         caption:
           "The mountain was hiding in the clouds that day, but even half-hidden it was huge. Rainy, cold and still beautiful.",
+      },
+      {
+        image: "/memoirs/switzerland/bern-aare-river.jpg",
+        place: "River Aare, Bern",
+        caption:
+          "A turquoise river under stone bridges, and the cathedral tower rising over Bern's old town.",
       },
       {
         image: "/memoirs/switzerland/zurich-lakefront.jpg",
@@ -810,6 +836,12 @@ export const memoirs = [
         place: "Graslei, Ghent",
         caption:
           "Colourful old houses lined up along the water, with boats waiting to take you around. My favourite city in Belgium.",
+      },
+      {
+        image: "/memoirs/belgium/ghent-old-post-office.jpg",
+        place: "Old Post Office, Ghent",
+        caption:
+          "The old post office on Korenmarkt looks more like a palace. Matching caps, a sea of bicycles and a sky that couldn't decide.",
       },
       {
         image: "/memoirs/belgium/leuven-town-hall.jpg",
