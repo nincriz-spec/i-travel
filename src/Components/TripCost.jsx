@@ -3,8 +3,7 @@ import { findTripCost } from "../data/tripCosts.js";
 import { findMemoir } from "../data/memoirs.js";
 import { buildKlookLink, buildEsimLink, buildTiqetsLink } from "../affiliate.js";
 
-// "What it cost": the real budget of the trip this memoir was part of.
-// The stop you're reading about opens first and is marked "You're here".
+// "What it cost": this country's real costs, plus the trip's flights.
 
 function sum(items) {
   return items.reduce((total, item) => total + item.amount, 0);
@@ -23,13 +22,25 @@ function bookLink(book) {
   return buildKlookLink(book.query, book.tab);
 }
 
+// Only this page's costs: groups and items for this memoir, plus shared ones.
+function costsFor(trip, slug) {
+  const showsHere = (part) => !part.memoirs || part.memoirs.includes(slug);
+  return trip.groups
+    .filter(showsHere)
+    .map((group) => ({ ...group, items: group.items.filter(showsHere) }))
+    .filter((group) => group.items.length > 0);
+}
+
 function TripCost({ memoir }) {
   const trip = findTripCost(memoir.slug);
   if (!trip) return null;
 
-  const allItems = trip.groups.flatMap((group) => group.items);
-  const total = sum(allItems);
-  const withoutExtras = sum(allItems.filter((item) => !item.extra));
+  const groups = costsFor(trip, memoir.slug);
+  const items = groups.flatMap((group) => group.items);
+  const total = sum(items);
+  const withoutExtras = sum(items.filter((item) => !item.extra));
+  const wholeTrip = sum(trip.groups.flatMap((group) => group.items));
+  const multiStop = trip.memoirs.length > 1;
   const otherStops = trip.memoirs
     .filter((slug) => slug !== memoir.slug)
     .map(findMemoir)
@@ -38,28 +49,28 @@ function TripCost({ memoir }) {
   return (
     <section className="trip-cost">
       <p className="eyebrow">WHAT IT COST</p>
-      <h2>My {trip.title} trip budget</h2>
+      <h2>What {memoir.country} cost me</h2>
       <p className="trip-cost-intro">
-        {trip.memoirs.length > 1 && `${memoir.country} was one stop of this trip. `}
+        {multiStop && `${memoir.country} was part of my ${trip.title} trip, so the flights are shared. `}
         {trip.note} Prices in {trip.currency}.
       </p>
 
       <div className={`trip-cost-totals${withoutExtras < total ? "" : " trip-cost-single"}`}>
         <div>
           <b>{money(total, trip.currency)}</b>
-          <span>Everything I spent</span>
+          <span>Everything I spent{multiStop ? `, including the flights` : ""}</span>
         </div>
         {withoutExtras < total && (
           <div className="trip-cost-main">
             <b>{money(withoutExtras, trip.currency)}</b>
-            <span>The trip itself, without shopping and excess baggage</span>
+            <span>Without shopping and excess baggage</span>
           </div>
         )}
       </div>
 
       <div className="trip-cost-groups">
-        {trip.groups.map((group) => {
-          const here = group.memoirs?.includes(memoir.slug);
+        {groups.map((group) => {
+          const here = Boolean(group.memoirs);
           return (
             <details
               key={group.label}
@@ -72,7 +83,6 @@ function TripCost({ memoir }) {
                 </span>
                 <span className="trip-cost-label">
                   {group.label}
-                  {here && <em>You&apos;re here</em>}
                 </span>
                 <b>{money(sum(group.items), trip.currency)}</b>
               </summary>
@@ -87,7 +97,7 @@ function TripCost({ memoir }) {
                 ))}
               </ul>
 
-              {group.book && (
+              {group.book && (!group.book.memoirs || group.book.memoirs.includes(memoir.slug)) && (
                 <a
                   className="trip-cost-book"
                   href={bookLink(group.book)}
@@ -102,9 +112,9 @@ function TripCost({ memoir }) {
         })}
       </div>
 
-      {otherStops.length > 0 && (
+      {multiStop && (
         <p className="trip-cost-stops">
-          Other stops on this trip:{" "}
+          The whole {trip.title} trip cost {money(wholeTrip, trip.currency)}. Other stops:{" "}
           {otherStops.map((stop, index) => (
             <span key={stop.slug}>
               {index > 0 && " · "}

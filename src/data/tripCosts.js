@@ -1,6 +1,8 @@
-// What my trips really cost, shown on the memoir pages of each stop.
-// Amounts are what I paid, per person. "extra: true" marks shopping and
-// excess baggage, so the page can also show the trip cost without them.
+// What my trips really cost. Each memoir page shows only its own country's
+// costs plus the flights. A group or item with "memoirs" only shows on those
+// pages; one without it (like flights) shows on every stop of the trip.
+// Amounts are what I paid. "extra: true" marks shopping and excess
+// baggage, so the page can also show the cost without them.
 // "book" adds a partner link for readers who want the same thing:
 // Klook search (query), Airalo eSIM (esim) or Tiqets (tiqets).
 
@@ -24,11 +26,11 @@ export const tripCosts = [
         icon: "🛂",
         label: "Visas, insurance and eSIMs",
         items: [
-          { label: "Schengen visa", amount: 120 },
-          { label: "Dubai visa", amount: 136 },
-          { label: "Travel insurance", amount: 127.35 },
-          { label: "eSIM for Belgium", amount: 9.65 },
-          { label: "eSIM for Switzerland", amount: 6.35 },
+          { label: "Schengen visa", amount: 120, memoirs: ["belgium", "netherlands", "paris", "switzerland"] },
+          { label: "Dubai visa", amount: 136, memoirs: ["dubai"] },
+          { label: "Travel insurance (whole trip)", amount: 127.35 },
+          { label: "eSIM for Belgium", amount: 9.65, memoirs: ["belgium", "netherlands", "paris"] },
+          { label: "eSIM for Switzerland", amount: 6.35, memoirs: ["switzerland"] },
         ],
         book: { label: "Get an eSIM on Airalo", esim: "belgium" },
       },
@@ -36,14 +38,15 @@ export const tripCosts = [
         icon: "🚆",
         label: "Trains and passes",
         items: [
-          { label: "Eurostar to Paris", amount: 58 },
-          { label: "Swiss Travel Pass", amount: 356 },
+          { label: "Eurostar to Paris", amount: 58, memoirs: ["paris"] },
+          { label: "Swiss Travel Pass", amount: 356, memoirs: ["switzerland"] },
         ],
-        book: { label: "Swiss Travel Pass on Klook", query: "Swiss Travel Pass" },
+        book: { label: "Swiss Travel Pass on Klook", query: "Swiss Travel Pass", memoirs: ["switzerland"] },
       },
       {
         icon: "🎟️",
         label: "Tickets booked ahead",
+        memoirs: ["paris"],
         items: [
           { label: "Louvre Museum and Versailles", amount: 80 },
           { label: "Disneyland Paris", amount: 95 },

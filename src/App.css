@@ -4204,3 +4204,66 @@ img {
     font-size: 13px;
   }
 }
+
+/* =========================================
+   PHOTO PROTECTION (personal photos)
+   No long-press "Save image" on phones, no dragging, and a small
+   watermark so screenshots still show the photo is mine.
+========================================= */
+
+.memoir-hero img,
+.memoir-slides img,
+.memoir-postcards img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Phones already place the cover absolutely, so only computers need this */
+@media (min-width: 761px) {
+  .memoir-hero-photo {
+    position: relative;
+  }
+}
+
+.memoir-polaroid,
+.memoir-postcards .postcard-photo {
+  position: relative;
+}
+
+.memoir-hero-photo::before,
+.memoir-polaroid::before,
+.memoir-postcards .postcard-photo::before {
+  content: "© iTravel Memoirs";
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.memoir-hero-photo::before {
+  bottom: 22px;
+}
+
+.memoir-polaroid::before {
+  bottom: 58px;
+}
+
+.memoir-postcards .postcard-photo::before {
+  right: 10px;
+  bottom: 8px;
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  .memoir-hero-photo::before {
+    top: 16px;
+    bottom: auto;
+    right: 16px;
+  }
+}
