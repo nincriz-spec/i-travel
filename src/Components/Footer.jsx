@@ -4,7 +4,7 @@ import useGoHome from "../hooks/useGoHome.js";
 import Logo from "./Logo.jsx";
 
 // Shown in the "Contact" row. Put your public email here.
-const CONTACT_EMAIL = "crixel33@gmail.com";
+const CONTACT_EMAIL = "admin@itravelmemoirs.com";
 
 // The footer is an airport departures board: each link is a "flight",
 // and its letters flip in like a split-flap display when it scrolls into view.
