@@ -1,24 +1,25 @@
-// Top of the home page: the aurora photo, the headline and the search box.
+// Top of the home page: full-screen aurora photo, the headline and the
+// search, which sits at the bottom as a glass booking bar.
 function Hero({ children }) {
   return (
     <section className="hero" id="home">
-      <div className="hero-overlay"></div>
+      <div className="hero-overlay" />
 
       <div className="hero-content">
-        <p className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <p className="eyebrow hero-rise">YOUR NEXT CHAPTER STARTS HERE</p>
 
-        <h1>
+        <h1 className="hero-rise hero-rise-2">
           The world is yours
           <br />
           to discover.
         </h1>
 
-        <p className="hero-description">
+        <p className="hero-description hero-rise hero-rise-3">
           Compare hotels, flights and things to do from trusted partners.
         </p>
-
-        {children}
       </div>
+
+      <div className="hero-booking hero-rise hero-rise-4">{children}</div>
     </section>
   );
 }

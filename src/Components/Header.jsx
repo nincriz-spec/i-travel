@@ -1,60 +1,91 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "../context/AuthContext.jsx";
 import useGoHome from "../hooks/useGoHome.js";
 import useIsAdmin from "../hooks/useIsAdmin.js";
+import Logo from "./Logo.jsx";
 
-// Top bar: logo, Explore, Deals & Rewards, and the account menu.
+// Top bar: links on the left, the iTravel wordmark in the centre and the
+// account on the right. On the home page it starts transparent over the
+// hero photo and turns charcoal once you scroll. Phones get a full-screen menu.
 function Header() {
   const { user: loggedInUser, openAccount, logout } = useAuth();
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
   const goHome = useGoHome();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { isAdmin } = useIsAdmin();
 
-  // Close the menu, then do what the clicked option asks.
+  const onHome = location === "/";
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  // Close the phone menu when the page changes, and stop the page
+  // scrolling behind it while it's open.
+  useEffect(() => {
+    setNavOpen(false);
+  }, [location]);
+
+  useEffect(() => {
+    document.body.classList.toggle("nav-locked", navOpen);
+    return () => document.body.classList.remove("nav-locked");
+  }, [navOpen]);
+
+  // Close the menus, then do what the clicked option asks.
   function choose(action) {
     setMenuOpen(false);
+    setNavOpen(false);
     action();
   }
 
+  const headerClass = [
+    "navbar",
+    onHome ? "navbar-home" : "",
+    onHome && !scrolled && !navOpen ? "navbar-clear" : "",
+    navOpen ? "navbar-menu-open" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const mainLinks = (
+    <>
+      <button type="button" onClick={() => choose(() => navigate("/memoirs"))}>
+        Travel Memoirs
+      </button>
+      <button type="button" onClick={() => choose(() => goHome("explore"))}>
+        Explore
+      </button>
+      <button type="button" onClick={() => choose(() => goHome("deals-rewards"))}>
+        Deals &amp; Rewards
+      </button>
+    </>
+  );
+
   return (
-    <header className="navbar">
+    <header className={headerClass}>
+      <nav className="nav-links" aria-label="Main">
+        {mainLinks}
+      </nav>
+
       <a
         className="brand"
         href="#home"
         onClick={(event) => {
           event.preventDefault();
-          goHome();
+          choose(() => goHome());
         }}
+        aria-label="iTravel home"
       >
-        <span className="brand-name">
-          <span className="brand-mark">I</span>TRAVEL
-        </span>
-        <span className="brand-tagline">TRAVEL. DISCOVER. BEGIN AGAIN.</span>
+        <Logo />
       </a>
 
-      <nav className="nav-actions">
-        <button
-          className="login-link"
-          type="button"
-          onClick={() => navigate("/memoirs")}
-        >
-          Travel Memoirs
-        </button>
-
-        <button className="login-link" type="button" onClick={() => goHome("explore")}>
-          Explore
-        </button>
-
-        <button
-          className="login-link"
-          type="button"
-          onClick={() => goHome("deals-rewards")}
-        >
-          Deals &amp; Rewards
-        </button>
-
+      <div className="nav-actions">
         {loggedInUser ? (
           <div className="profile-dropdown">
             <button
@@ -127,7 +158,7 @@ function Header() {
             <button
               className="login-link"
               type="button"
-              onClick={() => openAccount("Log in")}
+              onClick={() => choose(() => openAccount("Log in"))}
             >
               Log in
             </button>
@@ -135,13 +166,33 @@ function Header() {
             <button
               className="signup-button"
               type="button"
-              onClick={() => openAccount("Sign up")}
+              onClick={() => choose(() => openAccount("Sign up"))}
             >
-              Sign up
+              Join free
             </button>
           </>
         )}
-      </nav>
+
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-expanded={navOpen}
+          aria-label={navOpen ? "Close menu" : "Open menu"}
+          onClick={() => setNavOpen(!navOpen)}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
+
+      {navOpen && (
+        <div className="nav-sheet">
+          <nav className="nav-sheet-links" aria-label="Menu">
+            {mainLinks}
+          </nav>
+          <p className="nav-sheet-note">Travel · Discover · Begin again</p>
+        </div>
+      )}
     </header>
   );
 }

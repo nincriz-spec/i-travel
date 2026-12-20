@@ -1,11 +1,13 @@
 // Travel Memoirs: my own trips, one entry per country.
 // To add a country, copy the Malaysia entry, change the text, and put
 // its photos in public/memoirs/<slug>/ (for example public/memoirs/vietnam/).
+// `area` is the filter tab on the Travel Memoirs page (Asia, Middle East, Europe).
 // Add `wide: true` to a slide whose photo is landscape, so it isn't cropped.
 
 export const memoirs = [
   {
     slug: "malaysia",
+    area: "Asia",
     country: "Malaysia",
     title: "From city towers to cloud bridges in Malaysia",
     summary:
@@ -143,6 +145,7 @@ export const memoirs = [
   },
   {
     slug: "hong-kong",
+    area: "Asia",
     country: "Hong Kong",
     title: "Fairytales and city lights in Hong Kong",
     summary: "A castle, a mountain view, a giant ark and a skyline that glows at night.",
@@ -242,6 +245,7 @@ export const memoirs = [
   },
   {
     slug: "macau",
+    area: "Asia",
     country: "Macau",
     title: "Old stones and bright lights in Macau",
     summary: "Centuries-old ruins in the morning, Paris and London by the afternoon.",
@@ -328,6 +332,7 @@ export const memoirs = [
   },
   {
     slug: "dubai",
+    area: "Middle East",
     country: "Dubai",
     region: "United Arab Emirates",
     title: "Big dreams and golden sand in Dubai",
@@ -440,6 +445,7 @@ export const memoirs = [
   },
   {
     slug: "abu-dhabi",
+    area: "Middle East",
     country: "Abu Dhabi",
     region: "United Arab Emirates",
     title: "Quiet white marble in Abu Dhabi",
@@ -508,6 +514,7 @@ export const memoirs = [
   },
   {
     slug: "switzerland",
+    area: "Europe",
     country: "Switzerland",
     title: "Turquoise lakes and waterfalls in Switzerland",
     summary: "Wooden bridges, quiet lakes and mountains hiding in the clouds.",
@@ -606,6 +613,7 @@ export const memoirs = [
   },
   {
     slug: "paris",
+    area: "Europe",
     country: "Paris",
     region: "France",
     title: "Golden lights and pink houses in Paris",
@@ -705,6 +713,7 @@ export const memoirs = [
   },
   {
     slug: "netherlands",
+    area: "Europe",
     country: "Netherlands",
     title: "Bikes, canals and blue houses in the Netherlands",
     summary: "Rainy canal walks in Amsterdam and colourful wooden houses in Zaandam.",
@@ -792,6 +801,7 @@ export const memoirs = [
   },
   {
     slug: "belgium",
+    area: "Europe",
     country: "Belgium",
     title: "Waffles, flowers and old squares in Belgium",
     summary: "Four cities in one small country: Brussels, Antwerp, Ghent and Leuven.",
@@ -908,6 +918,7 @@ export const memoirs = [
   },
   {
     slug: "vietnam",
+    area: "Asia",
     country: "Vietnam",
     title: "Clouds, mountains and train tracks in Vietnam",
     summary: "Misty mountain views in Sapa, the top of Fansipan and a glowing night on Hanoi's Train Street.",

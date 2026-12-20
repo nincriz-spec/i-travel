@@ -19,12 +19,15 @@ import MemoirPage from "./Pages/MemoirPage.jsx";
 // Loaded only when someone opens /admin, so visitors never download it.
 const AdminPage = lazy(() => import("./Pages/AdminPage.jsx"));
 
-// Start every new page at the top.
-function ScrollToTop() {
+// Start every new page at the top, and give the home page and the Travel
+// Memoirs pages the dark (charcoal) theme; account pages stay light.
+function PageSetup() {
   const [location] = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const dark = location === "/" || location.startsWith("/memoirs");
+    document.body.dataset.theme = dark ? "dark" : "light";
   }, [location]);
 
   return null;
@@ -34,7 +37,7 @@ function App() {
   return (
     <AuthProvider>
       <div className="website">
-        <ScrollToTop />
+        <PageSetup />
         <Header />
 
         <main>

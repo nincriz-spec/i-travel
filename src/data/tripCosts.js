@@ -183,3 +183,24 @@ export const tripCosts = [
 export function findTripCost(memoirSlug) {
   return tripCosts.find((trip) => trip.memoirs.includes(memoirSlug));
 }
+
+export function sumAmounts(items) {
+  return items.reduce((total, item) => total + item.amount, 0);
+}
+
+// Only one memoir's costs: groups and items for that page, plus shared ones
+// (like flights).
+export function costsFor(trip, memoirSlug) {
+  const showsHere = (part) => !part.memoirs || part.memoirs.includes(memoirSlug);
+  return trip.groups
+    .filter(showsHere)
+    .map((group) => ({ ...group, items: group.items.filter(showsHere) }))
+    .filter((group) => group.items.length > 0);
+}
+
+export function formatMoney(amount, currency) {
+  return `${currency} ${amount.toLocaleString("en-SG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}

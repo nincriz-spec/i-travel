@@ -5,6 +5,7 @@ import Deals from "../Components/Deals.jsx";
 import PromoCodes from "../Components/PromoCodes.jsx";
 import MemberCards from "../Components/MemberCards.jsx";
 import MemoirsPromo from "../Components/MemoirsPromo.jsx";
+import BoardingPass from "../Components/BoardingPass.jsx";
 import { Link } from "wouter";
 import { useAuth } from "../context/AuthContext.jsx";
 import useSearch from "../hooks/useSearch.js";
@@ -62,14 +63,16 @@ function Home() {
           savePlannedTrip={search.savePlannedTrip}
           loggedInUser={loggedInUser}
         />
+
+        {loggedInUser && (
+          <p className="invite-strip">
+            <span>🤝 Invite friends and earn ₱20 cash for every friend who joins.</span>
+            <Link href="/rewards">See details in My Rewards →</Link>
+          </p>
+        )}
       </Hero>
 
-      {loggedInUser && (
-        <p className="invite-strip">
-          <span>🤝 Invite friends and earn ₱20 cash for every friend who joins.</span>
-          <Link href="/rewards">See details in My Rewards →</Link>
-        </p>
-      )}
+      <BoardingPass />
 
       <Destination
         destinations={destinations}

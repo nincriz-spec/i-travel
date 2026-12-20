@@ -2,7 +2,7 @@
    I TRAVEL — GLOBAL STYLES
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
 
 :root {
   font-family: 'DM Sans', sans-serif;
@@ -884,20 +884,6 @@ img {
 }
 
 /* Stamp-style country label */
-.postcard-stamp {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 5px 8px;
-  border: 2px dashed #9c8354;
-  background: rgba(255, 253, 247, 0.92);
-  color: #9c8354;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  transform: rotate(4deg);
-}
 
 .postcard-name {
   margin-top: 14px;
@@ -954,12 +940,6 @@ img {
     font-size: 12px;
   }
 
-  .postcard-stamp {
-    top: 6px;
-    right: 6px;
-    padding: 3px 5px;
-    font-size: 8px;
-  }
 }
 
 /* =========================================
@@ -2287,7 +2267,7 @@ img {
 .memoir-hero {
   position: relative;
   overflow: hidden;
-  background: #1f2a26;
+  background: #14302a;
 }
 
 .memoir-hero-backdrop {
@@ -2393,7 +2373,7 @@ img {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   border-radius: 18px;
-  background: #1f2a26;
+  background: #14302a;
   box-shadow: 0 18px 50px rgba(25, 53, 45, 0.18);
 }
 
@@ -2886,92 +2866,9 @@ img {
   font-size: 13px;
 }
 
-.memoir-spots-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.memoir-spot {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.memoir-spot:hover,
-.memoir-spot:focus-visible {
-  box-shadow: 0 16px 32px rgba(36, 69, 61, 0.14);
-  transform: translateY(-4px);
-}
-
-.memoir-spot-photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 130px;
-  overflow: hidden;
-  background: #efe9dc;
-}
-
-.memoir-spot-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.memoir-spot:hover .memoir-spot-photo img {
-  transform: scale(1.07);
-}
-
 .memoir-spot-icon {
   font-size: 38px;
   line-height: 1;
-}
-
-.memoir-spot-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 14px 16px 16px;
-}
-
-.memoir-spot-name {
-  color: var(--green);
-  font-family: 'Playfair Display', serif;
-  font-size: 17px;
-  line-height: 1.3;
-}
-
-.memoir-spot-note {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-.memoir-spot-more {
-  margin-top: auto;
-  padding-top: 12px;
-  color: #9c8354;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
 }
 
 /* Pop-up window */
@@ -3056,32 +2953,7 @@ img {
   text-decoration: underline;
 }
 
-@media (max-width: 900px) {
-  .memoir-spots-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 520px) {
-  .memoir-spots-grid {
-    gap: 12px;
-  }
-
-  .memoir-spot-photo {
-    height: 100px;
-  }
-
-  .memoir-spot-body {
-    padding: 12px;
-  }
-
-  .memoir-spot-name {
-    font-size: 15px;
-  }
-
-  .memoir-spot-note {
-    display: none;
-  }
 
   .spot-modal-photo {
     height: 200px;
@@ -4069,31 +3941,6 @@ img {
   line-height: 1.7;
 }
 
-.inspire-places {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 760px;
-  margin: 26px auto 24px;
-}
-
-.inspire-place {
-  padding: 14px 16px;
-  border: 1px solid #9c8354;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--green);
-  font-size: 14px;
-  font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease, translate 0.2s ease;
-}
-
-.inspire-place:hover {
-  background: #9c8354;
-  color: #fff;
-  translate: 0 -1px;
-}
-
 .inspire-link {
   color: #9c8354;
   font-size: 14px;
@@ -4104,12 +3951,6 @@ img {
 
 .inspire-link:hover {
   color: var(--green);
-}
-
-@media (max-width: 700px) {
-  .inspire-places {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Travel Memoirs page: the same postcards, tilted in a repeating pattern */
@@ -4266,4 +4107,2653 @@ img {
     bottom: auto;
     right: 16px;
   }
+}
+
+/* =========================================================================
+   LUXE EDITION
+   Charcoal, ivory and champagne gold, italic serif headlines, a glass
+   booking bar and gentle motion. This block comes last on purpose: it
+   restyles the sections above without changing how they work.
+========================================================================= */
+
+:root {
+  --ink: #0e211b;
+  --ink-2: #14302a;
+  --ink-deep: #0a1814;
+  --ink-line: rgba(214, 190, 140, 0.16);
+  --cream-hi: #f6efe1;
+  --ivory: #f5f0e7;
+  --champagne: #c2a56f;
+  --stone: #9a968d;
+  --display: 'Playfair Display', Georgia, serif;
+}
+
+body.nav-locked {
+  overflow: hidden;
+}
+
+/* ---------- Fade-up on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible,
+.no-reveal .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Header ---------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 78px;
+  padding: 0 max(28px, 4vw);
+  border-bottom: 1px solid var(--ink-line);
+  background: rgba(14, 33, 27, 0.96);
+  backdrop-filter: blur(12px);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+/* Home page: floats over the hero photo until you scroll */
+.navbar-home {
+  position: fixed;
+  right: 0;
+  left: 0;
+}
+
+.navbar-clear {
+  border-bottom-color: rgba(246, 239, 225, 0.18);
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.nav-links button,
+.nav-sheet-links button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-links button {
+  padding: 8px 18px;
+  border-left: 1px solid var(--ink-line);
+  color: rgba(246, 239, 225, 0.82);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.nav-links button:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.nav-links button:hover {
+  color: var(--champagne);
+}
+
+.brand {
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.brand-name {
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.brand-tagline {
+  color: var(--champagne);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.nav-actions {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.navbar .login-link {
+  padding: 8px 0;
+  color: rgba(246, 239, 225, 0.82);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.navbar .login-link:hover {
+  color: var(--champagne);
+}
+
+.navbar .signup-button {
+  padding: 11px 20px;
+  border: 1px solid rgba(246, 239, 225, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream-hi);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.navbar .signup-button:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+.navbar .profile-dropdown-button {
+  border-color: var(--ink-line);
+  background: rgba(246, 239, 225, 0.06);
+  color: var(--cream-hi);
+}
+
+.navbar .profile-avatar {
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  padding: 0 9px;
+  border: 1px solid rgba(246, 239, 225, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 1px;
+  background: var(--cream-hi);
+  transition: transform 0.3s ease;
+}
+
+.navbar-menu-open .nav-toggle span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.navbar-menu-open .nav-toggle span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* The blur would trap the full-screen menu inside the header bar */
+.navbar-menu-open {
+  background: var(--ink);
+  backdrop-filter: none;
+}
+
+.nav-sheet {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 32px 40px;
+  background: var(--ink);
+  animation: sheet-in 0.35s ease;
+}
+
+.nav-sheet-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-sheet-links button {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink-line);
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 34px;
+  font-style: italic;
+  text-align: left;
+}
+
+.nav-sheet-note {
+  margin: 36px 0 0;
+  color: var(--champagne);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px 0 36px;
+  background-image:
+    linear-gradient(180deg, rgba(8, 26, 20, 0.55) 0%, rgba(8, 26, 20, 0.15) 38%, rgba(8, 26, 20, 0.7) 100%),
+    url("https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2000&q=85");
+  background-position: center 45%;
+  animation: hero-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes hero-drift {
+  to {
+    background-position: center 60%;
+  }
+}
+
+.hero-overlay {
+  background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(6, 20, 15, 0.35));
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 28px 30px;
+  text-align: center;
+}
+
+.hero .eyebrow {
+  color: var(--champagne);
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(46px, 8vw, 104px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.25);
+}
+
+.hero-description {
+  margin-top: 26px;
+  color: rgba(246, 239, 225, 0.78);
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.hero-rise {
+  animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-rise-2 {
+  animation-delay: 0.15s;
+}
+
+.hero-rise-3 {
+  animation-delay: 0.3s;
+}
+
+.hero-rise-4 {
+  animation-delay: 0.45s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* The search, as a glass booking bar */
+.hero-booking {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.hero .booking-section {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero .booking-panel {
+  border: 1px solid rgba(246, 239, 225, 0.16);
+  border-radius: 14px;
+  background: rgba(10, 30, 24, 0.55);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  color-scheme: dark;
+}
+
+.hero .booking-tabs {
+  border-bottom-color: rgba(246, 239, 225, 0.12);
+  background: transparent;
+}
+
+.hero .booking-tab {
+  min-height: 54px;
+  border-bottom-width: 1px;
+  color: rgba(246, 239, 225, 0.6);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.hero .booking-tab:hover {
+  background: rgba(246, 239, 225, 0.04);
+  color: var(--cream-hi);
+}
+
+.hero .booking-tab.active {
+  border-bottom-color: var(--champagne);
+  background: transparent;
+  color: var(--cream-hi);
+}
+
+.hero .search-form .field > span,
+.hero .flight-type-options label,
+.hero .multi-city-heading,
+.hero .flight-number {
+  color: rgba(246, 239, 225, 0.55);
+}
+
+.hero .search-form .field input,
+.hero .search-form .field select {
+  border: none;
+  border-bottom: 1px solid rgba(246, 239, 225, 0.28);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cream-hi);
+}
+
+.hero .search-form .field input::placeholder {
+  color: rgba(246, 239, 225, 0.45);
+}
+
+.hero .search-form .field input:focus,
+.hero .search-form .field select:focus {
+  border-bottom-color: var(--champagne);
+  box-shadow: none;
+  outline: none;
+}
+
+.hero .search-form .field select option {
+  background: var(--ink-2);
+  color: var(--cream-hi);
+}
+
+.hero .search-button {
+  border-radius: 999px;
+  background: var(--champagne);
+  color: var(--ink);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.hero .search-button:hover {
+  background: #d6bd8c;
+}
+
+.hero .status-message,
+.hero .compare-panel {
+  border-top: 1px solid rgba(246, 239, 225, 0.12);
+  background: rgba(6, 20, 15, 0.35);
+  color: var(--cream-hi);
+}
+
+.hero .compare-heading {
+  color: var(--cream-hi);
+}
+
+.hero .compare-note {
+  color: rgba(246, 239, 225, 0.6);
+}
+
+.hero .compare-button {
+  border-color: rgba(246, 239, 225, 0.3);
+  background: transparent;
+  color: var(--cream-hi);
+}
+
+.hero .compare-button:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+.hero .multi-city-row,
+.hero .add-flight-button,
+.hero .remove-flight-button {
+  border-color: rgba(246, 239, 225, 0.16);
+  background: transparent;
+  color: var(--cream-hi);
+}
+
+/* Invite strip under the booking bar, for members */
+.hero .invite-strip {
+  margin: 14px auto 0;
+  border-color: rgba(246, 239, 225, 0.16);
+  background: rgba(10, 30, 24, 0.55);
+  color: rgba(246, 239, 225, 0.85);
+  backdrop-filter: blur(16px);
+}
+
+.hero .invite-strip a {
+  color: var(--champagne);
+}
+
+.hero .invite-strip a:hover {
+  color: var(--cream-hi);
+}
+
+/* ---------- Your Next Escape: tabbed gallery ---------- */
+
+.escape-section {
+  padding: 40px max(28px, 4vw) 120px;
+  background: var(--ink);
+  color: var(--cream-hi);
+}
+
+.escape-heading {
+  text-align: center;
+}
+
+.escape-heading .eyebrow {
+  color: var(--champagne);
+  letter-spacing: 4px;
+}
+
+.escape-heading h2 {
+  margin: 0;
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: clamp(36px, 5.5vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.escape-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 26px;
+  margin: 34px 0 30px;
+}
+
+.escape-tabs button {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(246, 239, 225, 0.55);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.escape-tabs button.active {
+  border-color: rgba(246, 239, 225, 0.7);
+  color: var(--cream-hi);
+}
+
+.escape-gallery {
+  display: flex;
+  gap: 10px;
+  max-width: 1240px;
+  height: min(560px, 70vh);
+  margin: 0 auto;
+}
+
+.escape-panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ink-2);
+  cursor: pointer;
+  transition: flex 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.escape-panel.active {
+  flex: 4.2;
+  cursor: default;
+}
+
+.escape-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.75);
+  transform: scale(1.06);
+  transition: transform 1.2s ease, filter 0.8s ease;
+}
+
+.escape-panel.active img {
+  filter: none;
+  transform: scale(1);
+}
+
+.escape-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(6, 20, 15, 0.8));
+  pointer-events: none;
+}
+
+.escape-panel-text {
+  position: absolute;
+  z-index: 1;
+  right: 32px;
+  bottom: 30px;
+  left: 32px;
+  opacity: 0;
+  transform: translateY(16px);
+  text-align: left;
+  transition: opacity 0.5s ease, transform 0.6s ease;
+  pointer-events: none;
+}
+
+.escape-panel.active .escape-panel-text {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.35s;
+  pointer-events: auto;
+}
+
+.escape-panel-text .eyebrow {
+  margin-bottom: 6px;
+  color: var(--champagne);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.escape-panel-text h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 4vw, 54px);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.escape-panel-text p:not(.eyebrow) {
+  margin: 6px 0 18px;
+  color: rgba(246, 239, 225, 0.78);
+  font-size: 14px;
+}
+
+.escape-link {
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid rgba(246, 239, 225, 0.6);
+  background: transparent;
+  color: var(--cream-hi);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.escape-link:hover {
+  border-color: var(--champagne);
+  color: var(--champagne);
+}
+
+/* Name written up the side of the closed panels */
+.escape-panel-name {
+  position: absolute;
+  z-index: 1;
+  bottom: 26px;
+  left: 50%;
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 20px;
+  font-style: italic;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-90deg);
+  transform-origin: center;
+  translate: 0 -40px;
+  transition: opacity 0.4s ease;
+}
+
+.escape-panel.active .escape-panel-name {
+  opacity: 0;
+}
+
+/* ---------- Ivory sections: deals, promo codes ---------- */
+
+.section-heading h2 {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.08;
+}
+
+.section-heading .eyebrow {
+  letter-spacing: 4px;
+}
+
+.deals-section {
+  padding-top: 110px;
+  padding-bottom: 110px;
+  background: var(--ivory);
+}
+
+.deals-grid {
+  gap: 30px;
+}
+
+.deal-card {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.deal-card:hover {
+  box-shadow: none;
+}
+
+.deal-card-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.deal-card img {
+  height: 340px;
+}
+
+.deal-number {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 30px;
+  font-style: italic;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+.deal-card-content {
+  padding: 22px 2px 0;
+  text-align: left;
+}
+
+.deal-card h3 {
+  font-family: var(--display);
+  font-size: 26px;
+}
+
+.deal-card .text-button {
+  border-bottom: 1px solid var(--green);
+  padding: 0 0 2px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.promo-section {
+  padding-bottom: 110px;
+}
+
+.promo-discount,
+.promo-section .promo-book {
+  background: var(--ink);
+}
+
+.promo-section .promo-book {
+  border-radius: 999px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.promo-section .promo-book:hover {
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+/* ---------- Get inspired band ---------- */
+
+.inspire-band {
+  padding: 80px max(24px, 4vw);
+  background: var(--ivory);
+}
+
+.inspire-band-inner {
+  max-width: 1160px;
+  padding: 80px 32px;
+  border-radius: 0;
+  border-right: none;
+  border-left: none;
+}
+
+.inspire-band h2 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-style: italic;
+}
+
+/* ---------- For members ---------- */
+
+.member-section {
+  padding: 120px max(28px, 6vw);
+  background: var(--ink);
+  color: var(--cream-hi);
+}
+
+.member-heading {
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.member-heading .eyebrow {
+  color: var(--champagne);
+  letter-spacing: 4px;
+}
+
+.member-heading h2 {
+  margin: 0;
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: clamp(34px, 4.8vw, 60px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.member-section .member-cards {
+  gap: 24px;
+  max-width: 1100px;
+  padding: 0;
+}
+
+.member-section .member-card {
+  padding: 40px 36px;
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(246, 239, 225, 0.05), rgba(246, 239, 225, 0.01));
+}
+
+.member-section .member-card .eyebrow {
+  color: var(--champagne);
+  letter-spacing: 3px;
+}
+
+.member-section .member-card h3 {
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 30px;
+  font-style: italic;
+}
+
+.member-section .member-card p:not(.eyebrow) {
+  color: rgba(246, 239, 225, 0.65);
+  font-size: 14px;
+}
+
+.member-section .search-button {
+  border: 1px solid var(--champagne);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--champagne);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.member-section .search-button:hover {
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ink-line);
+  background: var(--ink-deep);
+  color: var(--cream-hi);
+}
+
+.footer-inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 90px max(28px, 4vw) 36px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: 26px;
+  border-top: 1px solid var(--ink-line);
+  color: rgba(246, 239, 225, 0.45);
+}
+
+/* ---------- Tablet and phone ---------- */
+
+@media (max-width: 1000px) {
+  .navbar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .brand {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .escape-gallery {
+    height: 480px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    min-height: 66px;
+    padding: 0 18px;
+  }
+
+  .brand-name {
+    font-size: 26px;
+  }
+
+  .brand-tagline,
+  .navbar .login-link,
+  .profile-button-name {
+    display: none;
+  }
+
+  .navbar .signup-button {
+    padding: 9px 14px;
+  }
+
+  .hero {
+    padding-top: 90px;
+  }
+
+  .hero-booking {
+    padding: 0 14px;
+  }
+
+  /* Phones: the gallery becomes a stack of cards */
+  .escape-gallery {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .escape-panel,
+  .escape-panel.active {
+    flex: none;
+    height: 120px;
+    transition: height 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .escape-panel.active {
+    height: 380px;
+  }
+
+  .escape-panel-name {
+    bottom: 50%;
+    left: 22px;
+    font-size: 26px;
+    transform: translateY(50%);
+    translate: none;
+  }
+
+  .escape-panel-text {
+    right: 22px;
+    bottom: 22px;
+    left: 22px;
+  }
+
+  .deal-card img {
+    height: 260px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero-rise {
+    animation: none;
+  }
+
+  .escape-panel,
+  .escape-panel img {
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   LUXE EDITION, PART 2
+   The logo, and the charcoal theme for the home page and the Travel
+   Memoirs pages (App.jsx sets body[data-theme="dark"] on those pages).
+========================================================================= */
+
+/* ---------- Charcoal pages ---------- */
+
+body[data-theme="dark"],
+body[data-theme="dark"] .website,
+body[data-theme="dark"] main {
+  background: var(--ink);
+}
+
+body[data-theme="dark"] .section-heading h2 {
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .section-heading .eyebrow,
+body[data-theme="dark"] .memoir-page .eyebrow {
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .section-heading p:not(.eyebrow) {
+  color: rgba(246, 239, 225, 0.6);
+}
+
+/* Find a good deal */
+body[data-theme="dark"] .deals-section {
+  border-top: 1px solid var(--ink-line);
+  background: var(--ink);
+}
+
+body[data-theme="dark"] .deal-card .eyebrow {
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .deal-card h3 {
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .deal-card p {
+  color: rgba(246, 239, 225, 0.6);
+}
+
+body[data-theme="dark"] .deal-card .text-button {
+  border-bottom-color: var(--champagne);
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .deal-card .text-button:hover {
+  color: var(--cream-hi);
+}
+
+.deal-card-photo img {
+  transition: transform 1.2s ease;
+}
+
+.deal-card:hover .deal-card-photo img {
+  transform: scale(1.05);
+}
+
+/* Every journey has a story */
+body[data-theme="dark"] .inspire-band {
+  background: var(--ink);
+}
+
+body[data-theme="dark"] .inspire-band-inner {
+  max-width: 940px;
+  padding: 52px 28px;
+  border: 1px solid rgba(194, 165, 111, 0.35);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(194, 165, 111, 0.16), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(194, 165, 111, 0.1), transparent 40%),
+    var(--ink-2);
+}
+
+body[data-theme="dark"] .inspire-band h2 {
+  color: var(--cream-hi);
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+body[data-theme="dark"] .inspire-band-inner > p:not(.eyebrow) {
+  color: rgba(246, 239, 225, 0.65);
+}
+
+body[data-theme="dark"] .inspire-link {
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .inspire-link:hover {
+  color: var(--cream-hi);
+}
+
+/* Promo codes: dark tickets with a gold dashed edge */
+body[data-theme="dark"] .promo-section {
+  max-width: none;
+  padding-right: max(32px, calc((100% - 1136px) / 2));
+  padding-left: max(32px, calc((100% - 1136px) / 2));
+  background: var(--ink);
+}
+
+body[data-theme="dark"] .promo-card {
+  border-color: rgba(194, 165, 111, 0.5);
+  background: var(--ink-2);
+}
+
+body[data-theme="dark"] .promo-card::before,
+body[data-theme="dark"] .promo-card::after {
+  background: var(--ink);
+}
+
+body[data-theme="dark"] .promo-card h3 {
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .promo-partner {
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .promo-discount {
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+body[data-theme="dark"] .promo-details,
+body[data-theme="dark"] .promo-conditions {
+  color: rgba(246, 239, 225, 0.55);
+}
+
+body[data-theme="dark"] .promo-code {
+  border-color: rgba(246, 239, 225, 0.16);
+  background: rgba(246, 239, 225, 0.04);
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .promo-copy {
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .promo-section .promo-book {
+  border: 1px solid var(--champagne);
+  background: transparent;
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .promo-section .promo-book:hover {
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+body[data-theme="dark"] .promo-section .text-button,
+body[data-theme="dark"] .promo-more {
+  color: var(--champagne);
+}
+
+/* ---------- Travel Memoirs list ---------- */
+
+body[data-theme="dark"] .memoirs-page {
+  padding-top: 90px;
+}
+
+body[data-theme="dark"] .memoirs-page .section-heading h2 {
+  font-style: italic;
+}
+
+body[data-theme="dark"] .memoir-postcards .postcard {
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+body[data-theme="dark"] .memoir-coming-soon,
+body[data-theme="dark"] .memoir-coming-soon span {
+  color: rgba(246, 239, 225, 0.55);
+}
+
+/* ---------- A memoir story ---------- */
+
+body[data-theme="dark"] .memoir-intro {
+  padding-top: 80px;
+  color: rgba(246, 239, 225, 0.88);
+}
+
+body[data-theme="dark"] .memoir-slider-controls button {
+  border-color: rgba(246, 239, 225, 0.35);
+  background: transparent;
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .memoir-slider-controls button:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+body[data-theme="dark"] .memoir-dots button {
+  background: rgba(246, 239, 225, 0.25);
+}
+
+body[data-theme="dark"] .memoir-dots button[aria-current="true"],
+body[data-theme="dark"] .memoir-dots .active {
+  background: var(--champagne);
+}
+
+body[data-theme="dark"] .memoir-slide-counter {
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .memoir-guide h2,
+body[data-theme="dark"] .memoir-plan h2,
+body[data-theme="dark"] .memoir-spots h2,
+body[data-theme="dark"] .trip-cost h2 {
+  color: var(--cream-hi);
+  font-style: italic;
+}
+
+body[data-theme="dark"] .memoir-facts div {
+  border-bottom-color: var(--ink-line);
+}
+
+body[data-theme="dark"] .memoir-facts dt {
+  color: rgba(246, 239, 225, 0.5);
+}
+
+body[data-theme="dark"] .memoir-facts dd,
+body[data-theme="dark"] .memoir-tips {
+  color: rgba(246, 239, 225, 0.88);
+}
+
+body[data-theme="dark"] .memoir-tips li::marker {
+  color: var(--champagne);
+}
+
+body[data-theme="dark"] .memoir-spots-intro,
+body[data-theme="dark"] .trip-cost-intro,
+body[data-theme="dark"] .trip-cost-stops {
+  color: rgba(246, 239, 225, 0.6);
+}
+
+/* Cards on the memoir page: dark glass with hairline borders */
+body[data-theme="dark"] .memoir-plan-card,
+body[data-theme="dark"] .trip-cost-group,
+body[data-theme="dark"] .trip-cost-totals div {
+  border-color: var(--ink-line);
+  background: linear-gradient(160deg, rgba(246, 239, 225, 0.05), rgba(246, 239, 225, 0.015));
+  color: rgba(246, 239, 225, 0.8);
+}
+
+body[data-theme="dark"] .memoir-plan-card h3,
+body[data-theme="dark"] .trip-cost-label,
+body[data-theme="dark"] .trip-cost-group summary b,
+body[data-theme="dark"] .trip-cost-totals b {
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .memoir-plan-card p,
+body[data-theme="dark"] .trip-cost-totals span {
+  color: rgba(246, 239, 225, 0.55);
+}
+
+body[data-theme="dark"] .memoir-plan-card .compare-button {
+  border-color: rgba(246, 239, 225, 0.3);
+  background: transparent;
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .memoir-plan-card .compare-button:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+body[data-theme="dark"] .trip-cost-totals .trip-cost-main,
+body[data-theme="dark"] .trip-cost-single div {
+  border-color: rgba(194, 165, 111, 0.55) !important;
+  background: rgba(194, 165, 111, 0.08) !important;
+}
+
+body[data-theme="dark"] .trip-cost-here {
+  border-color: rgba(194, 165, 111, 0.55);
+  box-shadow: none;
+}
+
+body[data-theme="dark"] .trip-cost-group li {
+  border-top-color: var(--ink-line);
+  color: rgba(246, 239, 225, 0.75);
+}
+
+body[data-theme="dark"] .trip-cost-extra {
+  color: rgba(246, 239, 225, 0.45) !important;
+}
+
+body[data-theme="dark"] .trip-cost-stay {
+  color: var(--champagne) !important;
+}
+
+body[data-theme="dark"] .trip-cost-book,
+body[data-theme="dark"] .trip-cost-stops a {
+  color: var(--champagne);
+}
+
+/* The place pop-up from Beyond the Highlights */
+body[data-theme="dark"] .spot-modal {
+  border: 1px solid var(--ink-line);
+  background: var(--ink-2);
+  color: rgba(246, 239, 225, 0.8);
+}
+
+body[data-theme="dark"] .spot-modal h2,
+body[data-theme="dark"] .spot-modal h3 {
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .spot-modal-credit,
+body[data-theme="dark"] .spot-modal-note {
+  color: rgba(246, 239, 225, 0.5);
+}
+
+/* Polish */
+
+body[data-theme="dark"] .promo-section .promo-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+body[data-theme="dark"] .deals-section {
+  padding-bottom: 60px;
+}
+
+body[data-theme="dark"] .inspire-band {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+body[data-theme="dark"] .promo-section {
+  padding-top: 70px;
+}
+
+/* =========================================================================
+   LUXE EDITION, PART 3: deep forest green with touches of cream
+========================================================================= */
+
+/* Section rhythm: two greens alternate, so the page has depth */
+body[data-theme="dark"] .deals-section,
+body[data-theme="dark"] .member-section {
+  background: var(--ink-2);
+}
+
+body[data-theme="dark"] .inspire-band-inner {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(214, 190, 140, 0.18), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(214, 190, 140, 0.1), transparent 40%),
+    var(--ink-2);
+}
+
+/* A touch of cream: the promo codes are cream tickets on green */
+body[data-theme="dark"] .promo-card {
+  border-color: rgba(156, 131, 84, 0.65);
+  background: var(--cream-hi);
+}
+
+body[data-theme="dark"] .promo-card h3 {
+  color: var(--ink);
+}
+
+body[data-theme="dark"] .promo-partner {
+  color: #9c8354;
+}
+
+body[data-theme="dark"] .promo-discount {
+  background: var(--ink);
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .promo-details,
+body[data-theme="dark"] .promo-conditions {
+  color: #6f6a5e;
+}
+
+body[data-theme="dark"] .promo-code {
+  border-color: rgba(14, 33, 27, 0.18);
+  background: #ece2cc;
+  color: var(--ink);
+}
+
+body[data-theme="dark"] .promo-copy {
+  color: #8a6f3e;
+}
+
+body[data-theme="dark"] .promo-section .promo-book {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream-hi);
+}
+
+body[data-theme="dark"] .promo-section .promo-book:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+/* Cream polaroids on the Travel Memoirs page */
+body[data-theme="dark"] .memoir-postcards .postcard,
+body[data-theme="dark"] .memoir-polaroid,
+body[data-theme="dark"] .memoir-hero-photo {
+  background: var(--cream-hi);
+}
+
+body[data-theme="dark"] .memoir-slide figcaption {
+  background: var(--cream-hi);
+}
+
+/* =========================================================================
+   LUXE EDITION, PART 4
+   Logo mark, boarding pass, passport stamps, moving gallery and the
+   departures-board footer.
+========================================================================= */
+
+/* ---------- Logo ---------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--champagne);
+  overflow: visible;
+}
+
+.logo-mark-star {
+  transform-origin: 22px 22px;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.brand:hover .logo-mark-star,
+.footer-wordmark:hover .logo-mark-star {
+  transform: rotate(45deg);
+}
+
+.logo-text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.logo-word {
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.logo-tagline {
+  color: var(--champagne);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
+  white-space: nowrap;
+}
+
+.logo-footer {
+  gap: 20px;
+}
+
+.logo-footer .logo-mark {
+  width: 84px;
+  height: 84px;
+}
+
+.logo-footer .logo-word {
+  font-size: clamp(56px, 8vw, 96px);
+}
+
+.logo-footer .logo-tagline {
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+/* ---------- The iTravel way: boarding pass ---------- */
+
+.pass-section {
+  padding: 120px max(24px, 6vw) 110px;
+  background: var(--ink);
+  text-align: center;
+}
+
+.pass-section > .eyebrow {
+  color: var(--champagne);
+  letter-spacing: 4px;
+}
+
+.pass {
+  display: flex;
+  max-width: 980px;
+  margin: 24px auto 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--cream-hi);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  text-align: left;
+}
+
+.pass.reveal {
+  transform: translateY(40px) rotate(-1.5deg);
+}
+
+.pass.reveal.is-visible {
+  transform: rotate(-1deg);
+}
+
+.pass-main {
+  flex: 1;
+  min-width: 0;
+  padding: 34px 40px;
+}
+
+.pass-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: #9c8354;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+}
+
+.pass-route {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 26px 0 20px;
+}
+
+.pass-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #9c8354;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+}
+
+.pass-route strong,
+.pass-stub strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.pass-to {
+  font-style: italic;
+}
+
+.pass-plane {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  color: #9c8354;
+  font-size: 22px;
+}
+
+.pass-plane span {
+  flex: 1;
+  border-top: 1px dashed rgba(156, 131, 84, 0.7);
+}
+
+.pass-promise {
+  max-width: 620px;
+  margin: 0 0 26px;
+  font-family: var(--display);
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.55;
+}
+
+.pass-fields {
+  display: flex;
+  gap: 48px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(156, 131, 84, 0.7);
+}
+
+.pass-fields div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.pass-fields dt {
+  color: #9c8354;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+}
+
+.pass-fields dd {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: clamp(34px, 4vw, 48px);
+  font-style: italic;
+  line-height: 1;
+}
+
+/* The tear-off stub, with notches cut where it joins */
+.pass-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  width: 220px;
+  padding: 34px 28px;
+  border-left: 2px dashed rgba(156, 131, 84, 0.7);
+  background: #efe4cd;
+}
+
+.pass-stub::before,
+.pass-stub::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.pass-stub::before {
+  top: -13px;
+}
+
+.pass-stub::after {
+  bottom: -13px;
+}
+
+.pass-stub strong {
+  font-size: 22px;
+}
+
+.pass-barcode {
+  height: 44px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 13px
+  );
+}
+
+/* ---------- Every journey has a story: passport stamps ---------- */
+
+.stamp-belt {
+  overflow: hidden;
+  margin: 34px -28px 34px;
+  /* Fade the stamps in and out at the edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.stamp-track {
+  display: flex;
+  gap: 34px;
+  width: max-content;
+  padding: 14px 17px;
+  animation: stamp-drift 45s linear infinite;
+}
+
+/* Pause a row while someone points at it or tabs into it */
+.stamp-belt:hover .stamp-track,
+.stamp-belt:focus-within .stamp-track {
+  animation-play-state: paused;
+}
+
+@keyframes stamp-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.stamp {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 124px;
+  height: 124px;
+  border: 2px solid var(--champagne);
+  border-radius: 50%;
+  color: var(--champagne);
+  text-align: center;
+  transform: rotate(var(--tilt));
+  transition: transform 0.4s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(194, 165, 111, 0.6);
+  border-radius: 50%;
+}
+
+.stamp-top,
+.stamp-detail {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.stamp-name {
+  max-width: 96px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.stamp:hover,
+.stamp:focus-visible {
+  background: var(--champagne);
+  color: var(--ink);
+  transform: rotate(0deg) scale(1.06);
+}
+
+/* ---------- Your Next Escape: moving on its own ---------- */
+
+.escape-panel.active img {
+  animation: push-in 9s ease-out both;
+}
+
+@keyframes push-in {
+  from {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.escape-progress {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--champagne);
+  animation: progress linear both;
+}
+
+@keyframes progress {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* ---------- Footer: departures board ---------- */
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: 44px;
+}
+
+.footer-wordmark {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.footer-motto {
+  max-width: 300px;
+  margin: 0;
+  color: rgba(246, 239, 225, 0.7);
+  font-family: var(--display);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.board {
+  padding: 18px 24px 8px;
+  border: 1px solid rgba(214, 190, 140, 0.22);
+  border-radius: 14px;
+  background: var(--ink);
+}
+
+.board-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--champagne);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 70px 150px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-bottom: 1px solid var(--ink-line);
+  background: transparent;
+  color: rgba(246, 239, 225, 0.75);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.board-row:last-child {
+  border-bottom: none;
+}
+
+button.board-row:hover {
+  background: rgba(214, 190, 140, 0.06);
+}
+
+button.board-row:hover .board-status {
+  color: var(--champagne);
+}
+
+.board-labels {
+  padding: 8px 0;
+  color: rgba(214, 190, 140, 0.7);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  cursor: default;
+}
+
+.board-code,
+.board-gate {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 1px;
+}
+
+.board-code {
+  color: var(--champagne);
+}
+
+.board-status.is-live {
+  color: var(--champagne);
+}
+
+/* Split-flap letters: each tile flips down into place */
+.flap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  perspective: 300px;
+}
+
+.flap-letter {
+  display: inline-block;
+  width: 18px;
+  height: 26px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1a3a32 50%, #14302a 50%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  color: var(--cream-hi);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+  transform-origin: 50% 0;
+}
+
+.flap-space {
+  width: 10px;
+}
+
+.board.reveal .flap-letter {
+  opacity: 0;
+}
+
+.board.reveal.is-visible .flap-letter,
+.no-reveal .board .flap-letter {
+  animation: flap 0.55s cubic-bezier(0.3, 1.3, 0.6, 1) both;
+}
+
+@keyframes flap {
+  0% {
+    opacity: 0;
+    transform: rotateX(-95deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: rotateX(12deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotateX(0);
+  }
+}
+
+.footer-bottom {
+  margin-top: 30px;
+}
+
+.footer-bottom a {
+  color: rgba(246, 239, 225, 0.7);
+}
+
+.footer-bottom a:hover {
+  color: var(--champagne);
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 1000px) {
+  .navbar .logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar .logo {
+    gap: 9px;
+  }
+
+  .navbar .logo-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .navbar .logo-word {
+    font-size: 24px;
+  }
+
+  .navbar .logo-tagline {
+    display: none;
+  }
+
+  .logo-footer .logo-mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .pass-section {
+    padding-top: 90px;
+    padding-bottom: 80px;
+  }
+
+  .pass {
+    flex-direction: column;
+  }
+
+  .pass.reveal.is-visible {
+    transform: none;
+  }
+
+  .pass-main {
+    padding: 26px 22px;
+  }
+
+  .pass-route {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pass-plane {
+    width: 100%;
+  }
+
+  .pass-fields {
+    gap: 24px;
+  }
+
+  .pass-stub {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+    padding: 22px;
+    border-top: 2px dashed rgba(156, 131, 84, 0.7);
+    border-left: none;
+  }
+
+  .pass-stub::before,
+  .pass-stub::after {
+    top: -14px;
+    left: auto;
+  }
+
+  .pass-stub::before {
+    left: -13px;
+  }
+
+  .pass-stub::after {
+    right: -13px;
+    bottom: auto;
+  }
+
+  .pass-barcode {
+    flex-basis: 100%;
+  }
+
+  .stamp-belt {
+    margin: 26px -20px 30px;
+  }
+
+  .stamp-track {
+    gap: 20px;
+    padding: 12px 10px;
+  }
+
+  .stamp {
+    width: 104px;
+    height: 104px;
+  }
+
+  .stamp-name {
+    max-width: 82px;
+    font-size: 16px;
+  }
+
+  .footer-motto {
+    text-align: left;
+  }
+
+  .board {
+    padding: 14px 14px 4px;
+  }
+
+  .board-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+
+  .board-labels,
+  .board-code,
+  .board-gate {
+    display: none;
+  }
+
+  .flap-letter {
+    width: 14px;
+    height: 22px;
+    font-size: 12px;
+    line-height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escape-panel.active img,
+  .escape-progress {
+    animation: none;
+  }
+
+  .pass.reveal {
+    transition: none;
+  }
+
+  /* No drifting: show each stamp once, wrapped and centred */
+  .stamp-belt {
+    margin: 34px 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .stamp-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    animation: none;
+  }
+
+  .stamp-copy {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   LUXE PART 5: TRAVEL MEMOIRS PAGES
+   Arrival postmarks and area tabs on /memoirs; reading line, trip ticket,
+   gold route, line icons and "Next stop" on every story.
+========================================================================= */
+
+/* ---------- /memoirs ---------- */
+.memoirs-tally {
+  margin-top: 14px !important;
+  color: var(--champagne) !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.memoir-areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 44px;
+}
+
+.memoir-areas button {
+  padding: 9px 20px;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(246, 239, 225, 0.75);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.memoir-areas button:hover {
+  border-color: var(--champagne);
+  color: var(--cream-hi);
+}
+
+.memoir-areas button.active {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+.memoir-postcards .postcard {
+  position: relative;
+}
+
+/* Round gold arrival stamp, overlapping the bottom corner of the photo */
+.memoir-postmark {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--postmark-top, 190px) - 38px);
+  right: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  padding: 6px;
+  border: 1.5px solid #a8864b;
+  border-radius: 50%;
+  background: #f6efe1;
+  color: #8a6a33;
+  text-align: center;
+  transform: rotate(-10deg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.35s ease;
+}
+
+.memoir-postmark::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(168, 134, 75, 0.6);
+  border-radius: 50%;
+}
+
+.memoir-postmark small {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.memoir-postmark b {
+  font-family: var(--display);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.memoir-postcards .postcard:nth-child(even) .memoir-postmark {
+  transform: rotate(8deg);
+}
+
+.memoir-postcards .postcard:hover .memoir-postmark {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.memoir-story-number {
+  margin-top: 18px;
+  color: #a8864b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.memoir-story-number + .postcard-name {
+  margin-top: 4px;
+}
+
+/* The photo height decides where the stamp sits */
+.memoir-postcards .postcard {
+  min-width: 0;
+}
+
+.memoir-postcards .postcard-photo {
+  height: var(--postmark-top, 190px);
+  aspect-ratio: auto;
+}
+
+@media (max-width: 900px) {
+  .memoir-postcards {
+    --postmark-top: 170px;
+  }
+}
+
+@media (max-width: 520px) {
+  .memoir-postcards {
+    --postmark-top: 130px;
+  }
+
+  .memoir-postmark {
+    width: 58px;
+    height: 58px;
+    right: -4px;
+    top: calc(var(--postmark-top) - 28px);
+  }
+
+  .memoir-postmark small {
+    font-size: 5px;
+  }
+
+  .memoir-postmark b {
+    font-size: 9px;
+  }
+
+  .memoir-story-number {
+    margin-top: 12px;
+    font-size: 8px;
+  }
+
+  .memoirs-tally {
+    font-size: 10px !important;
+    letter-spacing: 1.5px;
+  }
+
+  .memoir-areas {
+    margin-bottom: 30px;
+  }
+
+  .memoir-areas button {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+}
+
+/* ---------- Story page: reading line ---------- */
+.reading-line {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+.reading-line span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #a8864b, var(--champagne), #e2cc98);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- Story page: trip ticket ---------- */
+.trip-ticket {
+  display: flex;
+  max-width: 980px;
+  margin: 46px auto 0;
+  border: 1px solid rgba(201, 173, 116, 0.45);
+  border-radius: 16px;
+  background: rgba(20, 48, 42, 0.55);
+  overflow: hidden;
+}
+
+.trip-ticket div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 18px 22px;
+  border-right: 1.5px dashed rgba(201, 173, 116, 0.35);
+}
+
+.trip-ticket div:last-child {
+  flex: 0 0 auto;
+  border-right: none;
+}
+
+.trip-ticket dt {
+  margin-bottom: 6px;
+  color: var(--champagne);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.trip-ticket dd {
+  margin: 0;
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.trip-ticket a {
+  color: var(--cream-hi);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 173, 116, 0.6);
+  text-underline-offset: 4px;
+}
+
+.trip-ticket a:hover {
+  color: var(--champagne);
+}
+
+@media (max-width: 760px) {
+  /* Two columns; the thin gaps show through as gold lines */
+  .trip-ticket {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 24px 16px 0;
+    background: rgba(201, 173, 116, 0.3);
+  }
+
+  .trip-ticket div {
+    padding: 14px 16px;
+    border-right: none;
+    background: var(--ink-2);
+  }
+
+  /* Cities across the top; a lone last field fills its row */
+  .trip-ticket div:first-child,
+  .trip-ticket div:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+
+  .trip-ticket dd {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Story page: Beyond the Highlights as a gold route ---------- */
+.memoir-route {
+  position: relative;
+  max-width: 720px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.memoir-route::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  left: 33px;
+  border-left: 2px dotted var(--champagne);
+  opacity: 0.7;
+}
+
+.memoir-route-stop + .memoir-route-stop {
+  margin-top: 10px;
+}
+
+.memoir-route-stop button {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.memoir-route-dot {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border: 2px solid var(--champagne);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--champagne);
+  font-family: var(--display);
+  font-size: 22px;
+  font-style: italic;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--ink);
+  transition: transform 0.3s ease;
+}
+
+.memoir-route-dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memoir-route-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.memoir-route-name {
+  color: var(--cream-hi);
+  font-family: var(--display);
+  font-size: 21px;
+}
+
+.memoir-route-note {
+  color: rgba(246, 239, 225, 0.65);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.memoir-route-more {
+  margin-top: 4px;
+  color: var(--champagne);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.memoir-route-stop button:hover .memoir-route-dot,
+.memoir-route-stop button:focus-visible .memoir-route-dot {
+  transform: scale(1.08);
+}
+
+.memoir-route-stop button:hover .memoir-route-body,
+.memoir-route-stop button:focus-visible .memoir-route-body {
+  border-color: var(--ink-line);
+  background: rgba(20, 48, 42, 0.6);
+}
+
+@media (max-width: 520px) {
+  .memoir-route {
+    margin: 28px 4px 0;
+  }
+
+  .memoir-route::before {
+    left: 26px;
+  }
+
+  .memoir-route-stop button {
+    gap: 12px;
+  }
+
+  .memoir-route-dot {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+  }
+
+  .memoir-route-body {
+    padding: 10px 6px;
+  }
+
+  .memoir-route-name {
+    font-size: 18px;
+  }
+
+  .memoir-route-note {
+    font-size: 13px;
+  }
+}
+
+/* ---------- Story page: gold line icons ---------- */
+.memoir-plan-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(201, 173, 116, 0.45);
+  border-radius: 50%;
+  color: var(--champagne);
+  font-size: 0;
+}
+
+/* ---------- Story page: Next stop ---------- */
+.next-stop-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 24px 110px;
+}
+
+.next-stop {
+  display: flex;
+  min-height: 190px;
+  border-radius: 18px;
+  background: var(--cream-hi);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.next-stop:hover,
+.next-stop:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.next-stop-photo {
+  flex: 0 0 34%;
+  overflow: hidden;
+}
+
+.next-stop-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.next-stop:hover .next-stop-photo img {
+  transform: scale(1.06);
+}
+
+.next-stop-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 32px;
+}
+
+.next-stop-label {
+  color: #a8864b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.next-stop-country {
+  font-family: var(--display);
+  font-size: 40px;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.next-stop-title {
+  color: #3d4a44;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.next-stop-stub {
+  position: relative;
+  display: flex;
+  flex: 0 0 96px;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px dashed rgba(168, 134, 75, 0.6);
+  color: #a8864b;
+  font-size: 28px;
+  transition: transform 0.35s ease;
+}
+
+.next-stop:hover .next-stop-stub {
+  transform: translateX(6px);
+}
+
+@media (max-width: 600px) {
+  .next-stop-section {
+    padding: 20px 16px 80px;
+  }
+
+  .next-stop {
+    min-height: 150px;
+  }
+
+  .next-stop-photo {
+    flex-basis: 32%;
+  }
+
+  .next-stop-body {
+    padding: 18px 16px;
+  }
+
+  .next-stop-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .next-stop-country {
+    font-size: 28px;
+  }
+
+  .next-stop-title {
+    font-size: 13px;
+  }
+
+  .next-stop-stub {
+    flex-basis: 52px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-line {
+    display: none;
+  }
+
+  .memoir-postmark,
+  .memoir-route-dot,
+  .next-stop,
+  .next-stop-stub,
+  .next-stop-photo img {
+    transition: none;
+  }
+}
+
+/* The stamp sits on the right, so the watermark moves to the left */
+.memoir-postcards .postcard-photo::before {
+  right: auto;
+  left: 10px;
 }

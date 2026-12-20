@@ -1,34 +1,14 @@
 import { Link } from "wouter";
-import { findTripCost } from "../data/tripCosts.js";
+import { findTripCost, costsFor, sumAmounts, formatMoney } from "../data/tripCosts.js";
 import { findMemoir } from "../data/memoirs.js";
 import { buildKlookLink, buildEsimLink, buildTiqetsLink } from "../affiliate.js";
 
 // "What it cost": this country's real costs, plus the trip's flights.
 
-function sum(items) {
-  return items.reduce((total, item) => total + item.amount, 0);
-}
-
-function money(amount, currency) {
-  return `${currency} ${amount.toLocaleString("en-SG", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
 function bookLink(book) {
   if (book.esim) return buildEsimLink(book.esim);
   if (book.tiqets) return buildTiqetsLink(book.tiqets);
   return buildKlookLink(book.query, book.tab);
-}
-
-// Only this page's costs: groups and items for this memoir, plus shared ones.
-function costsFor(trip, slug) {
-  const showsHere = (part) => !part.memoirs || part.memoirs.includes(slug);
-  return trip.groups
-    .filter(showsHere)
-    .map((group) => ({ ...group, items: group.items.filter(showsHere) }))
-    .filter((group) => group.items.length > 0);
 }
 
 function TripCost({ memoir }) {
@@ -37,9 +17,9 @@ function TripCost({ memoir }) {
 
   const groups = costsFor(trip, memoir.slug);
   const items = groups.flatMap((group) => group.items);
-  const total = sum(items);
-  const withoutExtras = sum(items.filter((item) => !item.extra));
-  const wholeTrip = sum(trip.groups.flatMap((group) => group.items));
+  const total = sumAmounts(items);
+  const withoutExtras = sumAmounts(items.filter((item) => !item.extra));
+  const wholeTrip = sumAmounts(trip.groups.flatMap((group) => group.items));
   const multiStop = trip.memoirs.length > 1;
   const otherStops = trip.memoirs
     .filter((slug) => slug !== memoir.slug)
@@ -47,7 +27,7 @@ function TripCost({ memoir }) {
     .filter(Boolean);
 
   return (
-    <section className="trip-cost">
+    <section className="trip-cost" id="trip-cost">
       <p className="eyebrow">WHAT IT COST</p>
       <h2>What {memoir.country} cost me</h2>
       <p className="trip-cost-intro">
@@ -57,12 +37,12 @@ function TripCost({ memoir }) {
 
       <div className={`trip-cost-totals${withoutExtras < total ? "" : " trip-cost-single"}`}>
         <div>
-          <b>{money(total, trip.currency)}</b>
+          <b>{formatMoney(total, trip.currency)}</b>
           <span>Everything I spent{multiStop ? `, including the flights` : ""}</span>
         </div>
         {withoutExtras < total && (
           <div className="trip-cost-main">
-            <b>{money(withoutExtras, trip.currency)}</b>
+            <b>{formatMoney(withoutExtras, trip.currency)}</b>
             <span>Without shopping and excess baggage</span>
           </div>
         )}
@@ -84,7 +64,7 @@ function TripCost({ memoir }) {
                 <span className="trip-cost-label">
                   {group.label}
                 </span>
-                <b>{money(sum(group.items), trip.currency)}</b>
+                <b>{formatMoney(sumAmounts(group.items), trip.currency)}</b>
               </summary>
 
               <ul>
@@ -92,7 +72,7 @@ function TripCost({ memoir }) {
                 {group.items.map((item) => (
                   <li key={item.label} className={item.extra ? "trip-cost-extra" : ""}>
                     <span>{item.label}</span>
-                    <span>{money(item.amount, trip.currency)}</span>
+                    <span>{formatMoney(item.amount, trip.currency)}</span>
                   </li>
                 ))}
               </ul>
@@ -114,7 +94,7 @@ function TripCost({ memoir }) {
 
       {multiStop && (
         <p className="trip-cost-stops">
-          The whole {trip.title} trip cost {money(wholeTrip, trip.currency)}. Other stops:{" "}
+          The whole {trip.title} trip cost {formatMoney(wholeTrip, trip.currency)}. Other stops:{" "}
           {otherStops.map((stop, index) => (
             <span key={stop.slug}>
               {index > 0 && " · "}

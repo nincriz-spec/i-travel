@@ -2,29 +2,23 @@ import { useEffect, useState } from "react";
 import { useWikiSummary, wikiPageUrl } from "../hooks/useWikiSummary.js";
 import { buildKlookLink, buildKkdayLink } from "../affiliate.js";
 
-// "Beyond the Highlights": more places to visit, each with a small photo.
-// Clicking a place opens a window with a bigger photo, a short description
+// "Beyond the Highlights": more places to visit, drawn as stops on a gold
+// dotted route, each with a small round photo. Clicking a place opens a window with a bigger photo, a short description
 // and links to find tours.
-function SpotCard({ spot, onOpen }) {
+function RouteStop({ spot, number, onOpen }) {
   const summary = useWikiSummary(spot.wiki);
 
   return (
-    <li>
-      <button type="button" className="memoir-spot" onClick={() => onOpen(spot)}>
-        <span className="memoir-spot-photo">
-          {summary?.thumb ? (
-            <img src={summary.thumb} alt={spot.name} loading="lazy" />
-          ) : (
-            <span className="memoir-spot-icon" aria-hidden="true">
-              {spot.icon || "📍"}
-            </span>
-          )}
+    <li className="memoir-route-stop">
+      <button type="button" onClick={() => onOpen(spot)}>
+        <span className="memoir-route-dot" aria-hidden="true">
+          {summary?.thumb ? <img src={summary.thumb} alt="" loading="lazy" /> : number}
         </span>
 
-        <span className="memoir-spot-body">
-          <span className="memoir-spot-name">{spot.name}</span>
-          <span className="memoir-spot-note">{spot.note}</span>
-          <span className="memoir-spot-more">See this place →</span>
+        <span className="memoir-route-body">
+          <span className="memoir-route-name">{spot.name}</span>
+          <span className="memoir-route-note">{spot.note}</span>
+          <span className="memoir-route-more">See this place →</span>
         </span>
       </button>
     </li>
@@ -134,11 +128,11 @@ function BeyondHighlights({ memoir }) {
         place to see it.
       </p>
 
-      <ul className="memoir-spots-grid">
-        {memoir.spots.map((spot) => (
-          <SpotCard key={spot.name} spot={spot} onOpen={setOpenSpot} />
+      <ol className="memoir-route">
+        {memoir.spots.map((spot, index) => (
+          <RouteStop key={spot.name} spot={spot} number={index + 1} onOpen={setOpenSpot} />
         ))}
-      </ul>
+      </ol>
 
       {openSpot && <SpotModal spot={openSpot} onClose={() => setOpenSpot(null)} />}
     </section>

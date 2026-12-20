@@ -8,16 +8,20 @@ iTravel is a travel planning web app. Search hotels, flights, activities and pac
 
 ## Features
 
+- **Photo protection**: personal photos can't be right-clicked, dragged or long-pressed to save, and carry a small watermark.
+- **Luxe design**: deep forest green with touches of cream and champagne gold. A full-screen hero with a glass booking bar, the brand promise printed as a boarding pass (with figures counted from the site's own content), a destination gallery that moves on its own, a line of gold passport stamps (one per memoir) that runs across the page, and a footer styled as an airport departures board with split-flap letters. Motion is switched off for visitors who prefer reduced motion.
 ### Plan and book
 - **Booking search** in the home page hero: Hotels, Flights, Activities and Package Tours. Flights support one-way, round-trip and multi-city (up to 5 legs) with date-order validation.
 - **Compare partners**: after a search, travellers choose where to book (Kiwi.com for flights, Klook for hotels, Klook, KKday and Tiqets for activities and tours) through Travelpayouts affiliate links.
 - **Plan your trip cards** on every memoir: things to do, hotels, an eSIM for that country (Airalo), airport transfers (GetTransfer) and car rental (EconomyBookings).
-- **What it cost**: a real, per-person trip budget on the memoir pages it covers, with totals worked out from the line items.
-- **Popular destinations** as postcards: one click fills the search.
+- **What it cost**: each memoir shows that country's real costs plus the shared flights, with totals worked out from the line items.
+- **Popular destinations** as a tabbed, expanding gallery: one click fills the search.
 - **Planned trips**: opening a partner while logged in saves the trip to My Trips automatically.
 
 ### Travel Memoirs
 - Personal travel stories for 10 places at `/memoirs/:country`, each with a swipeable photo story, a quick guide, tips and partner links.
+- The list page has area tabs (Asia, Middle East, Europe) and postcards with gold arrival stamps.
+- Every story has a reading progress line, a trip ticket (cities, time needed, cost, photos), Beyond the Highlights drawn as a gold route, and a Next stop link to the following story.
 - **Beyond the Highlights**: more places to visit, with photos and descriptions loaded live from Wikipedia's API (cached per visit, with credit), and a pop-up with tour links.
 
 ### Members

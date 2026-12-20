@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { findMemoir } from "../data/memoirs.js";
 import {
@@ -11,12 +11,52 @@ import {
 import NotFoundPage from "./NotFoundPage.jsx";
 import BeyondHighlights from "../Components/BeyondHighlights.jsx";
 import TripCost from "../Components/TripCost.jsx";
+import TripTicket from "../Components/TripTicket.jsx";
+import NextStop from "../Components/NextStop.jsx";
+import ReadingLine from "../Components/ReadingLine.jsx";
+import LineIcon from "../Components/LineIcon.jsx";
+
+const SLIDE_MS = 5000;
 
 // /memoirs/:slug, for example /memoirs/malaysia
 function MemoirPage({ params }) {
   const memoir = findMemoir(params.slug);
   const slider = useRef(null);
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const slideCount = memoir?.slides.length || 0;
+
+  // A new story (for example from "Next stop") starts at its first photo.
+  useEffect(() => {
+    slider.current?.scrollTo({ left: 0 });
+    setCurrent(0);
+  }, [params.slug]);
+
+  // Slide to the next photo every few seconds while the slider is on
+  // screen. It pauses while someone points at it, touches it or uses its
+  // buttons, and stays still for visitors who prefer reduced motion.
+  useEffect(() => {
+    const box = slider.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!box || paused || slideCount < 2 || reduceMotion) return;
+
+    let onScreen = false;
+    const watcher = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    watcher.observe(box);
+
+    const timer = setInterval(() => {
+      if (!onScreen || document.hidden) return;
+      const next = (Math.round(box.scrollLeft / box.clientWidth) + 1) % slideCount;
+      box.scrollTo({ left: next * box.clientWidth, behavior: "smooth" });
+    }, SLIDE_MS);
+
+    return () => {
+      clearInterval(timer);
+      watcher.disconnect();
+    };
+  }, [paused, slideCount, params.slug]);
 
   if (!memoir) return <NotFoundPage />;
 
@@ -45,7 +85,7 @@ function MemoirPage({ params }) {
   const partners = [
     {
       title: "Things to do",
-      icon: "🎟️",
+      icon: "ticket",
       text: `Tours, tickets and day trips in ${memoir.country}.`,
       links: [
         { partner: "Klook", url: buildKlookLink(memoir.country, "Activities") },
@@ -55,19 +95,19 @@ function MemoirPage({ params }) {
     },
     {
       title: "Hotels",
-      icon: "🏨",
+      icon: "hotel",
       text: `Places to stay in ${memoir.country}.`,
       links: [{ partner: "Klook", url: buildKlookLink(hotelPlace, "Hotels") }],
     },
     {
       title: "Stay connected",
-      icon: "📶",
+      icon: "signal",
       text: "An eSIM gives you data the moment you land, with no SIM shop queue.",
       links: [{ partner: "Airalo eSIM", url: buildEsimLink(memoir.slug) }],
     },
     {
       title: "Getting around",
-      icon: "🚕",
+      icon: "car",
       text: "A driver waiting at arrivals, or a car for day trips.",
       links: [
         { partner: "Airport transfer", url: partnerHomeLinks.gettransfer },
@@ -78,6 +118,8 @@ function MemoirPage({ params }) {
 
   return (
     <article className="memoir-page">
+      <ReadingLine />
+
       {/* Cover: on computers the whole photo sits in a frame beside the
           title, over a blurred copy of it; on phones it fills the screen. */}
       <header className="memoir-hero">
@@ -103,9 +145,20 @@ function MemoirPage({ params }) {
         </div>
       </header>
 
+      <TripTicket memoir={memoir} />
+
       <p className="memoir-intro">{memoir.intro}</p>
 
-      <section className="memoir-slides" aria-label="Photo story">
+      <section
+        className="memoir-slides"
+        aria-label="Photo story"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
+      >
         <div className="memoir-slider" ref={slider} onScroll={handleScroll}>
           {slides.map((slide, index) => (
             <figure className="memoir-slide" key={slide.image}>
@@ -204,8 +257,8 @@ function MemoirPage({ params }) {
         <div className="memoir-plan-grid">
           {partners.map((group) => (
             <div className="memoir-plan-card" key={group.title}>
-              <span className="memoir-plan-icon" aria-hidden="true">
-                {group.icon}
+              <span className="memoir-plan-icon">
+                <LineIcon name={group.icon} />
               </span>
               <h3>{group.title}</h3>
               <p>{group.text}</p>
@@ -228,6 +281,8 @@ function MemoirPage({ params }) {
           ))}
         </div>
       </section>
+
+      <NextStop memoir={memoir} />
     </article>
   );
 }
