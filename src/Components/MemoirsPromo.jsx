@@ -2,8 +2,10 @@ import { Link } from "wouter";
 import { memoirs } from "../data/memoirs.js";
 
 // "Every journey has a story": every memoir as a gold passport stamp,
-// running past in one line. Each stamp opens its story. No personal
-// photos here on purpose: those live on the Travel Memoirs pages.
+// running past in one line. Each stamp floats and rocks, a gold light
+// sweeps across them, and every third one "lands" like a real stamp.
+// Each stamp opens its story. No personal photos here on purpose: those
+// live on the Travel Memoirs pages.
 const TILTS = [-8, 6, -3, 10, -12, 4, -6, 9, -10, 3];
 const SHORT = { "United Arab Emirates": "UAE" };
 
@@ -37,8 +39,14 @@ function MemoirsPromo() {
                 <Link
                   key={`${copy}-${memoir.slug}`}
                   href={`/memoirs/${memoir.slug}`}
-                  className={`stamp${copy ? " stamp-copy" : ""}`}
-                  style={{ "--tilt": `${TILTS[index % TILTS.length]}deg` }}
+                  className={`stamp${index % 3 === 0 ? " stamp-press" : ""}${copy ? " stamp-copy" : ""}`}
+                  style={{
+                    "--tilt": `${TILTS[index % TILTS.length]}deg`,
+                    // Negative delays so the stamps move out of step
+                    "--float-delay": `${-index * 0.45}s`,
+                    "--sheen-delay": `${-index * 0.7}s`,
+                    "--press-delay": `${-index * 1.9}s`,
+                  }}
                   aria-hidden={copy ? "true" : undefined}
                   tabIndex={copy ? -1 : undefined}
                 >
