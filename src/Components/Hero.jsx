@@ -1,4 +1,4 @@
-// Top of the home page: full-screen aurora photo, the headline and the
+// Top of the home page: full-screen photo of hot air balloons at sunrise, the headline and the
 // search, which sits at the bottom as a glass booking bar.
 function Hero({ children }) {
   return (

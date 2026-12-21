@@ -284,7 +284,7 @@ img {
       rgba(20, 39, 34, 0.38) 55%,
       rgba(20, 39, 34, 0.08) 100%
     ),
-    url("https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2000&q=85");
+    url("https://images.unsplash.com/photo-1567994200289-a98293394b69?auto=format&fit=crop&w=2000&q=85");
   background-size: cover;
   background-position: center 55%;
 }
@@ -4365,8 +4365,8 @@ body.nav-locked {
   min-height: 100svh;
   padding: 120px 0 36px;
   background-image:
-    linear-gradient(180deg, rgba(8, 26, 20, 0.55) 0%, rgba(8, 26, 20, 0.15) 38%, rgba(8, 26, 20, 0.7) 100%),
-    url("https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2000&q=85");
+    linear-gradient(180deg, rgba(8, 26, 20, 0.5) 0%, rgba(8, 26, 20, 0.04) 36%, rgba(8, 26, 20, 0.12) 58%, rgba(8, 26, 20, 0.72) 100%),
+    url("https://images.unsplash.com/photo-1567994200289-a98293394b69?auto=format&fit=crop&w=2000&q=85");
   background-position: center 45%;
   animation: hero-drift 24s ease-in-out infinite alternate;
 }
@@ -4378,7 +4378,14 @@ body.nav-locked {
 }
 
 .hero-overlay {
-  background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(6, 20, 15, 0.35));
+  background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(6, 20, 15, 0.22));
+}
+
+/* Keep the headline readable on the bright sunrise photo */
+.hero h1,
+.hero .eyebrow,
+.hero-description {
+  text-shadow: 0 2px 14px rgba(6, 20, 15, 0.45);
 }
 
 .hero-content {
