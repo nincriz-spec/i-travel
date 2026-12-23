@@ -4374,7 +4374,7 @@ body.nav-locked {
   inset: -12% -6%;
   background: url("https://images.unsplash.com/photo-1567994200289-a98293394b69?auto=format&fit=crop&w=2000&q=85")
     center 45% / cover;
-  animation: hero-float-up 16s ease-in-out infinite alternate;
+  animation: hero-float-up 5s ease-in-out infinite alternate;
   will-change: transform;
 }
 
