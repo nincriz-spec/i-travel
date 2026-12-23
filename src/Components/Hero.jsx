@@ -1,8 +1,10 @@
-// Top of the home page: full-screen photo of hot air balloons at sunrise, the headline and the
-// search, which sits at the bottom as a glass booking bar.
+// Top of the home page: full-screen photo of hot air balloons at sunrise
+// that slowly rises and zooms, the headline and the search, which sits at
+// the bottom as a glass booking bar.
 function Hero({ children }) {
   return (
     <section className="hero" id="home">
+      <div className="hero-photo" aria-hidden="true" />
       <div className="hero-overlay" />
 
       <div className="hero-content">
