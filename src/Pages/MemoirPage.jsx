@@ -6,6 +6,7 @@ import {
   buildKkdayLink,
   buildTiqetsLink,
   buildEsimLink,
+  buildKkdayEsimLink,
   partnerHomeLinks,
 } from "../affiliate.js";
 import NotFoundPage from "./NotFoundPage.jsx";
@@ -103,7 +104,10 @@ function MemoirPage({ params }) {
       title: "Stay connected",
       icon: "signal",
       text: "An eSIM gives you data the moment you land, with no SIM shop queue.",
-      links: [{ partner: "Airalo eSIM", url: buildEsimLink(memoir.slug) }],
+      links: [
+        { partner: "Airalo eSIM", url: buildEsimLink(memoir.slug) },
+        { partner: "KKday eSIM", url: buildKkdayEsimLink(memoir.country) },
+      ],
     },
     {
       title: "Getting around",

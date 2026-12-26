@@ -76,6 +76,11 @@ export function buildKkdayLink(destination) {
   );
 }
 
+// KKday eSIM results for a country, for example "vietnam esim".
+export function buildKkdayEsimLink(country) {
+  return buildKkdayLink(`${country} esim`);
+}
+
 // The partner buttons shown after a search, one per partner.
 // Returns a list like [{ partner: "Klook", url: "https://tp.media/..." }].
 export function getCompareLinks({ searchType, destination }) {
